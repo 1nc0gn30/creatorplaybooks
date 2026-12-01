@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * CreatorPlaybooks v1.1.0 — Hardened Zero-Dependency Loopback Production Server
+ * CreatorPlaybooks v1.2.0 — Hardened Zero-Dependency Loopback Production Server
  *
  * Serves built dist/ static assets and full local JSON API endpoints from
  * shared/creators.json strictly on loopback (127.0.0.1:5185 by default).
@@ -24,7 +24,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = __dirname;
 const DIST_DIR = path.resolve(ROOT_DIR, 'dist');
 const SHARED_CREATORS_PATH = path.resolve(ROOT_DIR, 'shared', 'creators.json');
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const MAX_BODY_BYTES = 1_048_576; // 1 MiB
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]', '::1']);
 const HANDLE_RE = /^[A-Za-z0-9_]{1,15}$/;

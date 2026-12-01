@@ -1,9 +1,14 @@
 import { useEffect } from 'react';
-import { Sparkles, TrendingUp, Users, UserCircle, LogIn, LogOut, BookOpen, Workflow, Sun, Moon } from 'lucide-react';
+import { Sparkles, TrendingUp, Users, UserCircle, LogIn, LogOut, BookOpen, Workflow, Sun, Moon, Link2 } from 'lucide-react';
 import type { AuthUser } from '../lib/auth-context';
 import type { MemberProfile } from '../lib/member-types';
+import { useState } from 'react';
 import type { Tab } from '../types';
 import { TabButton } from './TabButton';
+
+import { buildTabUrl } from '../lib/tabLinks';
+export { resolveInitialTab } from '../lib/tabLinks';
+export type { NavTab } from '../lib/tabLinks';
 
 const ITEMS: { id: Tab | 'members' | 'flow'; label: string; icon: React.ReactNode; tooltip: string }[] = [
   { id: 'creators', label: 'Mentors', icon: <Sparkles size={14} />, tooltip: 'Browse verified creator playbooks' },
@@ -13,6 +18,8 @@ const ITEMS: { id: Tab | 'members' | 'flow'; label: string; icon: React.ReactNod
   { id: 'me', label: 'Me', icon: <UserCircle size={14} />, tooltip: 'Customize details & layouts' },
   { id: 'docs', label: 'Docs', icon: <BookOpen size={14} />, tooltip: 'API & developer reference' },
 ];
+
+
 
 interface NavbarProps {
   tab: Tab | 'members' | 'flow';
@@ -63,6 +70,17 @@ export function Navbar({
     setMenuOpen(false);
   };
 
+  const [copied, setCopied] = useState(false);
+  const copyTabLink = async () => {
+    try {
+      await navigator.clipboard.writeText(buildTabUrl(window.location.origin, window.location.pathname, tab));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard unavailable */
+    }
+  };
+
   return (
     <header className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
       {/* Desktop floating pill */}
@@ -73,7 +91,7 @@ export function Navbar({
           </div>
           <span className="brand-text">
             <span className="brand-name">CreatorPlaybooks</span>
-            <span className="brand-tag">v1.1.0 · Neal Frazier Tech</span>
+            <span className="brand-tag">v1.2.0 · Neal Frazier Tech</span>
           </span>
         </a>
 
@@ -99,6 +117,15 @@ export function Navbar({
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <button
+            type="button"
+            className="nav-theme-toggle"
+            onClick={copyTabLink}
+            aria-label="Copy shareable link to this tab"
+            title={copied ? 'Tab link copied!' : 'Copy shareable link to this tab'}
+          >
+            {copied ? '✓' : <Link2 size={18} />}
           </button>
           {user ? (
             <>
@@ -135,7 +162,7 @@ export function Navbar({
           </div>
           <span className="brand-text">
             <span className="brand-name">CreatorPlaybooks</span>
-            <span className="brand-tag">v1.1.0 · Neal Frazier Tech</span>
+            <span className="brand-tag">v1.2.0 · Neal Frazier Tech</span>
           </span>
         </a>
 
@@ -148,6 +175,15 @@ export function Navbar({
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <button
+            type="button"
+            className="nav-theme-toggle"
+            onClick={copyTabLink}
+            aria-label="Copy shareable link to this tab"
+            title={copied ? 'Tab link copied!' : 'Copy shareable link to this tab'}
+          >
+            {copied ? '✓' : <Link2 size={18} />}
           </button>
           <button type="button" className="btn btn-hot btn-sm nav-signin-btn" onClick={() => navigate('members')}>
             <Users size={15} />

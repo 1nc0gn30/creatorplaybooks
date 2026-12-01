@@ -1,4 +1,4 @@
-# CreatorPlaybooks (`creatorplaybooks` · `v1.1.0` · `:5185`)
+# CreatorPlaybooks (`creatorplaybooks` · `v1.2.0` · `:5185`)
 
 [![Zoth Studio v2](https://img.shields.io/badge/Zoth_Studio_v2-CreatorPlaybooks-D4AF37?style=for-the-badge)](https://zoth.nullai.tech/tools/creatorplaybooks)
 [![ZothOS CLI & TUI](https://img.shields.io/badge/ZothOS-CLI_%26_Braille_TUI-10B981?style=for-the-badge)](https://github.com/1nc0gn30/zoth-os)
@@ -15,6 +15,7 @@
 - **35-Mentor Curated Directory (`115` Plays, `20` Cities)**: Client-side search, category/tag filtering, Saved Queue bookmarks, relationship flow graph, and sourced playbooks backed by a single canonical dataset (`shared/creators.json`).
 - **Dual-Theme Workstation**: Full **Editorial Ivory Light Mode (`#FAF8F3`)** and **Obsidian Dark Mode (`#0A0A0F`)** with persistent preference, `?theme=light|dark` sync, and WCAG `>= 4.5:1` contrast.
 - **Persistent Local Dashboard & Offline Builder Hub**: Weekly post scheduler, XP/streak tracker, local builder profile card, creator signal voting, nomination queue, and one-click JSON/Markdown/`.ics`/`.zip` exports stored strictly in browser `localStorage`.
+- **Shareable Tab Links**: the nav-bar copy control serializes the active tab (`creators|flow|dashboard|members|me|docs`) into a `?tab=` URL that replays on open (allowlist-validated, one-shot read at boot).
 - **Hardened Loopback Server (`server.mjs` on `127.0.0.1:5185`)**: Zero external dependencies; serves built `dist/` static assets plus live `/health` and `/api/*` endpoints from `shared/creators.json`.
 - **Unicode U+2800 Braille TUI (`creatorplaybooks-tui`)**: Interactive terminal browser and `--once` / `--json` CLI views reading `shared/creators.json` and live `:5185/health`.
 
@@ -24,7 +25,7 @@
 
 | Method | Endpoint | Response |
 | :---: | :--- | :--- |
-| `GET` / `HEAD` | `/health` & `/api/health` | `200 JSON` — version (`1.1.0`), `creators: 35`, `plays: 115`, `places: 20` |
+| `GET` / `HEAD` | `/health` & `/api/health` | `200 JSON` — version (`1.2.0`), `creators: 35`, `plays: 115`, `places: 20` |
 | `GET` | `/api/creators?q=&category=&tag=` | `200 JSON` — filtered mentor index |
 | `GET` | `/api/creator?id=<slug>&expand=all` | `200 JSON` (or `404 JSON` for unknown slug) — full dossier, plays, hooks, angles, sources |
 | `GET` | `/api/playbook?creator=<slug>` | `200 JSON` — repeatable plays only |

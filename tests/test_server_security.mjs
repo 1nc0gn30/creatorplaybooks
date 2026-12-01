@@ -47,7 +47,7 @@ test('server.mjs security, HTTP/API, path traversal, Host/Origin, and body limit
   const { port } = server.address();
   t.after(() => new Promise((resolve) => server.close(resolve)));
 
-  await t.test('GET & HEAD /health emit 200 JSON, version 1.1.0, exact counts, all 4 security headers, zero /home/ leaks', async () => {
+  await t.test('GET & HEAD /health emit 200 JSON, version 1.2.0, exact counts, all 4 security headers, zero /home/ leaks', async () => {
     const res = await rawRequest({ port, reqPath: '/health' });
     assert.equal(res.status, 200);
     assert.equal(res.headers['x-frame-options'], 'SAMEORIGIN');
@@ -58,7 +58,7 @@ test('server.mjs security, HTTP/API, path traversal, Host/Origin, and body limit
     assert.ok(!res.body.includes('/home/'), 'Health payload must not leak /home/ paths');
     const data = JSON.parse(res.body);
     assert.equal(data.ok, true);
-    assert.equal(data.version, '1.1.0');
+    assert.equal(data.version, '1.2.0');
     assert.equal(data.creators, 35);
     assert.equal(data.plays, 115);
     assert.equal(data.places, 20);
@@ -194,12 +194,12 @@ test('CLI and Unicode U+2800 Braille TUI work cleanly with zero /home/ leaks', (
   const tuiBin = path.join(ROOT, 'bin', 'creatorplaybooks-tui');
 
   const cliVer = execFileSync(cliBin, ['--version'], { encoding: 'utf8' });
-  assert.match(cliVer, /1\.1\.0/);
+  assert.match(cliVer, /1\.2\.0/);
 
   const cliJsonRaw = execFileSync(cliBin, ['--json'], { encoding: 'utf8' });
   assert.ok(!cliJsonRaw.includes('/home/'), 'CLI --json leaked /home/ path');
   const cliJson = JSON.parse(cliJsonRaw);
-  assert.equal(cliJson.version, '1.1.0');
+  assert.equal(cliJson.version, '1.2.0');
   assert.equal(cliJson.dataset.creators, 35);
 
   const tuiOnce = execFileSync(tuiBin, ['--once'], { encoding: 'utf8' });
@@ -209,7 +209,7 @@ test('CLI and Unicode U+2800 Braille TUI work cleanly with zero /home/ leaks', (
   const tuiJsonRaw = execFileSync(tuiBin, ['--search', 'maya', '--json'], { encoding: 'utf8' });
   assert.ok(!tuiJsonRaw.includes('/home/'), 'TUI --json leaked /home/ path');
   const tuiJson = JSON.parse(tuiJsonRaw);
-  assert.equal(tuiJson.version, '1.1.0');
+  assert.equal(tuiJson.version, '1.2.0');
   assert.ok(tuiJson.matchCount >= 1);
   assert.ok(/[\u2800-\u28ff]/.test(tuiJson.brailleHeader));
 });

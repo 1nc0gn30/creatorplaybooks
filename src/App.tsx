@@ -13,6 +13,7 @@ import './styles/navbar.css';
 import './styles/theme.css';
 import { fetchMemberMe, saveMemberMe } from './lib/member-api';
 import { site } from './lib/site';
+import { resolveInitialTab } from './lib/tabLinks';
 
 const PlaybookFlow = lazy(() => import('./components/PlaybookFlow').then((m) => ({ default: m.PlaybookFlow })));
 const MembersView = lazy(() => import('./components/MembersView').then((m) => ({ default: m.MembersView })));
@@ -60,7 +61,7 @@ function resolveApiOrigin(): string {
 function App() {
   const { user, profile, login, logout } = useAuth();
   const [theme, setTheme] = useState<ThemeMode>(resolveInitialTheme);
-  const [tab, setTab] = useState<Tab | 'members' | 'flow'>('creators');
+  const [tab, setTab] = useState<Tab | 'members' | 'flow'>(() => resolveInitialTab(window.location.search) ?? 'creators');
   const [activeCreator, setActiveCreator] = useState<CreatorProfile>(() => readMentor() ?? CREATORS[0]);
   const [modalCreator, setModalCreator] = useState<CreatorProfile | null>(() => readMentor());
   const [showRemix, setShowRemix] = useState(false);

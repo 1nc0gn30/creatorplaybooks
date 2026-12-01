@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CreatorPlaybooks v1.1.0 — Unicode U+2800 2x4 Sub-Pixel Braille Terminal TUI
+CreatorPlaybooks v1.2.0 — Unicode U+2800 2x4 Sub-Pixel Braille Terminal TUI
 
 Reads canonical shared/creators.json (35 creators, 115 plays, 20 places) and
 optionally probes http://127.0.0.1:5185/health without leaking host home paths.
@@ -17,7 +17,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 DEFAULT_PORT = int(os.environ.get("CREATORPLAYBOOKS_PORT", "5185"))
 DEFAULT_HOST = os.environ.get("CREATORPLAYBOOKS_HOST", "127.0.0.1")
 

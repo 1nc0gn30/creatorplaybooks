@@ -24,10 +24,10 @@ function walkJsonFiles(dir, out = []) {
   return out;
 }
 
-test('package.json uses canonical creatorplaybooks name, version 1.1.0, and start/serve/test scripts', () => {
+test('package.json uses canonical creatorplaybooks name, version 1.2.0, and start/serve/test scripts', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   assert.equal(pkg.name, 'creatorplaybooks');
-  assert.equal(pkg.version, '1.1.0');
+  assert.equal(pkg.version, '1.2.0');
   assert.equal(pkg.scripts.start, 'node server.mjs');
   assert.equal(pkg.scripts.serve, 'node server.mjs');
   assert.match(pkg.scripts.test, /node --test/);
