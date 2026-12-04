@@ -110,8 +110,9 @@ curl -s '${site.origin}/api/creator?id=${creator.id}&expand=plays,hooks,angles' 
           <div className="creator-modal-hero-info">
             <div className="creator-modal-name-row">
               <h2 style={{ color: '#fff', textShadow: '0 2px 16px rgba(0,0,0,0.85)' }}>{creator.name}</h2>
-              <span className={`status-badge status-${creator.status}`}>{creator.status}</span>
-              {xProfile?.verified && <span className="badge" style={{ background: '#1da1f222', color: '#1da1f2', border: '1px solid #1da1f244' }}>✓ Verified</span>}
+              {creator.siteOwner && <span className="badge owner-pill">Site owner</span>}
+              <span className={`status-badge status-${creator.status}`}>{creator.status === 'verified' ? 'Curated playbook' : creator.status === 'active' ? 'Active notes' : creator.status}</span>
+              {xProfile?.verified && <span className="badge" style={{ background: '#1da1f222', color: '#1da1f2', border: '1px solid #1da1f244' }}>X verified</span>}
             </div>
             <span className="creator-modal-handle" style={{ textShadow: '0 1px 10px rgba(0,0,0,0.8)', fontWeight: 700 }}>{creator.handle}</span>
             {xLoading && <span className="badge" style={{ marginLeft: '8px', fontSize: '0.7rem', background: '#ffffff15', color: '#aaa' }}>Checking X…</span>}
@@ -128,7 +129,12 @@ curl -s '${site.origin}/api/creator?id=${creator.id}&expand=plays,hooks,angles' 
             </div>
           )}
 
-          <p className="creator-modal-bio">{xProfile?.bio || creator.bio}</p>
+          <p className="affiliation-note">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. {creator.name} is not affiliated with it and has not reviewed or endorsed it.</p>
+
+          <p className="creator-modal-bio">{creator.bio}</p>
+          {xProfile?.bio && xProfile.bio.trim() && xProfile.bio.trim() !== creator.bio.trim() && (
+            <p className="x-bio-quote"><strong>X bio. </strong>{xProfile.bio}</p>
+          )}
 
           {/* Pillars */}
           <div className="creator-modal-tags" style={{ marginBottom: '24px' }}>
@@ -158,7 +164,7 @@ curl -s '${site.origin}/api/creator?id=${creator.id}&expand=plays,hooks,angles' 
           {/* Milestones Sub-stats */}
           {creator.milestones && creator.milestones.length > 0 && (
             <div className="creator-modal-section">
-              <h6 style={{ marginBottom: '12px' }}>Key Milestones</h6>
+              <h3 style={{ marginBottom: '12px' }}>Key Milestones</h3>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '10px' }}>
                 {creator.milestones.map((m, i) => (
                   <div key={i} style={{ background: 'var(--surface-3)', padding: '12px 16px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.05)' }}>
@@ -174,7 +180,7 @@ curl -s '${site.origin}/api/creator?id=${creator.id}&expand=plays,hooks,angles' 
           <div className="creator-modal-section">
             <div className="creator-modal-section-header">
               <h3>Products</h3>
-              <span className="creator-modal-section-sub">Ships and shows from this mentor</span>
+              <span className="creator-modal-section-sub">Ships and shows named in public sources</span>
             </div>
             <div className="creator-modal-products" style={{ display: 'grid', gap: '12px', marginTop: '12px' }}>
               {creator.products.map((p) => (

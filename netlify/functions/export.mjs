@@ -1,6 +1,7 @@
 import { getStore } from '@netlify/blobs';
 import dataset from '../../shared/creators.json' with { type: 'json' };
 import site from '../../site.json' with { type: 'json' };
+import { EXPORT_FORMATS, personNotice, playsToCsv, resolveCreatorId, unsupportedFormat, zipStore } from '../../shared/copy.mjs';
 import { buildCorsHeaders, isUntrustedOrigin, jsonResponse } from './_security.mjs';
 
 const METHODS = 'GET, OPTIONS';
@@ -11,6 +12,7 @@ function buildPlaybookMarkdown(creator) {
     '',
     `> Source: ${site.origin}/api/creator?id=${creator.id}&expand=all`,
     `> Category: ${creator.category} · Followers: ${creator.followersStr}`,
+    `> ${personNotice(creator.name)}`,
     '',
     '## Bio',
     creator.bio,
@@ -46,15 +48,19 @@ export default async (req, context) => {
   }
 
   const url = new URL(req.url);
-  const creatorParam = url.searchParams.get('creator');
+  const resolved = resolveCreatorId(url.searchParams);
   const format = (url.searchParams.get('format') || 'json').trim().toLowerCase();
 
-  // Public open-access creator playbook bundle export (matches DocsView & server.mjs)
-  if (creatorParam || !context?.user?.sub) {
-    const id = (creatorParam || 'maya').trim().toLowerCase();
-    const creator = dataset.creators.find((c) => c.id.toLowerCase() === id);
+  // Public creator export. `creator` and `id` are aliases. Missing id is 400, not Maya.
+  const hasCreatorParam = url.searchParams.has('creator') || url.searchParams.has('id');
+  if (hasCreatorParam || !context?.user?.sub) {
+    if (!resolved.ok) return jsonResponse(req, resolved.body, resolved.status, METHODS);
+    if (format && !EXPORT_FORMATS.includes(format)) {
+      return jsonResponse(req, unsupportedFormat(format), 400, METHODS);
+    }
+    const creator = dataset.creators.find((c) => c.id.toLowerCase() === resolved.id);
     if (!creator) {
-      return jsonResponse(req, { error: 'Creator not found', creator: id }, 404, METHODS);
+      return jsonResponse(req, { error: 'Creator not found', creator: resolved.id }, 404, METHODS);
     }
     const md = buildPlaybookMarkdown(creator);
     if (format === 'md' || format === 'markdown') {
@@ -67,7 +73,18 @@ export default async (req, context) => {
         },
       });
     }
-    return jsonResponse(req, {
+    if (format === 'csv') {
+      const csv = playsToCsv(creator);
+      return new Response(csv, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': `attachment; filename="${creator.id}-plays.csv"`,
+          ...buildCorsHeaders(req, METHODS),
+        },
+      });
+    }
+    const bundle = {
       schema: 'creatorplaybooks.agent-kit/v1.1',
       exportedAt: new Date().toISOString(),
       source: `${site.origin}/api/creator?id=${creator.id}&expand=all`,
@@ -86,11 +103,27 @@ export default async (req, context) => {
         tags: creator.tags || [],
         sources: creator.sources || [],
       },
+      notice: personNotice(creator.name),
       files: {
         'playbook.md': md,
-        'README.md': `# ${creator.name} Agent Kit\n\nExported from CreatorPlaybooks (${site.origin}).\n`,
+        'README.md': `# ${creator.name} Agent Kit\n\nExported from CreatorPlaybooks (${site.origin}).\n\n${personNotice(creator.name)}\n`,
       },
-    }, 200, METHODS, {
+    };
+    if (format === 'zip') {
+      const zip = zipStore([
+        { name: `${creator.id}-playbook.md`, data: md },
+        { name: `${creator.id}-agent-kit.json`, data: JSON.stringify(bundle, null, 2) },
+      ]);
+      return new Response(new Uint8Array(zip), {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/zip',
+          'Content-Disposition': `attachment; filename="${creator.id}-agent-kit.zip"`,
+          ...buildCorsHeaders(req, METHODS),
+        },
+      });
+    }
+    return jsonResponse(req, bundle, 200, METHODS, {
       'Content-Disposition': `attachment; filename="${creator.id}-agent-kit.json"`,
     });
   }

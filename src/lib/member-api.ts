@@ -1,4 +1,11 @@
-import netlifyIdentity from 'netlify-identity-widget';
+type Identity = typeof import('netlify-identity-widget').default;
+
+let identityPromise: Promise<Identity> | null = null;
+
+export function loadIdentity(): Promise<Identity> {
+  identityPromise ??= import('netlify-identity-widget').then((mod) => mod.default);
+  return identityPromise;
+}
 
 export interface AuthUser {
   id: string;
@@ -8,7 +15,8 @@ export interface AuthUser {
   jwt: (force?: boolean) => Promise<string>;
 }
 
-export function getCurrentUser(): AuthUser | null {
+export async function getCurrentUser(): Promise<AuthUser | null> {
+  const netlifyIdentity = await loadIdentity();
   const user = netlifyIdentity.currentUser();
   if (!user) return null;
   return normalize(user);
@@ -99,9 +107,8 @@ export async function moderateSubmission(id: string, status: 'approved' | 'rejec
 }
 
 async function getToken(): Promise<string | null> {
+  const netlifyIdentity = await loadIdentity();
   const user = netlifyIdentity.currentUser();
   if (!user) return null;
   return user.jwt(true);
 }
-
-export { netlifyIdentity };

@@ -363,8 +363,9 @@ export function MembersView() {
                     <select id="nom-category" name="category" required>
                       <option value="">Pick one...</option>
                       <option value="indie-hackers">Indie hackers</option>
-                      <option value="netlify-shippers">Netlify shippers</option>
-                      <option value="big-players">Big players</option>
+                      <option value="netlify-shippers">Netlify</option>
+                      <option value="builders">Builders</option>
+                      <option value="big-players">Larger accounts</option>
                     </select>
                   </div>
                 </div>

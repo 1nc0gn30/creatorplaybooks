@@ -77,7 +77,7 @@ export function HomePage({
     <div className="home-page">
       <section className="home-hero">
         <div className="home-hero-content">
-          <p className="home-kicker">Checked 11 Nov 2026 · {creatorCount} mentors · {MENTOR_PLACES.length} places</p>
+          <p className="home-kicker">Text updated 4 Dec 2026 · {creatorCount} builders · {MENTOR_PLACES.length} places</p>
           <h1 className="home-headline">
             <span className="home-headline-line">Notes from builders </span>
             <em>who do not all live in one city.</em>
@@ -107,7 +107,7 @@ export function HomePage({
                 openCreatorModal(pick);
               }}
             >
-              Random mentor
+              Random builder
             </button>
             <button type="button" className="home-btn home-btn-secondary" onClick={() => document.getElementById('api-section')?.scrollIntoView({ behavior: 'smooth' })}>
               Read the API
@@ -121,7 +121,7 @@ export function HomePage({
           <div className="home-stats-bar">
             <div className="home-stat">
               <span className="home-stat-num">{creatorCount}</span>
-              <span className="home-stat-label">mentors</span>
+              <span className="home-stat-label">builders</span>
             </div>
             <div className="home-stat-sep" />
             <div className="home-stat">
@@ -161,7 +161,7 @@ export function HomePage({
         <p>
           Published by <a href="https://nealfrazier.tech">Neal Frazier Tech</a>.
           The format was inspired by <a href="https://x.com/buildwithmaya">@buildwithmaya</a>.
-          Facts on each page were checked on 11 Nov 2026. If a number is money, it is the person’s own figure, not an audit.
+          Follower counts were checked on 11 Nov 2026. Profile text was corrected on 4 Dec 2026 where a public source had changed. If a number is money, it is the person’s own figure, not an audit.
         </p>
       </section>
 
@@ -178,7 +178,7 @@ export function HomePage({
             <input
               type="text"
               placeholder="Search by name, handle, or tag"
-              aria-label="Search mentors"
+              aria-label="Search builders"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -247,8 +247,8 @@ export function HomePage({
 
         {displayedCreators.length === 0 ? (
           <div className="home-empty">
-            <h3>No mentors match</h3>
-            <p>{savedOnly ? 'Bookmark mentors in any playbook modal to build your reading queue, or clear the Saved Queue filter.' : 'Clear the search or the filters and the full list comes back.'}</p>
+            <h3>No builders match</h3>
+            <p>{savedOnly ? 'Save builders from a playbook page to build your reading queue, or clear the Saved Queue filter.' : 'Clear the search or the filters and the full list comes back.'}</p>
             <button type="button" className="home-btn home-btn-secondary" onClick={() => { setSearchQuery(''); setSelectedCategory(null); setSelectedTag(null); setSavedOnly(false); }}>
               Clear filters
             </button>
@@ -263,10 +263,10 @@ export function HomePage({
         <div className="home-api-card">
           <div className="home-api-left">
             <h2 className="home-section-title">The same notes, as JSON.</h2>
-            <p className="home-section-subtitle">One request returns a mentor. Another returns the list. Use them in an editor or a script. They are the same words as the pages.</p>
+            <p className="home-section-subtitle">One request returns a builder. Another returns the list. Use them in an editor or a script. They are the same words as the pages.</p>
             <div className="home-api-actions">
               <a href="/api/creators" target="_blank" rel="noreferrer" className="home-btn home-btn-primary">
-                All mentors
+                All builders
               </a>
               <a href="/api/creator?id=maya&expand=all" target="_blank" rel="noreferrer" className="home-btn home-btn-secondary">
                 Maya, as JSON

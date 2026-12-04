@@ -10,7 +10,9 @@ export interface CreatorProfile {
   followers: number;
   followersStr: string;
   bio: string;
-  category: 'netlify-shippers' | 'indie-hackers' | 'big-players';
+  category: 'netlify-shippers' | 'builders' | 'indie-hackers' | 'big-players';
+  /** True only for the person who publishes this site. */
+  siteOwner?: boolean;
   products: { name: string; url: string; description: string }[];
   pillars: string[];
   milestones: { label: string; value: string }[];

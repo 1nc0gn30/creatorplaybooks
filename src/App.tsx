@@ -13,7 +13,10 @@ import './styles/navbar.css';
 import './styles/theme.css';
 import { fetchMemberMe, saveMemberMe } from './lib/member-api';
 import { site } from './lib/site';
+import { applyDocumentMeta } from './lib/documentMeta';
+import { creatorFromRoute, subscribeRoute } from './lib/routes';
 import { resolveInitialTab } from './lib/tabLinks';
+import { isNavTab, type NavTab } from './lib/tabLinks';
 
 const PlaybookFlow = lazy(() => import('./components/PlaybookFlow').then((m) => ({ default: m.PlaybookFlow })));
 const MembersView = lazy(() => import('./components/MembersView').then((m) => ({ default: m.MembersView })));
@@ -45,9 +48,17 @@ function resolveInitialTheme(): ThemeMode {
 }
 
 function readMentor(): CreatorProfile | null {
-  const mentorId = new URLSearchParams(window.location.search).get('mentor');
+  const parts = window.location.pathname.split('/').filter(Boolean);
+  const fromPath = parts[0] === 'mentors' ? decodeURIComponent(parts[1] || '') : '';
+  const mentorId = fromPath || new URLSearchParams(window.location.search).get('mentor');
   if (!mentorId) return null;
   return CREATORS.find((c) => c.id === mentorId) ?? null;
+}
+
+function resolveBootTab(): NavTab {
+  const head = window.location.pathname.split('/').filter(Boolean)[0];
+  if (head && head !== 'mentors' && isNavTab(head)) return head;
+  return resolveInitialTab(window.location.search) ?? 'creators';
 }
 
 function resolveApiOrigin(): string {
@@ -61,7 +72,7 @@ function resolveApiOrigin(): string {
 function App() {
   const { user, profile, login, logout } = useAuth();
   const [theme, setTheme] = useState<ThemeMode>(resolveInitialTheme);
-  const [tab, setTab] = useState<Tab | 'members' | 'flow'>(() => resolveInitialTab(window.location.search) ?? 'creators');
+  const [tab, setTab] = useState<Tab | 'members' | 'flow'>(resolveBootTab);
   const [activeCreator, setActiveCreator] = useState<CreatorProfile>(() => readMentor() ?? CREATORS[0]);
   const [modalCreator, setModalCreator] = useState<CreatorProfile | null>(() => readMentor());
   const [showRemix, setShowRemix] = useState(false);
@@ -155,6 +166,17 @@ function App() {
       /* ignore */
     }
   }, [theme]);
+
+  useEffect(() => subscribeRoute((snap) => {
+    setTab(snap.tab);
+    const creator = creatorFromRoute(snap);
+    setModalCreator(creator);
+    if (creator) setActiveCreator(creator);
+  }), []);
+
+  useEffect(() => {
+    applyDocumentMeta(tab, modalCreator);
+  }, [tab, modalCreator]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -307,19 +329,34 @@ function App() {
 
   const removeScheduled = (id: string) => setSchedule(schedule.filter((s) => s.id !== id));
 
+  const navigateTab = (next: NavTab) => {
+    setTab(next);
+    setModalCreator(null);
+    const path = next === 'creators' ? '/' : `/${next}`;
+    window.history.pushState({ tab: next }, '', path);
+  };
+
   const openCreatorModal = (creator: CreatorProfile) => {
     setActiveCreator(creator);
     setModalCreator(creator);
-    const url = new URL(window.location.href);
-    url.searchParams.set('mentor', creator.id);
-    window.history.replaceState({}, '', url);
+    setTab('creators');
+    const next = `/mentors/${creator.id}`;
+    if (window.location.pathname !== next) {
+      window.history.pushState({ mentor: creator.id }, '', next);
+    }
   };
 
   const closeCreatorModal = () => {
     setModalCreator(null);
-    const url = new URL(window.location.href);
-    url.searchParams.delete('mentor');
-    window.history.replaceState({}, '', url);
+    const state = window.history.state as { mentor?: string } | null;
+    if (state && state.mentor) {
+      window.history.back();
+      return;
+    }
+    const path = tab === 'creators' ? '/' : `/${tab}`;
+    if (window.location.pathname !== path) {
+      window.history.pushState({ tab }, '', path);
+    }
   };
 
   const copyPlaybookForCreator = (creator: CreatorProfile) => {
@@ -328,7 +365,7 @@ function App() {
   };
 
   const copyAgentPrompt = (creator: CreatorProfile) => {
-    const prompt = `You are a growth strategist AI agent trained on the playbook of ${creator.name} (${creator.handle}).\n\nBio: ${creator.bio}\nPillars:\n${creator.pillars.map((p) => `- ${p}`).join('\n')}\n\nProducts:\n${creator.products.map((p) => `- ${p.name}: ${p.description} (${p.url})`).join('\n')}\n\nRepeatable plays:\n${creator.plays.map((p) => `${p.emoji} ${p.title}\n- ${p.description}\n- Action: ${p.action}\n- Frequency: ${p.frequency}`).join('\n\n')}\n\nHooks:\n${creator.hooks.join('\n')}\n\nAngles:\n${creator.angles.join('\n')}\n\nTags:\n${creator.tags.join(', ')}\n\nYour job: help me grow on X using this exact playbook. Suggest content ideas, schedule posts, and critique my drafts in the voice and strategy of ${creator.name}.`;
+    const prompt = `You are a writing assistant using public notes about ${creator.name} (${creator.handle}). CreatorPlaybooks is an independent study by Neal Frazier Tech. ${creator.name} is not affiliated with it and has not reviewed these notes.\n\nBio: ${creator.bio}\nPillars:\n${creator.pillars.map((p) => `- ${p}`).join('\n')}\n\nProducts:\n${creator.products.map((p) => `- ${p.name}: ${p.description} (${p.url})`).join('\n')}\n\nRepeatable plays:\n${creator.plays.map((p) => `${p.emoji} ${p.title}\n- ${p.description}\n- Action: ${p.action}\n- Frequency: ${p.frequency}`).join('\n\n')}\n\nHooks:\n${creator.hooks.join('\n')}\n\nAngles:\n${creator.angles.join('\n')}\n\nTags:\n${creator.tags.join(', ')}\n\nYour job: suggest content ideas, a schedule, and critiques of drafts inspired by the public strategies of ${creator.name}. Do not claim to write in their voice or to speak for them.`;
     navigator.clipboard.writeText(prompt);
   };
 
@@ -345,7 +382,7 @@ function App() {
     <div className={`app-shell ${showRemix ? 'remix-visible' : ''}`}>
       <Navbar
         tab={tab}
-        setTab={setTab}
+        setTab={navigateTab}
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
         scrolled={scrolled}
@@ -391,7 +428,7 @@ function App() {
           </Suspense>
         )}
         {showOriginStory && <OriginStoryModal close={() => setShowOriginStory(false)} />}
-        {showOnboarding && <OnboardingModal step={onboardingStep} setStep={setOnboardingStep} close={() => setShowOnboarding(false)} setTab={setTab} />}
+        {showOnboarding && <OnboardingModal step={onboardingStep} setStep={setOnboardingStep} close={() => setShowOnboarding(false)} setTab={navigateTab} />}
         {modalCreator && (
           <Suspense fallback={<p className="goal-empty">Loading the page.</p>}>
             <CreatorModal creator={modalCreator} onClose={closeCreatorModal} onCopyPlaybook={() => copyPlaybookForCreator(modalCreator)} onCopyAgent={() => copyAgentPrompt(modalCreator)} onInstallAgent={() => installAgentFolder(modalCreator)} />
@@ -408,7 +445,8 @@ function App() {
               </div>
               <span className="footer-brand-name">CreatorPlaybooks</span>
             </a>
-            <p className="footer-desc">Playbooks from 35 builders who publish in public across 20 cities. Inspired by @buildwithmaya.</p>
+            <p className="footer-desc">Playbooks from 35 builders who publish in public, from 20 places. Inspired by @buildwithmaya.</p>
+            <p className="footer-desc">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. The people listed are not affiliated with it and have not reviewed or endorsed it.</p>
             <div className="footer-social">
               <a href="https://github.com/1nc0gn30/creatorplaybooks" target="_blank" rel="noreferrer">GitHub Repo</a>
               <a href="https://nullai.tech" target="_blank" rel="noreferrer">NullAI Platform</a>
@@ -420,7 +458,7 @@ function App() {
             <strong>Agent-ready API</strong>
             <p className="footer-hint">Pull any creator playbook as JSON or Markdown. Use it in Hermes, scripts, or local workflows.</p>
             <div className="footer-api-links">
-              <a href={`${apiOrigin}/api/creators`} target="_blank" rel="noreferrer">All mentors</a>
+              <a href={`${apiOrigin}/api/creators`} target="_blank" rel="noreferrer">All builders</a>
               <a href={`${apiOrigin}/api/creator?id=${activeCreator.id}&expand=all`} target="_blank" rel="noreferrer">{activeCreator.name}</a>
               <a href={`${apiOrigin}/api/export?creator=${activeCreator.id}`} target="_blank" rel="noreferrer">Export JSON</a>
             </div>
