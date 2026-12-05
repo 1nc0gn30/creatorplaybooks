@@ -40,7 +40,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setIsReady(true);
     };
 
+    let started = false;
     const start = () => {
+      if (started) return;
+      started = true;
       loadIdentity().then((netlifyIdentity) => {
         if (cancelled) return;
         try {
@@ -63,11 +66,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }).catch(() => markReady(null));
     };
 
-    const idle = window.requestIdleCallback?.(start, { timeout: 1800 });
-    const timer = window.setTimeout(start, 1200);
+    setIsReady(true);
+    const onInteract = () => start();
+    window.addEventListener('pointerdown', onInteract, { once: true });
+    window.addEventListener('keydown', onInteract, { once: true });
+    const timer = window.setTimeout(start, 25000);
     return () => {
       cancelled = true;
-      if (typeof idle === 'number') window.cancelIdleCallback?.(idle);
+      window.removeEventListener('pointerdown', onInteract);
+      window.removeEventListener('keydown', onInteract);
       window.clearTimeout(timer);
       loadIdentity().then((netlifyIdentity) => {
         try {

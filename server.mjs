@@ -16,6 +16,7 @@
 
 import http from 'node:http';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXPORT_FORMATS, personNotice, placeFor, playsToCsv, resolveCreatorId, STUDY_NOTICE, unsupportedFormat, zipStore } from './shared/copy.mjs';
@@ -772,16 +773,25 @@ export function createCreatorPlaybooksServer(options = {}) {
     const cacheControl = ext === '.html'
       ? 'no-cache'
       : (immutableAsset ? 'public, max-age=31536000, immutable' : 'public, max-age=3600');
+    const compressible = /\.(html|css|js|mjs|json|svg|xml|txt)$/i.test(ext);
+    const acceptsGzip = compressible && /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''));
+    const body = acceptsGzip ? zlib.gzipSync(fs.readFileSync(filePath)) : null;
 
     res.writeHead(resolved.status || 200, {
       ...secHeaders,
       'Content-Type': contentType,
-      'Content-Length': stat.size,
+      'Content-Length': body ? body.length : stat.size,
       'Cache-Control': cacheControl,
+      ...(body ? { 'Content-Encoding': 'gzip', Vary: 'Origin, Accept-Encoding' } : {}),
     });
 
     if (isHead) {
       res.end();
+      return;
+    }
+
+    if (body) {
+      res.end(body);
       return;
     }
 

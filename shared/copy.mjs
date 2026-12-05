@@ -16,6 +16,53 @@ export function personNotice(name) {
   return `CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. ${name} is not affiliated with it and has not reviewed or endorsed it.`;
 }
 
+const STAMP_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Format a YYYY-MM-DD already stored on the profile. Returns null if the value is not that shape. */
+export function formatStamp(iso) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!match) return null;
+  const month = STAMP_MONTHS[Number(match[2]) - 1];
+  if (!month) return null;
+  return `${Number(match[3])} ${month} ${match[1]}`;
+}
+
+export function lastVerified(creator) {
+  const dates = [creator.followersAsOf, ...(creator.sources || []).map((source) => source.checked)]
+    .filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(String(value || '')))
+    .sort();
+  return dates.length ? dates[dates.length - 1] : null;
+}
+
+export function playTitle(play, creator) {
+  return `${play.title} — ${creator.name} | CreatorPlaybooks`;
+}
+
+export function playDescription(play, creator) {
+  const clean = String(play.description || '').replace(/\s+/g, ' ').trim();
+  const clip = clean.length > 160 ? `${clean.slice(0, 157)}...` : clean;
+  return `${clip} Independent notes on a public play associated with ${creator.name}. ${creator.name} has not reviewed or endorsed CreatorPlaybooks.`.replace(/\s+/g, ' ').trim();
+}
+
+export function relatedCreators(creator, creators, places, limit = 4) {
+  const mine = new Set(creator.tags || []);
+  const myPlace = placeFor(creator, places);
+  return creators
+    .filter((other) => other.id !== creator.id)
+    .map((other) => {
+      let score = 0;
+      if (other.category && other.category === creator.category) score += 3;
+      for (const tag of other.tags || []) if (mine.has(tag)) score += 1;
+      const otherPlace = placeFor(other, places);
+      if (myPlace && otherPlace && otherPlace === myPlace) score += 2;
+      return { other, score };
+    })
+    .filter((row) => row.score > 0)
+    .sort((a, b) => b.score - a.score || a.other.name.localeCompare(b.other.name))
+    .slice(0, limit)
+    .map((row) => row.other);
+}
+
 export function homeTitle() {
   return 'CreatorPlaybooks by Neal Frazier Tech';
 }

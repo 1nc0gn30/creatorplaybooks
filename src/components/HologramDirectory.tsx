@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import type { CreatorProfile } from '../types';
 
 const Honeycomb = lazy(() => import('./HoneycombWebGLGrid').then((m) => ({ default: m.HoneycombWebGLGrid })));
@@ -26,23 +26,6 @@ export function HologramDirectory({
   const [open, setOpen] = useState(false);
   const userChose = useRef(false);
 
-  useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 1181px)').matches;
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (!desktop || reduced || connection?.saveData || !canGl) return;
-    let cancelled = false;
-    const show = () => {
-      if (!cancelled && !userChose.current) setOpen(true);
-    };
-    const idle = window.requestIdleCallback?.(show, { timeout: 2200 });
-    const timer = window.setTimeout(show, 1600);
-    return () => {
-      cancelled = true;
-      if (typeof idle === 'number') window.cancelIdleCallback?.(idle);
-      window.clearTimeout(timer);
-    };
-  }, [reduced, canGl]);
-
   const toggle = () => {
     userChose.current = true;
     setOpen((value) => !value);
@@ -51,7 +34,7 @@ export function HologramDirectory({
   return (
     <div className="hologram-slot">
       <div className="hologram-slot-bar">
-        <p>The card list stays on the page. On a wide screen the hologram opens after the page paints. You can hide it.</p>
+        <p>The card list stays on the page. The 3D view loads only if you open it{reduced ? ', and reduced motion keeps it off until then' : ''}.</p>
         <button type="button" className="btn btn-secondary" aria-pressed={open} onClick={toggle}>
           {open ? 'Hide hologram' : 'Show hologram'}
         </button>

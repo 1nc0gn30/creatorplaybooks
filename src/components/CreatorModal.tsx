@@ -1,18 +1,52 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { X, Copy, Check, Bot, FolderOpen, Share2, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
 import type { CreatorProfile } from '../types';
 import { useXProfile, formatNumber } from '../lib/xData';
 import { site } from '../lib/site';
+import { CREATORS } from '../lib/creators';
+import { MENTOR_PLACES } from '../lib/places';
+import { formatStamp, lastVerified, placeFor, relatedCreators } from '../lib/study';
 
 const PlaybookGoal = lazy(() => import('./PlaybookGoal').then((m) => ({ default: m.PlaybookGoal })));
 
-export function CreatorModal({ creator, onClose, onCopyPlaybook, onCopyAgent, onInstallAgent }: { creator: CreatorProfile; onClose: () => void; onCopyPlaybook: () => void; onCopyAgent: () => void; onInstallAgent: () => void }) {
+export function CreatorModal({ creator, initialPlayId, onOpenPlay, onClose, onCopyPlaybook, onCopyAgent, onInstallAgent }: { creator: CreatorProfile; initialPlayId?: string | null; onOpenPlay: (playId: string) => void; onClose: () => void; onCopyPlaybook: () => void; onCopyAgent: () => void; onInstallAgent: () => void }) {
   const xUrl = `https://x.com/${creator.handle.replace('@', '')}`;
   const initials = creator.name.split(' ').map((n) => n[0]).slice(0, 2).join('').toUpperCase();
   
   // State
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [expandedPlayId, setExpandedPlayId] = useState<string | null>(creator.plays[0]?.id || null);
+  const [expandedPlayId, setExpandedPlayId] = useState<string | null>(initialPlayId || creator.plays[0]?.id || null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (initialPlayId) setExpandedPlayId(initialPlayId);
+  }, [initialPlayId, creator.id]);
+
+  useEffect(() => {
+    const previously = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    const node = dialogRef.current;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || !node) return;
+      const focusable = Array.from(node.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      previously?.focus?.();
+    };
+  }, []);
   const [swipeTab, setSwipeTab] = useState<'hooks' | 'angles'>('hooks');
   const [apiSnippetTab, setApiSnippetTab] = useState<'js' | 'curl' | 'curl-select'>('js');
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
@@ -76,8 +110,8 @@ curl -s '${site.origin}/api/creator?id=${creator.id}&expand=plays,hooks,angles' 
         '--accent': creator.theme.accent,
       } as React.CSSProperties}
     >
-      <div className="creator-modal" data-mentor={creator.id} onClick={(e) => e.stopPropagation()} style={{ borderColor: 'rgba(var(--primary), 0.2)' }}>
-        <button className="modal-close" onClick={onClose} title="Close modal"><X size={20} /></button>
+      <div ref={dialogRef} className="creator-modal" role="dialog" aria-modal="true" aria-labelledby="creator-dialog-title" data-mentor={creator.id} onClick={(e) => e.stopPropagation()} style={{ borderColor: 'rgba(var(--primary), 0.2)' }}>
+        <button ref={closeRef} className="modal-close" onClick={onClose} title="Close"><X size={20} /></button>
         
         {/* Banner Section */}
         <div 
@@ -109,7 +143,7 @@ curl -s '${site.origin}/api/creator?id=${creator.id}&expand=plays,hooks,angles' 
 
           <div className="creator-modal-hero-info">
             <div className="creator-modal-name-row">
-              <h2 style={{ color: '#fff', textShadow: '0 2px 16px rgba(0,0,0,0.85)' }}>{creator.name}</h2>
+              <h2 id="creator-dialog-title" style={{ color: '#fff', textShadow: '0 2px 16px rgba(0,0,0,0.85)' }}>{creator.name}</h2>
               {creator.siteOwner && <span className="badge owner-pill">Site owner</span>}
               <span className={`status-badge status-${creator.status}`}>{creator.status === 'verified' ? 'Curated playbook' : creator.status === 'active' ? 'Active notes' : creator.status}</span>
               {xProfile?.verified && <span className="badge" style={{ background: '#1da1f222', color: '#1da1f2', border: '1px solid #1da1f244' }}>X verified</span>}
@@ -130,6 +164,11 @@ curl -s '${site.origin}/api/creator?id=${creator.id}&expand=plays,hooks,angles' 
           )}
 
           <p className="affiliation-note">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. {creator.name} is not affiliated with it and has not reviewed or endorsed it.</p>
+          <p className="verified-stamp">
+            {lastVerified(creator) ? `Last verified ${formatStamp(lastVerified(creator))}. ` : ''}
+            {creator.notesRevised ? `Notes revised ${formatStamp(creator.notesRevised)}. ` : ''}
+            Follower figures stay dated. A live X count, when it loads, is labeled separately and is not the stored figure.
+          </p>
 
           <p className="creator-modal-bio">{creator.bio}</p>
           {xProfile?.bio && xProfile.bio.trim() && xProfile.bio.trim() !== creator.bio.trim() && (
@@ -148,8 +187,8 @@ curl -s '${site.origin}/api/creator?id=${creator.id}&expand=plays,hooks,angles' 
           {/* Stats Grid */}
           <div className="creator-modal-stats">
             <div className="stat">
-              <span className="value" style={{ color: creator.theme.primary }}>{liveFollowers}</span>
-              <span className="label">Followers{!xProfile && creator.followersAsOf ? ` · ${creator.followersAsOf}` : ''}</span>
+              <span className="value" style={{ color: creator.theme.primary }}>{xProfile?.followers ? liveFollowers : creator.followersStr}</span>
+              <span className="label">{xProfile?.followers ? 'Followers · live from X' : `Followers${creator.followersAsOf ? ` · as of ${formatStamp(creator.followersAsOf) || creator.followersAsOf}` : ''}`}</span>
             </div>
             <div className="stat">
               <span className="value" style={{ color: creator.theme.secondary }}>{creator.products.length}</span>
@@ -211,7 +250,17 @@ curl -s '${site.origin}/api/creator?id=${creator.id}&expand=plays,hooks,angles' 
                   >
                     <div className="creator-modal-play-header">
                       <span className="play-emoji">{p.emoji}</span>
-                      <strong className="h4" style={{ flex: 1, letterSpacing: '-0.01em' }}>{p.title}</strong>
+                      <a
+                        href={`/plays/${p.id}`}
+                        className="play-permalink"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                          event.preventDefault();
+                          setExpandedPlayId(p.id);
+                          onOpenPlay(p.id);
+                        }}
+                      >{p.title}</a>
                       <span className="play-frequency" style={{ color: creator.theme.accent, background: `${creator.theme.accent}15` }}>{p.frequency}</span>
                       {isExpanded ? <ChevronUp size={16} style={{ color: 'var(--muted)' }} /> : <ChevronDown size={16} style={{ color: 'var(--muted)' }} />}
                     </div>
@@ -438,6 +487,21 @@ curl -s '${site.origin}/api/creator?id=${creator.id}&expand=plays,hooks,angles' 
               </ul>
             </div>
           )}
+
+          <div className="creator-modal-section">
+            <div className="creator-modal-section-header">
+              <h3>Related builders</h3>
+              <span className="creator-modal-section-sub">Same category, place, or tags in this catalog. Not a claim they work together.</span>
+            </div>
+            <ul className="related-list">
+              {relatedCreators(creator, CREATORS, MENTOR_PLACES).map((other) => (
+                <li key={other.id}>
+                  <a href={`/mentors/${other.id}`}>{other.name}</a>
+                  <span>{other.handle}{placeFor(other, MENTOR_PLACES) ? ` · ${placeFor(other, MENTOR_PLACES)}` : ''}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Modal Actions */}
           <div className="creator-modal-actions">

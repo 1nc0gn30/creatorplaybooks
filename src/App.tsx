@@ -14,7 +14,10 @@ import './styles/theme.css';
 import { fetchMemberMe, saveMemberMe } from './lib/member-api';
 import { site } from './lib/site';
 import { applyDocumentMeta } from './lib/documentMeta';
+import { readDirectoryQuery, writeDirectoryQuery } from './lib/directoryQuery';
 import { creatorFromRoute, subscribeRoute } from './lib/routes';
+import { placeFor } from './lib/study';
+import { MENTOR_PLACES } from './lib/places';
 import { resolveInitialTab } from './lib/tabLinks';
 import { isNavTab, type NavTab } from './lib/tabLinks';
 
@@ -47,12 +50,25 @@ function resolveInitialTheme(): ThemeMode {
   return 'dark';
 }
 
+function creatorByPlay(playId: string): CreatorProfile | null {
+  return CREATORS.find((creator) => creator.plays.some((play) => play.id === playId)) ?? null;
+}
+
 function readMentor(): CreatorProfile | null {
   const parts = window.location.pathname.split('/').filter(Boolean);
-  const fromPath = parts[0] === 'mentors' ? decodeURIComponent(parts[1] || '') : '';
-  const mentorId = fromPath || new URLSearchParams(window.location.search).get('mentor');
+  if (parts[0] === 'mentors' && parts[1]) {
+    return CREATORS.find((creator) => creator.id === decodeURIComponent(parts[1])) ?? null;
+  }
+  if (parts[0] === 'plays' && parts[1]) return creatorByPlay(decodeURIComponent(parts[1]));
+  const mentorId = new URLSearchParams(window.location.search).get('mentor');
   if (!mentorId) return null;
   return CREATORS.find((c) => c.id === mentorId) ?? null;
+}
+
+function readPlay(): string | null {
+  const parts = window.location.pathname.split('/').filter(Boolean);
+  if (parts[0] === 'plays' && parts[1]) return decodeURIComponent(parts[1]);
+  return null;
 }
 
 function resolveBootTab(): NavTab {
@@ -146,9 +162,13 @@ function App() {
   const [showOriginStory, setShowOriginStory] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [onboardingStep, setOnboardingStep] = useState(0);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const initialDirectory = readDirectoryQuery();
+  const [searchQuery, setSearchQuery] = useState(initialDirectory.q);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(initialDirectory.category);
+  const [selectedTag, setSelectedTag] = useState<string | null>(initialDirectory.tag);
+  const [selectedPlace, setSelectedPlace] = useState<string | null>(initialDirectory.place);
+  const [selectedCadence, setSelectedCadence] = useState<string | null>(initialDirectory.cadence);
+  const [activePlayId, setActivePlayId] = useState<string | null>(readPlay);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const apiOrigin = useMemo(() => resolveApiOrigin(), []);
@@ -171,12 +191,26 @@ function App() {
     setTab(snap.tab);
     const creator = creatorFromRoute(snap);
     setModalCreator(creator);
+    setActivePlayId(snap.playId);
     if (creator) setActiveCreator(creator);
   }), []);
 
   useEffect(() => {
-    applyDocumentMeta(tab, modalCreator);
-  }, [tab, modalCreator]);
+    const play = activePlayId && modalCreator
+      ? modalCreator.plays.find((item) => item.id === activePlayId) ?? null
+      : null;
+    applyDocumentMeta(tab, modalCreator, play);
+  }, [tab, modalCreator, activePlayId]);
+
+  useEffect(() => {
+    writeDirectoryQuery({
+      q: searchQuery,
+      category: selectedCategory,
+      tag: selectedTag,
+      place: selectedPlace,
+      cadence: selectedCadence,
+    });
+  }, [searchQuery, selectedCategory, selectedTag, selectedPlace, selectedCadence]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -226,17 +260,25 @@ function App() {
     let list = CREATORS;
     if (selectedCategory) list = list.filter((c) => c.category === selectedCategory);
     if (selectedTag) list = list.filter((c) => c.tags.includes(selectedTag));
+    if (selectedPlace) {
+      list = list.filter((c) => placeFor(c, MENTOR_PLACES) === selectedPlace);
+    }
+    if (selectedCadence) {
+      list = list.filter((c) => c.plays.some((play) => play.frequency === selectedCadence));
+    }
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       list = list.filter((c) =>
         c.name.toLowerCase().includes(q) ||
         c.handle.toLowerCase().includes(q) ||
         c.bio.toLowerCase().includes(q) ||
-        c.tags.some((t) => t.toLowerCase().includes(q))
+        c.tags.some((t) => t.toLowerCase().includes(q)) ||
+        (placeFor(c, MENTOR_PLACES) || '').toLowerCase().includes(q) ||
+        c.plays.some((play) => play.title.toLowerCase().includes(q) || play.frequency.toLowerCase().includes(q))
       );
     }
     return list;
-  }, [searchQuery, selectedCategory, selectedTag]);
+  }, [searchQuery, selectedCategory, selectedTag, selectedPlace, selectedCadence]);
 
   const allTags = useMemo(() => {
     const counts = new Map<string, number>();
@@ -336,18 +378,20 @@ function App() {
     window.history.pushState({ tab: next }, '', path);
   };
 
-  const openCreatorModal = (creator: CreatorProfile) => {
+  const openCreatorModal = (creator: CreatorProfile, playId: string | null = null) => {
     setActiveCreator(creator);
     setModalCreator(creator);
+    setActivePlayId(playId);
     setTab('creators');
-    const next = `/mentors/${creator.id}`;
+    const next = playId ? `/plays/${playId}` : `/mentors/${creator.id}`;
     if (window.location.pathname !== next) {
-      window.history.pushState({ mentor: creator.id }, '', next);
+      window.history.pushState({ mentor: creator.id, play: playId }, '', next);
     }
   };
 
   const closeCreatorModal = () => {
     setModalCreator(null);
+    setActivePlayId(null);
     const state = window.history.state as { mentor?: string } | null;
     if (state && state.mentor) {
       window.history.back();
@@ -404,6 +448,10 @@ function App() {
             setSelectedCategory={setSelectedCategory}
             selectedTag={selectedTag}
             setSelectedTag={setSelectedTag}
+            selectedPlace={selectedPlace}
+            setSelectedPlace={setSelectedPlace}
+            selectedCadence={selectedCadence}
+            setSelectedCadence={setSelectedCadence}
             categories={categories}
             allTags={allTags}
             openCreatorModal={openCreatorModal}
@@ -431,7 +479,7 @@ function App() {
         {showOnboarding && <OnboardingModal step={onboardingStep} setStep={setOnboardingStep} close={() => setShowOnboarding(false)} setTab={navigateTab} />}
         {modalCreator && (
           <Suspense fallback={<p className="goal-empty">Loading the page.</p>}>
-            <CreatorModal creator={modalCreator} onClose={closeCreatorModal} onCopyPlaybook={() => copyPlaybookForCreator(modalCreator)} onCopyAgent={() => copyAgentPrompt(modalCreator)} onInstallAgent={() => installAgentFolder(modalCreator)} />
+            <CreatorModal creator={modalCreator} initialPlayId={activePlayId} onOpenPlay={(playId) => openCreatorModal(modalCreator, playId)} onClose={closeCreatorModal} onCopyPlaybook={() => copyPlaybookForCreator(modalCreator)} onCopyAgent={() => copyAgentPrompt(modalCreator)} onInstallAgent={() => installAgentFolder(modalCreator)} />
           </Suspense>
         )}
       </main>

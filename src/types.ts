@@ -33,6 +33,8 @@ export interface CreatorProfile {
   currentFocus?: string;
   /** ISO date the follower count was checked. */
   followersAsOf?: string;
+  /** ISO date these notes were revised. Editorial, not a claim about the person. */
+  notesRevised?: string;
   sources?: MentorSource[];
 }
 

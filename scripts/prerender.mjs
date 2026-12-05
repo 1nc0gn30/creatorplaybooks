@@ -14,15 +14,22 @@ import {
   STUDY_NOTICE,
   homeDescription,
   homeGraph,
+  formatStamp,
+  graphLd,
   homeTitle,
+  lastVerified,
   mentorDescription,
   mentorGraph,
   mentorTitle,
   personNotice,
   placeFor,
+  playDescription,
+  playTitle,
+  relatedCreators,
   viewDescription,
   viewGraph,
   viewTitle,
+  webAppNode,
 } from '../shared/copy.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -67,14 +74,15 @@ function render(html, meta) {
   next = setMeta(next, 'property', 'og:description', meta.description);
   next = setMeta(next, 'property', 'og:url', meta.url);
   next = setMeta(next, 'property', 'og:type', meta.type || 'website');
-  next = setMeta(next, 'property', 'og:image', `${origin}/og-card.png`);
+  const image = meta.image || `${origin}/og-card.png`;
+  next = setMeta(next, 'property', 'og:image', image);
   next = setMeta(next, 'property', 'og:image:width', String(OG_WIDTH));
   next = setMeta(next, 'property', 'og:image:height', String(OG_HEIGHT));
   next = setMeta(next, 'property', 'og:image:alt', 'CreatorPlaybooks — notes from 35 public builders');
   next = setMeta(next, 'property', 'og:locale', 'en_US');
   next = setMeta(next, 'name', 'twitter:title', meta.title);
   next = setMeta(next, 'name', 'twitter:description', meta.description);
-  next = setMeta(next, 'name', 'twitter:image', `${origin}/og-card.png`);
+  next = setMeta(next, 'name', 'twitter:image', image);
   next = setMeta(next, 'name', 'twitter:image:alt', 'CreatorPlaybooks — notes from 35 public builders');
   const canonical = `<link rel="canonical" href="${meta.url}" />`;
   if (/<link rel="canonical"/i.test(next)) {
@@ -105,10 +113,15 @@ function directoryBody() {
 
 function mentorBody(creator) {
   const place = placeFor(creator, dataset.places);
+  const verified = formatStamp(lastVerified(creator));
+  const revised = formatStamp(creator.notesRevised);
   const plays = (creator.plays || []).map((play) => (
-    `<li><strong>${escapeHtml(play.title)}</strong> — ${escapeHtml(play.description)}</li>`
+    `<li><a href="/plays/${play.id}">${escapeHtml(play.title)}</a> — ${escapeHtml(play.description)}</li>`
   )).join('');
-  return `<p>${escapeHtml(personNotice(creator.name))}</p>${creator.siteOwner ? '<p><strong>Site owner.</strong> Neal Frazier publishes CreatorPlaybooks.</p>' : ''}<p>${escapeHtml(creator.bio)}</p>${creator.currentFocus ? `<p>${escapeHtml(creator.currentFocus)}</p>` : ''}<p>${escapeHtml(creator.followersStr)} on X${place ? ` · ${escapeHtml(place)}` : ''}</p><h2>Plays</h2><ul>${plays}</ul><p><a href="/">All builders</a> · <a href="https://x.com/${escapeHtml(creator.xHandle)}">${escapeHtml(creator.handle)} on X</a></p>`;
+  const related = relatedCreators(creator, dataset.creators, dataset.places).map((other) => (
+    `<li><a href="/mentors/${other.id}">${escapeHtml(other.name)}</a></li>`
+  )).join('');
+  return `<p>${escapeHtml(personNotice(creator.name))}</p>${creator.siteOwner ? '<p><strong>Site owner.</strong> Neal Frazier publishes CreatorPlaybooks.</p>' : ''}<p>${verified ? `Last verified ${escapeHtml(verified)}. ` : ''}${revised ? `Notes revised ${escapeHtml(revised)}. ` : ''}${escapeHtml(creator.followersStr)} on X${creator.followersAsOf ? ` as of ${escapeHtml(formatStamp(creator.followersAsOf) || creator.followersAsOf)}` : ''}${place ? ` · ${escapeHtml(place)}` : ''}.</p><p>${escapeHtml(creator.bio)}</p>${creator.currentFocus ? `<p>${escapeHtml(creator.currentFocus)}</p>` : ''}<h2>Plays</h2><ul>${plays}</ul>${related ? `<h2>Related builders</h2><ul>${related}</ul>` : ''}<p><a href="/">All builders</a> · <a href="https://x.com/${escapeHtml(creator.xHandle)}">${escapeHtml(creator.handle)} on X</a></p>`;
 }
 
 function viewBody(label) {
@@ -137,16 +150,42 @@ writeRoute('/', home);
 
 for (const creator of dataset.creators) {
   const summary = creator.currentFocus || creator.bio;
+  const card = `${origin}/og/mentors/${creator.id}.png`;
   writeRoute(`/mentors/${creator.id}`, render(shell, {
     title: mentorTitle(creator.name, creator.handle),
     description: mentorDescription(creator.name, summary),
     url: `${origin}/mentors/${creator.id}`,
+    image: card,
     type: 'article',
     h1: `${escapeHtml(creator.name)} <em>${escapeHtml(creator.handle)}</em>`,
     lead: personNotice(creator.name),
     body: mentorBody(creator),
     ld: mentorGraph(creator, origin),
   }));
+  for (const play of creator.plays || []) {
+    writeRoute(`/plays/${play.id}`, render(shell, {
+      title: playTitle(play, creator),
+      description: playDescription(play, creator),
+      url: `${origin}/plays/${play.id}`,
+      image: card,
+      type: 'article',
+      h1: escapeHtml(play.title),
+      lead: `${creator.name} (${creator.handle}). ${personNotice(creator.name)}`,
+      body: `<p><a href="/mentors/${creator.id}">${escapeHtml(creator.name)}</a> · cadence ${escapeHtml(play.frequency)}</p><p>${escapeHtml(play.description)}</p>${play.example ? `<p>${escapeHtml(play.example)}</p>` : ''}<p>${escapeHtml(play.action)}</p><p><a href="/mentors/${creator.id}">All notes on ${escapeHtml(creator.name)}</a></p>`,
+      ld: graphLd([
+        webAppNode(origin),
+        {
+          '@type': 'Article',
+          headline: play.title,
+          description: playDescription(play, creator),
+          dateModified: creator.notesRevised || creator.followersAsOf || dataset.checkedDate,
+          url: `${origin}/plays/${play.id}`,
+          author: { '@type': 'Organization', name: 'Neal Frazier Tech', url: 'https://nealfrazier.tech' },
+          about: { '@type': 'Person', name: creator.name, url: `https://x.com/${creator.xHandle}` },
+        },
+      ]),
+    }));
+  }
 }
 
 for (const view of VIEWS) {
@@ -162,4 +201,5 @@ for (const view of VIEWS) {
   }));
 }
 
-console.log(`prerendered home, ${dataset.creators.length} builders, and ${VIEWS.length} sections`);
+const playCount = dataset.creators.reduce((sum, creator) => sum + (creator.plays || []).length, 0);
+console.log(`prerendered home, ${dataset.creators.length} builders, ${playCount} plays, and ${VIEWS.length} sections`);

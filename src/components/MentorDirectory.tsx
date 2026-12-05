@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { CreatorProfile } from '../types';
+import { formatStamp } from '../lib/study';
 
 function initials(name: string) {
   return name.split(' ').map((n) => n[0]).slice(0, 2).join('').toUpperCase();
@@ -58,7 +59,7 @@ export function MentorDirectory({
               {creator.siteOwner && <span className="owner-pill">Site owner</span>}
               {creator.currentFocus && <span className="mentor-tile-focus">{creator.currentFocus}</span>}
             </span>
-            <span className="mentor-tile-meta">{creator.followersStr} on X</span>
+            <span className="mentor-tile-meta">{creator.followersStr} on X{creator.followersAsOf ? ` · as of ${formatStamp(creator.followersAsOf) || creator.followersAsOf}` : ''}</span>
           </a>
         </li>
       ))}

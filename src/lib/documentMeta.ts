@@ -1,4 +1,4 @@
-import type { CreatorProfile } from '../types';
+import type { CreatorProfile, GrowthPlay } from '../types';
 import type { NavTab } from './tabLinks';
 import { site } from './site';
 import {
@@ -6,6 +6,8 @@ import {
   homeTitle,
   mentorDescription,
   mentorTitle,
+  playDescription,
+  playTitle,
   viewDescription,
   viewTitle,
 } from '../../shared/copy.mjs';
@@ -38,13 +40,18 @@ function setCanonical(href: string) {
   el.href = href;
 }
 
-export function applyDocumentMeta(tab: NavTab, creator: CreatorProfile | null) {
+export function applyDocumentMeta(tab: NavTab, creator: CreatorProfile | null, play: GrowthPlay | null = null) {
   const origin = site.origin.replace(/\/$/, '');
   let title = homeTitle();
   let description = homeDescription();
   let url = `${origin}/`;
   let type = 'website';
-  if (tab === 'creators' && creator) {
+  if (tab === 'creators' && creator && play) {
+    title = playTitle(play, creator);
+    description = playDescription(play, creator);
+    url = `${origin}/plays/${play.id}`;
+    type = 'article';
+  } else if (tab === 'creators' && creator) {
     title = mentorTitle(creator.name, creator.handle);
     description = mentorDescription(creator.name, creator.currentFocus || creator.bio);
     url = `${origin}/mentors/${creator.id}`;
