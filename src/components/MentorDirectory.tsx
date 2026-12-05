@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { CreatorProfile } from '../types';
+import { formatStamp } from '../lib/study';
 
 function initials(name: string) {
   return name.split(' ').map((n) => n[0]).slice(0, 2).join('').toUpperCase();
@@ -41,15 +42,25 @@ export function MentorDirectory({
     <ul className="mentor-board">
       {creators.map((creator) => (
         <li key={creator.id}>
-          <button type="button" className={`mentor-tile${activeId === creator.id ? ' is-active' : ''}`} onClick={() => onOpen(creator)} aria-current={activeId === creator.id ? 'true' : undefined}>
+          <a
+            href={`/mentors/${creator.id}`}
+            className={`mentor-tile${activeId === creator.id ? ' is-active' : ''}`}
+            aria-current={activeId === creator.id ? 'page' : undefined}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+              event.preventDefault();
+              onOpen(creator);
+            }}
+          >
             <Avatar src={thumbSrc(creator.avatar, creator.id)} name={creator.name} />
             <span className="mentor-tile-copy">
               <span className="mentor-tile-name">{creator.name}</span>
               <span className="mentor-tile-handle">{creator.handle}</span>
+              {creator.siteOwner && <span className="owner-pill">Site owner</span>}
               {creator.currentFocus && <span className="mentor-tile-focus">{creator.currentFocus}</span>}
             </span>
-            <span className="mentor-tile-meta">{creator.followersStr} on X</span>
-          </button>
+            <span className="mentor-tile-meta">{creator.followersStr} on X{creator.followersAsOf ? ` · as of ${formatStamp(creator.followersAsOf) || creator.followersAsOf}` : ''}</span>
+          </a>
         </li>
       ))}
     </ul>

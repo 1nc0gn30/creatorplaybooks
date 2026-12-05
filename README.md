@@ -5,7 +5,7 @@
 [![Open Access](https://img.shields.io/badge/Access-100%25_Free_%26_Unlocked-06B6D4?style=for-the-badge)](https://creatorplaybooks.netlify.app)
 [![Support](https://img.shields.io/badge/Support-Buy_Us_a_Coffee-FFDD00?style=for-the-badge)](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
 
-> Curated reading list, mentor playbook directory, local loopback JSON API, and Unicode U+2800 Braille TUI indexing **35 public builders**, **115 repeatable plays**, and **20 cities**.
+> Curated reading list, mentor playbook directory, local loopback JSON API, and Unicode U+2800 Braille TUI indexing **35 public builders**, **115 repeatable plays**, and **20 places**.
 > Engineered by **Neal Frazier Tech** ([@1nc0gn30](https://github.com/1nc0gn30)) • [NullAI Platform](https://nullai.tech). Inspired by [@buildwithmaya](https://x.com/buildwithmaya).
 
 ---

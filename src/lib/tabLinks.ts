@@ -26,9 +26,9 @@ export function resolveInitialTab(search: string): NavTab | null {
   return null;
 }
 
-/** Build a shareable `?tab=` URL for the given tab (unknown falls back to creators). */
+/** Build a shareable path URL for the given tab. `?tab=` still hydrates on load. */
 export function buildTabUrl(origin: string, pathname: string, tab: NavTab): string {
-  const q = new URLSearchParams();
-  q.set('tab', isNavTab(tab) ? tab : 'creators');
-  return `${origin}${pathname}?${q.toString()}`;
+  if (tab === 'creators' && pathname.startsWith('/mentors/')) return `${origin}${pathname}`;
+  const path = !isNavTab(tab) || tab === 'creators' ? '/' : `/${tab}`;
+  return `${origin}${path}`;
 }
