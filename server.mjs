@@ -16,8 +16,10 @@
 
 import http from 'node:http';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { EXPORT_FORMATS, personNotice, placeFor, playsToCsv, resolveCreatorId, STUDY_NOTICE, unsupportedFormat, zipStore } from './shared/copy.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -233,6 +235,7 @@ function buildPlaybookMarkdown(creator, baseOrigin) {
     '',
     `> Source API: ${baseOrigin}/api/creator?id=${creator.id}&expand=all`,
     `> Category: ${creator.category} · Followers: ${creator.followersStr}`,
+    `> ${personNotice(creator.name)}`,
     '',
     '## Bio',
     creator.bio,
@@ -306,16 +309,14 @@ function resolveStaticFile(pathname) {
     return { filePath: realTarget };
   }
 
-  // Missing file with a known static asset extension -> 404 JSON instead of SPA HTML
+  // Missing files are real 404s. Known pages are prerendered files, not a homepage rewrite.
   const ext = path.extname(rel).toLowerCase();
   if (ext && ext !== '.html') {
     return { error: 404, message: 'Asset not found' };
   }
-
-  // SPA fallback to dist/index.html
-  const spaIndex = path.join(realDist, 'index.html');
-  if (fs.existsSync(spaIndex)) return { filePath: spaIndex };
-  return { error: 404, message: 'index.html not found' };
+  const notFoundPage = path.join(realDist, '404.html');
+  if (fs.existsSync(notFoundPage)) return { filePath: notFoundPage, status: 404 };
+  return { error: 404, message: 'Not found' };
 }
 
 export function createCreatorPlaybooksServer(options = {}) {
@@ -393,6 +394,7 @@ export function createCreatorPlaybooksServer(options = {}) {
         plays: dataset.stats.plays,
         places: dataset.stats.places,
         checkedDate: dataset.checkedDate,
+        notice: STUDY_NOTICE,
         timestamp: new Date().toISOString(),
       }, secHeaders, isHead);
       return;
@@ -436,6 +438,7 @@ export function createCreatorPlaybooksServer(options = {}) {
         sendJson(res, 200, {
           version: VERSION,
           count: list.length,
+          notice: STUDY_NOTICE,
           totalCreators: dataset.stats.creators,
           totalPlays: dataset.stats.plays,
           totalPlaces: dataset.stats.places,
@@ -448,6 +451,8 @@ export function createCreatorPlaybooksServer(options = {}) {
             category: c.category,
             followers: c.followers,
             followersStr: c.followersStr,
+            place: placeFor(c, dataset.places),
+            siteOwner: c.siteOwner === true,
             bio: c.bio,
             tags: c.tags || [],
             productsCount: (c.products || []).length,
@@ -462,8 +467,12 @@ export function createCreatorPlaybooksServer(options = {}) {
           sendJson(res, 405, { error: 'Method not allowed' }, secHeaders, isHead);
           return;
         }
-        const requestedId = url.searchParams.get('id');
-        const id = requestedId ? requestedId.trim().toLowerCase() : 'maya';
+        const resolved = resolveCreatorId(url.searchParams);
+        if (!resolved.ok) {
+          sendJson(res, resolved.status, resolved.body, secHeaders, isHead);
+          return;
+        }
+        const id = resolved.id;
         const creator = dataset.creators.find((c) => c.id.toLowerCase() === id);
         if (!creator) {
           sendJson(res, 404, { error: 'Creator not found', id }, secHeaders, isHead);
@@ -493,7 +502,10 @@ export function createCreatorPlaybooksServer(options = {}) {
             currentFocus: creator.currentFocus || '',
             followersAsOf: creator.followersAsOf || null,
             sources: creator.sources || [],
+            place: placeFor(creator, dataset.places),
+            siteOwner: creator.siteOwner === true,
           },
+          notice: personNotice(creator.name),
         };
         if (include('category') || include('theme')) {
           payload.category = creator.category;
@@ -523,10 +535,14 @@ export function createCreatorPlaybooksServer(options = {}) {
           sendJson(res, 405, { error: 'Method not allowed' }, secHeaders, isHead);
           return;
         }
-        const creatorId = (url.searchParams.get('creator') || 'maya').trim().toLowerCase();
-        const creator = dataset.creators.find((c) => c.id.toLowerCase() === creatorId);
+        const resolved = resolveCreatorId(url.searchParams);
+        if (!resolved.ok) {
+          sendJson(res, resolved.status, resolved.body, secHeaders, isHead);
+          return;
+        }
+        const creator = dataset.creators.find((c) => c.id.toLowerCase() === resolved.id);
         if (!creator) {
-          sendJson(res, 404, { error: 'Creator not found', creator: creatorId }, secHeaders, isHead);
+          sendJson(res, 404, { error: 'Creator not found', creator: resolved.id }, secHeaders, isHead);
           return;
         }
         sendJson(res, 200, {
@@ -536,6 +552,7 @@ export function createCreatorPlaybooksServer(options = {}) {
           status: creator.status,
           count: (creator.plays || []).length,
           plays: creator.plays || [],
+          notice: personNotice(creator.name),
         }, secHeaders, isHead);
         return;
       }
@@ -545,10 +562,14 @@ export function createCreatorPlaybooksServer(options = {}) {
           sendJson(res, 405, { error: 'Method not allowed' }, secHeaders, isHead);
           return;
         }
-        const creatorId = (url.searchParams.get('creator') || 'maya').trim().toLowerCase();
-        const creator = dataset.creators.find((c) => c.id.toLowerCase() === creatorId);
+        const resolved = resolveCreatorId(url.searchParams);
+        if (!resolved.ok) {
+          sendJson(res, resolved.status, resolved.body, secHeaders, isHead);
+          return;
+        }
+        const creator = dataset.creators.find((c) => c.id.toLowerCase() === resolved.id);
         if (!creator) {
-          sendJson(res, 404, { error: 'Creator not found', creator: creatorId }, secHeaders, isHead);
+          sendJson(res, 404, { error: 'Creator not found', creator: resolved.id }, secHeaders, isHead);
           return;
         }
         const parsedCount = Number.parseInt(url.searchParams.get('count') || '6', 10);
@@ -567,14 +588,36 @@ export function createCreatorPlaybooksServer(options = {}) {
           sendJson(res, 405, { error: 'Method not allowed' }, secHeaders, isHead);
           return;
         }
-        const creatorId = (url.searchParams.get('creator') || 'maya').trim().toLowerCase();
+        const resolved = resolveCreatorId(url.searchParams);
+        if (!resolved.ok) {
+          sendJson(res, resolved.status, resolved.body, secHeaders, isHead);
+          return;
+        }
         const format = (url.searchParams.get('format') || 'json').trim().toLowerCase();
-        const creator = dataset.creators.find((c) => c.id.toLowerCase() === creatorId);
+        if (!EXPORT_FORMATS.includes(format)) {
+          sendJson(res, 400, unsupportedFormat(format), secHeaders, isHead);
+          return;
+        }
+        const creator = dataset.creators.find((c) => c.id.toLowerCase() === resolved.id);
         if (!creator) {
-          sendJson(res, 404, { error: 'Creator not found', creator: creatorId }, secHeaders, isHead);
+          sendJson(res, 404, { error: 'Creator not found', creator: resolved.id }, secHeaders, isHead);
           return;
         }
         const md = buildPlaybookMarkdown(creator, baseOrigin);
+        if (format === 'csv') {
+          const csv = playsToCsv(creator);
+          const headers = {
+            ...secHeaders,
+            'Content-Type': 'text/csv; charset=utf-8',
+            'Content-Disposition': `attachment; filename="${creator.id}-plays.csv"`,
+            'Content-Length': Buffer.byteLength(csv),
+            'Cache-Control': 'no-store',
+          };
+          res.writeHead(200, headers);
+          if (isHead) res.end();
+          else res.end(csv);
+          return;
+        }
         if (format === 'md' || format === 'markdown') {
           const headers = {
             ...secHeaders,
@@ -608,11 +651,29 @@ export function createCreatorPlaybooksServer(options = {}) {
             sources: creator.sources || [],
           },
           ideas: generateIdeas(creator, 6),
+          notice: personNotice(creator.name),
           files: {
             'playbook.md': md,
-            'README.md': `# ${creator.name} Agent Kit\n\nExported from CreatorPlaybooks v${VERSION}.\n`,
+            'README.md': `# ${creator.name} Agent Kit\n\nExported from CreatorPlaybooks v${VERSION}.\n\n${personNotice(creator.name)}\n`,
           },
         };
+        if (format === 'zip') {
+          const zip = zipStore([
+            { name: `${creator.id}-playbook.md`, data: md },
+            { name: `${creator.id}-agent-kit.json`, data: JSON.stringify(bundle) },
+          ]);
+          const headers = {
+            ...secHeaders,
+            'Content-Type': 'application/zip',
+            'Content-Disposition': `attachment; filename="${creator.id}-agent-kit.zip"`,
+            'Content-Length': zip.length,
+            'Cache-Control': 'no-store',
+          };
+          res.writeHead(200, headers);
+          if (isHead) res.end();
+          else res.end(zip);
+          return;
+        }
         sendJson(res, 200, bundle, {
           ...secHeaders,
           'Content-Disposition': `attachment; filename="${creator.id}-agent-kit.json"`,
@@ -708,17 +769,29 @@ export function createCreatorPlaybooksServer(options = {}) {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
     const stat = fs.statSync(filePath);
-    const cacheControl = ext === '.html' ? 'no-cache' : 'public, max-age=3600';
+    const immutableAsset = pathname.startsWith('/assets/');
+    const cacheControl = ext === '.html'
+      ? 'no-cache'
+      : (immutableAsset ? 'public, max-age=31536000, immutable' : 'public, max-age=3600');
+    const compressible = /\.(html|css|js|mjs|json|svg|xml|txt)$/i.test(ext);
+    const acceptsGzip = compressible && /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''));
+    const body = acceptsGzip ? zlib.gzipSync(fs.readFileSync(filePath)) : null;
 
-    res.writeHead(200, {
+    res.writeHead(resolved.status || 200, {
       ...secHeaders,
       'Content-Type': contentType,
-      'Content-Length': stat.size,
+      'Content-Length': body ? body.length : stat.size,
       'Cache-Control': cacheControl,
+      ...(body ? { 'Content-Encoding': 'gzip', Vary: 'Origin, Accept-Encoding' } : {}),
     });
 
     if (isHead) {
       res.end();
+      return;
+    }
+
+    if (body) {
+      res.end(body);
       return;
     }
 

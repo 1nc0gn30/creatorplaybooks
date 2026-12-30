@@ -38,7 +38,8 @@ const CANVAS_W = 1500;
 const CANVAS_H = 1150;
 
 const CATEGORY_CLUSTERS: Record<string, { x: number; y: number; label: string; color: string }> = {
-  'netlify-shippers': { x: 360, y: 360, label: 'Netlify Shippers', color: '#22d3ee' },
+  'netlify-shippers': { x: 360, y: 360, label: 'Netlify', color: '#22d3ee' },
+  'builders':         { x: 1240, y: 780, label: 'Builders', color: '#a3e635' },
   'indie-hackers':    { x: 1000, y: 310, label: 'Indie Hackers',  color: '#f59e0b' },
   'big-players':      { x: 720, y: 820, label: 'Big Players',      color: '#ec4899' },
 };

@@ -5,22 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0a0f" />
     <meta name="author" content="Neal Frazier Tech" />
-    <meta name="description" content="CreatorPlaybooks by Neal Frazier Tech. Curated notes and repeatable playbooks from 35 public builders across 20 cities. Inspired by @buildwithmaya." />
+    <meta name="description" content="CreatorPlaybooks by Neal Frazier Tech. Curated notes and repeatable playbooks from 35 public builders across 20 places. Inspired by @buildwithmaya. Not an endorsement by the people listed." />
+    <link rel="canonical" href="%SITE_ORIGIN%/" />
     <meta property="og:title" content="CreatorPlaybooks by Neal Frazier Tech" />
-    <meta property="og:description" content="Curated reading list and 115 repeatable plays from 35 public builders across 20 cities. Engineered by Neal Frazier Tech." />
+    <meta property="og:description" content="Curated reading list and 115 repeatable plays from 35 public builders across 20 places. Engineered by Neal Frazier Tech. Not an endorsement by the people listed." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="%SITE_ORIGIN%/" />
     <meta property="og:image" content="%SITE_ORIGIN%/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CreatorPlaybooks — notes from 35 public builders" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="CreatorPlaybooks" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@1nc0gn30" />
     <meta name="twitter:creator" content="@1nc0gn30" />
     <meta name="twitter:title" content="CreatorPlaybooks by Neal Frazier Tech" />
-    <meta name="twitter:description" content="Curated reading list and 115 repeatable plays from 35 public builders across 20 cities. Engineered by Neal Frazier Tech." />
+    <meta name="twitter:description" content="Curated reading list and 115 repeatable plays from 35 public builders across 20 places. Engineered by Neal Frazier Tech. Not an endorsement by the people listed." />
     <meta name="twitter:image" content="%SITE_ORIGIN%/og-card.png" />
+    <meta name="twitter:image:alt" content="CreatorPlaybooks — notes from 35 public builders" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/webp" href="/brand-mark.webp" />
     <link rel="apple-touch-icon" href="/maya/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/atom+xml" title="CreatorPlaybooks" href="/feed.xml" />
     <title>CreatorPlaybooks by Neal Frazier Tech</title>
     <style>
       #boot {
@@ -32,8 +41,19 @@
         padding: 32px 24px;
         background: #0a0a0f;
         color: #f4f4f7;
-        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-        z-index: 1;
+        font-family: Georgia, "Iowan Old Style", Palatino, serif;
+        z-index: 2;
+      }
+      #prerender {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
       #boot .boot-card {
         max-width: 680px;
@@ -82,7 +102,7 @@
           "url": "https://creatorplaybooks.netlify.app",
           "applicationCategory": "EducationalApplication",
           "operatingSystem": "Web, Linux, macOS, Windows",
-          "softwareVersion": "1.1.0",
+          "softwareVersion": "1.2.0",
           "offers": {
             "@type": "Offer",
             "price": "0.00",
@@ -111,7 +131,7 @@
               "name": "What is CreatorPlaybooks?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "CreatorPlaybooks is a curated reading list and mentor playbook workstation indexing 35 public builders, 115 repeatable plays, and 20 cities, complete with local JSON APIs, Markdown/JSON export, and a Unicode U+2800 Braille terminal TUI."
+                "text": "CreatorPlaybooks is an independent reading list by Neal Frazier Tech: 35 public builders, 115 repeatable plays, and 20 places, with local JSON APIs and Markdown, CSV, or JSON export. The people listed are not affiliated with the site and have not endorsed it."
               }
             },
             {
@@ -137,17 +157,23 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#directory">Skip to the directory</a>
     <div id="boot">
       <section class="boot-card">
         <h1>Notes from builders <em>who do not all live in one city.</em></h1>
-        <p>CreatorPlaybooks is a reading list of 35 public builders across 20 cities with 115 repeatable plays, local JSON APIs, and offline exports.</p>
+        <p>CreatorPlaybooks is a reading list of 35 public builders across 20 places with 115 repeatable plays. The people listed are not affiliated with this site.</p>
       </section>
     </div>
     <div id="root"></div>
     <script>
       const boot = document.getElementById('boot');
       const root = document.getElementById('root');
-      const hideBoot = () => { if (root && root.childElementCount && boot) boot.remove(); };
+      const hideBoot = () => {
+        if (!(root && root.childElementCount)) return;
+        if (boot) boot.remove();
+        var pre = document.getElementById('prerender');
+        if (pre) pre.remove();
+      };
       if (root) new MutationObserver(hideBoot).observe(root, { childList: true });
     </script>
     <script type="module" src="/src/main.tsx"></script>

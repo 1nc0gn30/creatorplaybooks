@@ -263,9 +263,10 @@ export function HoneycombWebGLGrid({ filteredCreators, openCreatorModal, modalCr
       ctx.fillText('CREATOR PLAYBOOK', PADDING + 22, headerY);
 
       const catLabel = (() => {
-        if (cr.category === 'netlify-shippers') return '🚀 Netlify AI Shippers';
-        if (cr.category === 'indie-hackers') return '🛠️ Indie Hackers';
-        if (cr.category === 'big-players') return '📡 Big Players';
+        if (cr.category === 'netlify-shippers') return 'Netlify';
+        if (cr.category === 'builders') return 'Builders';
+        if (cr.category === 'indie-hackers') return 'Indie hackers';
+        if (cr.category === 'big-players') return 'Larger accounts';
         return cr.category;
       })();
       ctx.font = '600 15px "SF Mono", "Fira Code", ui-monospace, monospace';
@@ -368,9 +369,10 @@ export function HoneycombWebGLGrid({ filteredCreators, openCreatorModal, modalCr
       const pillY = 600;
       const pillPadX = 20;
       const pillText = `${cr.emoji || '◆'} ${(() => {
-        if (cr.category === 'netlify-shippers') return 'Netlify Shipper';
-        if (cr.category === 'indie-hackers') return 'Indie Hacker';
-        if (cr.category === 'big-players') return 'Big Player';
+        if (cr.category === 'netlify-shippers') return 'Netlify';
+        if (cr.category === 'builders') return 'Builder';
+        if (cr.category === 'indie-hackers') return 'Indie hacker';
+        if (cr.category === 'big-players') return 'Larger account';
         return cr.category;
       })()}`;
       ctx.font = '700 18px Inter, system-ui, sans-serif';

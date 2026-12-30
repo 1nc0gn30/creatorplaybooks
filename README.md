@@ -9,7 +9,7 @@
   <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X"><img src="https://img.shields.io/badge/access-free-D4AF37?style=flat-square" alt="access free"></a>
 </p>
 
-| 35 mentors | 115 plays | 20 cities | `127.0.0.1:5185` loopback |
+| 35 public builders | 115 plays | 20 places | `127.0.0.1:5185` loopback |
 | :---: | :---: | :---: | :---: |
 | `shared/creators.json` | counted from dataset | counted from dataset | `server.mjs`, `vite.config.ts` |
 

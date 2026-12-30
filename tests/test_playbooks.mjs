@@ -94,7 +94,7 @@ test('dist/sitemap.xml is well-formed with canonical URLs and lastmod', () => {
   assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
 });
 
-test('netlify.toml declares dist publish dir, security headers, and SPA catch-all redirect', () => {
+test('netlify.toml publishes dist, sets security headers, caches hashed assets, and does not rewrite unknown URLs to the homepage', () => {
   const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
   assert.match(toml, /publish\s*=\s*"dist"/);
   assert.match(toml, /\[\[headers\]\]/);
@@ -102,9 +102,11 @@ test('netlify.toml declares dist publish dir, security headers, and SPA catch-al
   assert.match(toml, /X-Content-Type-Options\s*=\s*"nosniff"/);
   assert.match(toml, /Referrer-Policy\s*=\s*"strict-origin-when-cross-origin"/);
   assert.match(toml, /Content-Security-Policy\s*=/);
-  assert.match(toml, /from\s*=\s*"\/\*"/);
-  assert.match(toml, /to\s*=\s*"\/index\.html"/);
-  assert.match(toml, /status\s*=\s*200/);
+  assert.match(toml, /for\s*=\s*"\/assets\/\*"/);
+  assert.match(toml, /max-age=31536000/);
+  assert.match(toml, /immutable/);
+  assert.doesNotMatch(toml, /from\s*=\s*"\/\*"/);
+  assert.match(toml, /from\s*=\s*"\/health"/);
 });
 
 test('netlify functions have zero wildcard CORS * and zero stale mayagrowth.app references', () => {

@@ -10,13 +10,13 @@ import { buildTabUrl } from '../lib/tabLinks';
 export { resolveInitialTab } from '../lib/tabLinks';
 export type { NavTab } from '../lib/tabLinks';
 
-const ITEMS: { id: Tab | 'members' | 'flow'; label: string; icon: React.ReactNode; tooltip: string }[] = [
-  { id: 'creators', label: 'Mentors', icon: <Sparkles size={14} />, tooltip: 'Browse verified creator playbooks' },
-  { id: 'flow', label: 'Flow', icon: <Workflow size={14} />, tooltip: 'Interactive creator playbook flow' },
-  { id: 'dashboard', label: 'Dashboard', icon: <TrendingUp size={14} />, tooltip: 'Track consistency & XP' },
-  { id: 'members', label: 'Members', icon: <Users size={14} />, tooltip: 'Local builder profile, votes & nominations' },
-  { id: 'me', label: 'Me', icon: <UserCircle size={14} />, tooltip: 'Customize details & layouts' },
-  { id: 'docs', label: 'Docs', icon: <BookOpen size={14} />, tooltip: 'API & developer reference' },
+const ITEMS: { id: Tab | 'members' | 'flow'; label: string; icon: React.ReactNode; tooltip: string; href: string }[] = [
+  { id: 'creators', label: 'Builders', icon: <Sparkles size={14} />, tooltip: 'Browse public builder notes', href: '/' },
+  { id: 'flow', label: 'Flow', icon: <Workflow size={14} />, tooltip: 'See how the public notes connect', href: '/flow' },
+  { id: 'dashboard', label: 'Dashboard', icon: <TrendingUp size={14} />, tooltip: 'Track consistency & XP', href: '/dashboard' },
+  { id: 'members', label: 'Members', icon: <Users size={14} />, tooltip: 'Local builder profile, votes & nominations', href: '/members' },
+  { id: 'me', label: 'Me', icon: <UserCircle size={14} />, tooltip: 'Customize details & layouts', href: '/me' },
+  { id: 'docs', label: 'Docs', icon: <BookOpen size={14} />, tooltip: 'API & developer reference', href: '/docs' },
 ];
 
 
@@ -99,6 +99,7 @@ export function Navbar({
           {ITEMS.map((item) => (
             <TabButton
               key={item.id}
+              href={item.href}
               active={tab === item.id}
               onClick={() => navigate(item.id)}
               icon={item.icon}
@@ -211,16 +212,20 @@ export function Navbar({
         <div className="nav-sheet-handle" aria-hidden="true" />
         <div className="nav-sheet-links">
           {ITEMS.map((item) => (
-            <button
-              type="button"
+            <a
               key={item.id}
+              href={item.href}
               className={`nav-sheet-link ${tab === item.id ? 'active' : ''}`}
-              onClick={() => navigate(item.id)}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                event.preventDefault();
+                navigate(item.id);
+              }}
             >
               <span className="nav-sheet-icon">{item.icon}</span>
               <span className="nav-sheet-label">{item.label}</span>
               {tab === item.id && <span className="nav-sheet-dot" aria-hidden="true" />}
-            </button>
+            </a>
           ))}
         </div>
         <div className="nav-sheet-divider" />

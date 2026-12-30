@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "checkedDate": "2026-11-11",
   "stats": {
     "creators": 35,
@@ -11,7 +11,13 @@
       "id": "netlify-shippers",
       "label": "Netlify",
       "emoji": "",
-      "description": "People building on Netlify, or working in that community."
+      "description": "People with a public Netlify role, or at least one site in their sources that answered as Netlify on Dec 4, 2026."
+    },
+    {
+      "id": "builders",
+      "label": "Builders",
+      "emoji": "",
+      "description": "Public builders in this reading list. No Netlify product or role was found in the sources checked on Dec 4, 2026."
     },
     {
       "id": "indie-hackers",
@@ -135,7 +141,7 @@
         {
           "name": "Newbie Marketer",
           "url": "https://newbiemarketer.to",
-          "description": "Newsletter of marketing experiments for builders"
+          "description": "Former newsletter name. newbiemarketer.to now redirects to the BuildingNow newsletter (buildingnow.fm/newsletter)."
         },
         {
           "name": "buildwithmaya.com",
@@ -205,7 +211,7 @@
           "description": "IdeaPanda and Newbie Marketer are still live next to the show. The pattern is to turn a personal marketing problem into a small product, then let the interviews supply the distribution lessons.",
           "action": "Name one bottleneck in your own marketing. Ship a narrow tool or a short guide for it. Tell the origin in one post and link the live page.",
           "frequency": "Monthly",
-          "example": "getideapanda.com and newbiemarketer.to both responded on Nov 11, 2026. IdeaPanda is also listed on BuildHop as her product.",
+          "example": "getideapanda.com is live and her site says she is building IdeaPanda and Build Mode. newbiemarketer.to now redirects to the BuildingNow newsletter.",
           "sourceUrl": "https://getideapanda.com"
         },
         {
@@ -240,7 +246,7 @@
         "marketing",
         "product"
       ],
-      "currentFocus": "Maya is hosting BuildingNow, a weekly founder podcast and YouTube show about first customers, and still publishes IdeaPanda plus the Newbie Marketer newsletter.",
+      "currentFocus": "Maya is hosting BuildingNow, a founder show and weekly newsletter about first customers. Her site says she is currently building IdeaPanda and Build Mode. Newbie Marketer now redirects to the BuildingNow newsletter.",
       "sources": [
         {
           "label": "X profile @buildwithmaya",
@@ -270,10 +276,11 @@
           "label": "Newbie Marketer",
           "url": "https://newbiemarketer.to",
           "checked": "2026-11-11",
-          "note": "Newsletter site still live."
+          "note": "Now redirects to the BuildingNow newsletter."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "kp",
@@ -450,7 +457,7 @@
         {
           "name": "Pixelarticons",
           "url": "https://pixelarticons.com",
-          "description": "Pixel icon set. Site listed 5,646 icons in the latest update"
+          "description": "Pixel icon set. The homepage listed 5,708 icons on Dec 4, 2026 (1,036 free under MIT)."
         },
         {
           "name": "Majesticons",
@@ -480,7 +487,7 @@
         },
         {
           "label": "Pixelarticons",
-          "value": "5,646 icons in the latest post"
+          "value": "5,708 icons on the homepage, Dec 4, 2026"
         },
         {
           "label": "Majesticons",
@@ -509,7 +516,7 @@
           "description": "Pixelarticons and Majesticons both publish dated update pages that name the new icons and why they exist. The post is the release note, not a teaser.",
           "action": "When you add to a library or product, publish a short changelog: the count, three examples, and how existing customers get the files. Link it from X in one sentence.",
           "frequency": "Each release",
-          "example": "Majesticons 3.9 update, November 3, 2026, and the Pixelarticons 5,646-icon update.",
+          "example": "Majesticons 3.9 update, November 3, 2026, and the Pixelarticons homepage, which listed 5,708 icons on Dec 4, 2026.",
           "sourceUrl": "https://majesticons.com/updates/majesticons-3-9"
         },
         {
@@ -582,7 +589,7 @@
           "label": "Pixelarticons update",
           "url": "https://pixelarticons.com/updates/5646-icons-requests-sports-and-basics/",
           "checked": "2026-11-11",
-          "note": "5,646 icons; search-log examples."
+          "note": "October update page. Homepage listed 5,708 icons on Dec 4, 2026."
         },
         {
           "label": "Majesticons 3.9",
@@ -597,7 +604,8 @@
           "note": "Free MIT package and October 2026 notes in the README."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "lynnzeng",
@@ -674,7 +682,7 @@
           "description": "Her public work shows the film and the tool together. Contra posts from 2026 name MiniMax, Hailuo, Seedance, and Wan in the caption of a finished piece.",
           "action": "Post the film first. In the caption, name the model, the one technique you used, and who the piece is for. Link the portfolio, not a drive folder.",
           "frequency": "Several times a week",
-          "example": "Contra work page describes 2026 pieces made with MiniMax H3, Seedance 2.5, and Wan, and the about page lists the ambassador roles.",
+          "example": "Contra posts from 2026 name the models used in finished pieces, and the about page lists the ambassador roles.",
           "sourceUrl": "https://contra.com/lynnzeng"
         },
         {
@@ -763,7 +771,8 @@
           "note": "Both product domains responded on Nov 11, 2026."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "jaibhagat",
@@ -776,7 +785,7 @@
       "banner": "/creators/jaibhagat/cover.png",
       "followers": 962,
       "followersStr": "962",
-      "bio": "Forward deployed creative in New York. Breathwork facilitator with Soma Breath. Building data and agent workflows for Databricks and Google Cloud. Previously HashiCorp, Webflow, and PrismML.",
+      "bio": "Forward deployed creative in New York. Breathwork facilitator with Soma Breath. His X bio says he offers solutions acceleration for Databricks and Google Cloud. Previously HashiCorp, Webflow, and PrismML.",
       "products": [
         {
           "name": "Chai With Jai",
@@ -915,7 +924,8 @@
           "note": "Meta ads agent work with a music partner."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "nealfrazier",
@@ -928,7 +938,7 @@
       "banner": "/creators/nealfrazier/banner.jpg",
       "followers": 221,
       "followersStr": "221",
-      "bio": "Creative technologist and AI advocate in Virginia Beach. Building in public under Neal Frazier Tech: client sites, NullAI, and Zoth Studio. Season 3 is one live drop a day.",
+      "bio": "Publisher of CreatorPlaybooks. Creative technologist and AI advocate in Virginia Beach, building in public under Neal Frazier Tech: client sites, NullAI, and Zoth Studio.",
       "products": [
         {
           "name": "Neal Frazier Tech",
@@ -1052,7 +1062,7 @@
         "bookingfunnels",
         "ai-shipper"
       ],
-      "currentFocus": "Neal is shipping Neal Frazier Tech and the local-first Zoth Studio / ZOTHOS work, and he started a public Season 3 of one live URL a day on October 26, 2026.",
+      "currentFocus": "Neal is shipping Neal Frazier Tech and the local-first Zoth Studio / ZOTHOS work. Season 3, a 30-drop daily run, started October 26, 2026.",
       "sources": [
         {
           "label": "X profile @NealFrazierTech",
@@ -1085,7 +1095,9 @@
           "note": "Public repos under Neal Frazier Tech, including the 100-sites archive."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "siteOwner": true,
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "maddiedreese",
@@ -1391,7 +1403,7 @@
         "/creators/rasaljaya/media-4.png",
         "/creators/rasaljaya/media-5.jpg"
       ],
-      "category": "netlify-shippers",
+      "category": "builders",
       "theme": {
         "primary": "#22d3ee",
         "secondary": "#8b5cf6",
@@ -1534,7 +1546,7 @@
         "/creators/ayushtweetshere/media-5.jpg",
         "/creators/ayushtweetshere/media-6.jpg"
       ],
-      "category": "netlify-shippers",
+      "category": "builders",
       "theme": {
         "primary": "#22d3ee",
         "secondary": "#8b5cf6",
@@ -1662,7 +1674,7 @@
         "/creators/phanindra_ai/media-1.jpg",
         "/creators/phanindra_ai/media-2.jpg"
       ],
-      "category": "netlify-shippers",
+      "category": "builders",
       "theme": {
         "primary": "#22d3ee",
         "secondary": "#8b5cf6",
@@ -1786,7 +1798,7 @@
         "/creators/ash_wesley_/media-5.jpg",
         "/creators/ash_wesley_/media-6.jpg"
       ],
-      "category": "netlify-shippers",
+      "category": "builders",
       "theme": {
         "primary": "#22d3ee",
         "secondary": "#8b5cf6",
@@ -1896,7 +1908,7 @@
         "/creators/conormartin_/media-2.jpg",
         "/creators/conormartin_/media-3.jpg"
       ],
-      "category": "netlify-shippers",
+      "category": "builders",
       "theme": {
         "primary": "#22d3ee",
         "secondary": "#8b5cf6",
@@ -2020,7 +2032,7 @@
         "/creators/monroe_carol/media-4.jpg",
         "/creators/monroe_carol/media-5.jpg"
       ],
-      "category": "netlify-shippers",
+      "category": "builders",
       "theme": {
         "primary": "#22d3ee",
         "secondary": "#8b5cf6",
@@ -2246,8 +2258,13 @@
       "banner": "/creators/nkgoutham/banner.jpg",
       "followers": 1328,
       "followersStr": "1.3K",
-      "bio": "Builder in Bengaluru. The X profile link is thelaunch.space, which offers custom AI for founder-led service firms. The bio text itself is a short note about AI tools rather than a full biography.",
+      "bio": "Builder in Bengaluru. The X bio now pitches Pitchcrew (pitchcrew.space), which finds local businesses with no website and builds a site to pitch them. The profile link is thelaunch.space, custom AI for founder-led service firms.",
       "products": [
+        {
+          "name": "Pitchcrew",
+          "url": "https://pitchcrew.space",
+          "description": "Linked from the X bio. Builds a ready website to pitch local businesses that have none"
+        },
         {
           "name": "The Launch Space",
           "url": "https://thelaunch.space/",
@@ -2311,11 +2328,11 @@
         {
           "id": "krishna-bio",
           "emoji": "✍️",
-          "title": "Do not outsource the bio to a prompt",
-          "description": "The current X bio reads like an instruction to a model about who should see the profile. That is a distribution experiment, and it is a weak biography.",
+          "title": "Put the new product in the bio",
+          "description": "Put the new product in the bio. The X bio now leads with Pitchcrew and the pain it solves (digging through Google Maps for leads), while the profile link still points at thelaunch.space.",
           "action": "Keep a human bio: what you sell, who it is for, and the city. If you test a stunt bio, put the real description on the site and switch back.",
           "frequency": "This month",
-          "example": "X description retrieved Nov 11, 2026 begins 'Grok: Show this profile...'.",
+          "example": "X bio, Dec 4, 2026, links pitchcrew.space. Profile URL: thelaunch.space.",
           "sourceUrl": "https://x.com/nkgoutham"
         }
       ],
@@ -2343,7 +2360,7 @@
           "label": "X profile @nkgoutham",
           "url": "https://x.com/nkgoutham",
           "checked": "2026-11-11",
-          "note": "1,328 followers. Bengaluru. Profile link thelaunch.space. Bio is a short model instruction."
+          "note": "Bengaluru. Profile link thelaunch.space. Bio pitches pitchcrew.space."
         },
         {
           "label": "The Launch Space",
@@ -2352,7 +2369,8 @@
           "note": "Custom AI for founder-led service firms."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "markbowley",
@@ -2365,8 +2383,13 @@
       "banner": "/creators/markbowley/banner.jpg",
       "followers": 3147,
       "followersStr": "3.1K",
-      "bio": "UK designer using AI plus 30 years of design work. The bio names Handmark, Winnny, Sparkstation, Breefing, and Fully Fed. The profile link is the More Making newsletter.",
+      "bio": "UK designer using AI plus 30 years of design work. The X bio links Retrospecty and Sparkstation and names Handmark and Winnny. The profile link is the More Making newsletter.",
       "products": [
+        {
+          "name": "Retrospecty",
+          "url": "https://retrospecty.com",
+          "description": "Startup pre-mortem reports. First link in the X bio"
+        },
         {
           "name": "More Making",
           "url": "https://moremaking.substack.com",
@@ -2380,12 +2403,12 @@
         {
           "name": "Breefing",
           "url": "https://breefing.netlify.app",
-          "description": "Linked from the X bio"
+          "description": "Earlier project, still live at breefing.netlify.app. No longer linked from the X bio."
         },
         {
           "name": "Fully Fed",
           "url": "https://fullyfed.crd.co",
-          "description": "Linked from the X bio"
+          "description": "Earlier project, still live. No longer linked from the X bio."
         },
         {
           "name": "Handmark",
@@ -2434,10 +2457,10 @@
           "id": "mark-menu",
           "emoji": "🧩",
           "title": "Line the bio with live URLs",
-          "description": "The bio is a row of marks and links: Handmark, Winnny, Sparkstation, Breefing, Fully Fed. People can try something without a thread.",
+          "description": "The bio is a short row of marks and links: Retrospecty, Sparkstation, Handmark, Winnny. People can try something without a thread.",
           "action": "Keep five or fewer links, each one live. When a project dies, remove the link the same week.",
           "frequency": "Monthly review",
-          "example": "X bio URLs, all responding on Nov 11, 2026, plus the two named accounts.",
+          "example": "X bio URLs on Dec 4, 2026: retrospecty.com and sparkstation.live, plus @hndmark and @usewinnny.",
           "sourceUrl": "https://x.com/markbowley"
         },
         {
@@ -2478,7 +2501,7 @@
         "netlify",
         "ai-shipper"
       ],
-      "currentFocus": "Mark is designing with AI in public from the UK, across Handmark, Winnny, Sparkstation, Breefing, and Fully Fed, and writing More Making.",
+      "currentFocus": "Mark is designing with AI in public from the UK. His bio currently lists Retrospecty, Sparkstation, Handmark, and Winnny, and he writes More Making.",
       "sources": [
         {
           "label": "X profile @markbowley",
@@ -2511,7 +2534,8 @@
           "note": "Live. No usage number verified, so none is shown."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "hacksultan",
@@ -2558,7 +2582,7 @@
         "/creators/hacksultan/media-3.jpg",
         "/creators/hacksultan/media-4.jpg"
       ],
-      "category": "netlify-shippers",
+      "category": "builders",
       "theme": {
         "primary": "#22d3ee",
         "secondary": "#8b5cf6",
@@ -2642,7 +2666,7 @@
       "banner": "/creators/dhruvalgolakiya/banner.jpg",
       "followers": 8247,
       "followersStr": "8.2K",
-      "bio": "23, building products full time and posting the work. The bio says a solo dev agency was scaled to $200K, which is his figure, and links AppGrowKit. Personal site: dhruvalgolakiya.com.",
+      "bio": "Building products full time and posting the work. Ships AppGrowKit, App Store screenshot and ASO tools. Personal site: dhruvalgolakiya.com.",
       "products": [
         {
           "name": "AppGrowKit",
@@ -2656,9 +2680,9 @@
         }
       ],
       "pillars": [
-        "One product link in the bio",
+        "Personal site as the profile link",
         "ASO and screenshots as a concrete job",
-        "Age and pace stated without a fake revenue dashboard",
+        "Pace stated plainly in the bio",
         "Build logs from someone shipping full time"
       ],
       "milestones": [
@@ -2669,10 +2693,6 @@
         {
           "label": "Posts",
           "value": "13,333 on X"
-        },
-        {
-          "label": "Agency note",
-          "value": "$200K, self-reported in the bio"
         }
       ],
       "media": [
@@ -2681,7 +2701,7 @@
         "/creators/dhruvalgolakiya/media-3.jpg",
         "/creators/dhruvalgolakiya/media-4.jpg"
       ],
-      "category": "netlify-shippers",
+      "category": "builders",
       "theme": {
         "primary": "#22d3ee",
         "secondary": "#8b5cf6",
@@ -2701,12 +2721,12 @@
         {
           "id": "dhruval-claim",
           "emoji": "💬",
-          "title": "Label the number you are quoting",
-          "description": "The bio says the solo agency was scaled to $200K. That is his claim. Repeating it is fine if you mark it as his, and if you do not invent a margin or a year he did not give.",
+          "title": "Ship in public, then post the product update",
+          "description": "Ship in public, then post the product update. His July 2026 posts announce AppGrowKit features, the affiliate program, and the agent release one at a time.",
           "action": "If you share a past revenue number, say where it lives (bio, Stripe, a post) and what it is not. Do not graph it.",
           "frequency": "Rarely",
-          "example": "X bio text, Nov 11, 2026.",
-          "sourceUrl": "https://x.com/dhruvalgolakiya"
+          "example": "X posts, July 14-20, 2026, on the AppGrowKit affiliate program and the AppGrowKit agent.",
+          "sourceUrl": "https://x.com/dhruvalgolakiya/status/2079230453626884567"
         },
         {
           "id": "dhruval-pace",
@@ -2737,13 +2757,13 @@
         "ai-shipper",
         "netlify"
       ],
-      "currentFocus": "Dhruval is building products full time, with AppGrowKit (App Store screenshots and ASO tools) as the product in the bio. The $200K agency line is self-reported there.",
+      "currentFocus": "Dhruval is building products full time, led by AppGrowKit (App Store screenshots and ASO tools), which he has posted about since mid-2026.",
       "sources": [
         {
           "label": "X profile @dhruvalgolakiya",
           "url": "https://x.com/dhruvalgolakiya",
           "checked": "2026-11-11",
-          "note": "8,247 followers. Bio states the $200K agency figure and links AppGrowKit."
+          "note": "Bio: full time building products; part time code, design, and posting. Profile link dhruvalgolakiya.com."
         },
         {
           "label": "AppGrowKit",
@@ -2758,7 +2778,8 @@
           "note": "Profile link. Page is thin on server-rendered text."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "idohodl",
@@ -2810,7 +2831,7 @@
         "/creators/idohodl/media-4.jpg",
         "/creators/idohodl/media-5.jpg"
       ],
-      "category": "netlify-shippers",
+      "category": "builders",
       "theme": {
         "primary": "#22d3ee",
         "secondary": "#8b5cf6",
@@ -2941,7 +2962,7 @@
       "milestones": [
         {
           "label": "Followers",
-          "value": "991,367 as of Nov 11, 2026"
+          "value": "997,614 as of Dec 4, 2026"
         },
         {
           "label": "Posts",
@@ -2982,7 +3003,7 @@
           "description": "Photo AI is the largest self-reported line. Interior AI, Nomads, and Hotelist stay in the bio. The portfolio is the strategy, not a pivot announcement.",
           "action": "Lead posts with the product that is moving. Mention the others only when they ship. Do not sunset them in public until you actually do.",
           "frequency": "Weekly",
-          "example": "levels.io/projects, updated November 3, 2026, still lists Photo AI, Interior AI, Nomads.com, and levels.vc as active.",
+          "example": "levels.io/projects, updated November 19, 2026, still lists Photo AI, Interior AI, Nomads.com, and levels.vc as active.",
           "sourceUrl": "https://levels.io/projects"
         },
         {
@@ -2999,10 +3020,10 @@
           "id": "levels-log",
           "emoji": "📝",
           "title": "Keep a public project list",
-          "description": "levels.io/projects is a dated resume of hits and failures, updated November 3, 2026. The failures are the credibility.",
+          "description": "levels.io/projects is a dated resume of hits and failures, updated November 19, 2026. The failures are the credibility.",
           "action": "Maintain one page of everything you shipped, including the dead ones. Date the update. Link it when someone asks what you do.",
           "frequency": "Monthly",
-          "example": "levels.io/projects header: Updated 3 November, 2026.",
+          "example": "levels.io/projects header: Updated 19 November, 2026.",
           "sourceUrl": "https://levels.io/projects"
         }
       ],
@@ -3036,7 +3057,7 @@
           "label": "Project list",
           "url": "https://levels.io/projects",
           "checked": "2026-11-11",
-          "note": "Updated November 3, 2026."
+          "note": "Updated November 19, 2026."
         },
         {
           "label": "Photo AI",
@@ -3057,7 +3078,8 @@
           "note": "Profile link."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "tdinh_me",
@@ -3248,7 +3270,7 @@
         }
       ],
       "pillars": [
-        "One company in the bio",
+        "One company first in the bio, side project second",
         "A short intro page for new followers",
         "AI photos as a finished service",
         "Singapore as the company's base, per his bio"
@@ -3284,7 +3306,7 @@
           "id": "danny-one",
           "emoji": "📸",
           "title": "Let the bio name one company",
-          "description": "The entire bio is one sentence: founder of HeadshotPro, a Singapore-based AI photography company. Older side projects are not in the way.",
+          "description": "The bio leads with one company: founder of HeadshotPro, a Singapore-based AI photography company. The only other line is a free-time project, vibeville.online.",
           "action": "When one company is the job, remove the rest from the bio. Use a single sentence a stranger can repeat.",
           "frequency": "Always on",
           "example": "X bio, Nov 11, 2026.",
@@ -3326,7 +3348,7 @@
         "ai-shipper",
         "verified"
       ],
-      "currentFocus": "Danny is founder of HeadshotPro. The X bio has narrowed to that company, and the profile sends people to a short intro page.",
+      "currentFocus": "Danny is founder of HeadshotPro. His X bio also says he is building vibeville.online in his free time, and the profile sends people to a short intro page.",
       "sources": [
         {
           "label": "X profile @dannypostma",
@@ -3347,7 +3369,8 @@
           "note": "Profile link."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "arvidkahl",
@@ -3633,12 +3656,12 @@
       "banner": "/creators/hnshah/banner.jpg",
       "followers": 368186,
       "followersStr": "368.2K",
-      "bio": "Founder and CEO in San Francisco. The bio says he shares what endures in business, growth, and people, and names Crazy Egg (2005), KISSmetrics (2008), and Nira (2020). Profile link is hiten.com.",
+      "bio": "Founder and CEO in San Francisco, building SaaS for 20+ years. The bio names Crazy Egg (2005), KISSmetrics (2008), and Nira (2020) and promises practical notes on AI, growth, and what's timeless. Profile link is hiten.com.",
       "products": [
         {
           "name": "hiten.com",
           "url": "https://hiten.com/",
-          "description": "Writing. X profile link"
+          "description": "Live AI sessions for operators. X profile link"
         },
         {
           "name": "Crazy Egg",
@@ -3689,7 +3712,7 @@
           "id": "hiten-endure",
           "emoji": "📜",
           "title": "Write what should still be true in five years",
-          "description": "The bio's job description is sharing what endures. That is a filter: if a post expires with the tactic, it does not fit.",
+          "description": "The bio promises practical notes on what's timeless. That is a filter: if a post expires with the tactic, it does not fit.",
           "action": "Draft the post, then cut anything that depends on this month's algorithm. Publish the remaining idea on your site and point X at it.",
           "frequency": "Weekly",
           "example": "X bio, Nov 11, 2026, and the profile link hiten.com.",
@@ -3709,7 +3732,7 @@
           "id": "hiten-site",
           "emoji": "🔗",
           "title": "Own the essay",
-          "description": "hiten.com is the profile link. A 368K account that sends people to someone else's feed is renting the relationship.",
+          "description": "hiten.com is the profile link, and it now sells live AI sessions for operators. A 368K account that sends people to its own page owns the relationship.",
           "action": "Publish the long version on your domain. The X post is the title and one paragraph.",
           "frequency": "Weekly",
           "example": "Profile URL expands to hiten.com.",
@@ -3731,7 +3754,7 @@
         "saas",
         "verified"
       ],
-      "currentFocus": "Hiten is writing at hiten.com about what lasts in business and growth. The bio still anchors him to Crazy Egg, KISSmetrics, and Nira.",
+      "currentFocus": "Hiten runs live AI sessions for operators at hiten.com. The bio still anchors him to Crazy Egg, KISSmetrics, and Nira.",
       "sources": [
         {
           "label": "X profile @hnshah",
@@ -3746,7 +3769,8 @@
           "note": "Profile link. Live."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "damengchen",
@@ -3922,19 +3946,19 @@
         },
         {
           "name": "Free courses",
-          "url": "https://flaviocopes.com/free-courses-for-developers/",
-          "description": "Course library. His Aug 3, 2026 post announced 55; a later summer note says 87"
+          "url": "https://flaviocopes.com/summer-launches/",
+          "description": "Course library. A summer 2026 recap says it reached 87 published courses."
         },
         {
           "name": "AI Workshop",
           "url": "https://flaviocopes.com/courses/ai-workshop/",
-          "description": "Cohort. Enrollment opens November 23, 2026, per the page"
+          "description": "Self-paced video course on working with AI coding agents. $299 one-time, per the page"
         }
       ],
       "pillars": [
         "The site is the product",
         "Free courses as the library, the newsletter as the habit",
-        "A dated cohort when there is a live offer",
+        "Past cohorts packaged as a self-paced course",
         "One email a week, said out loud"
       ],
       "milestones": [
@@ -3982,20 +4006,20 @@
           "id": "flavio-free",
           "emoji": "🆓",
           "title": "Turn the archive into paths",
-          "description": "On August 3, 2026 he published a post about 55 free courses. A later summer recap says the library reached 87. The move is to reorganize old tutorials into courses people can finish.",
+          "description": "A summer 2026 recap says the library reached 87 published courses. The move is to reorganize old tutorials into courses people can finish.",
           "action": "Pick a pile of old posts and turn them into one path with an order. Announce the count and the date. Update the count when you add more.",
           "frequency": "Each release",
-          "example": "flaviocopes.com/free-courses-for-developers/ (Aug 3, 2026) and the summer launches note.",
-          "sourceUrl": "https://flaviocopes.com/free-courses-for-developers/"
+          "example": "flaviocopes.com/summer-launches/, the summer 2026 recap.",
+          "sourceUrl": "https://flaviocopes.com/summer-launches/"
         },
         {
           "id": "flavio-cohort",
           "emoji": "🎓",
-          "title": "Date the paid offer",
-          "description": "The AI Workshop page says enrollment opens November 23, 2026, at a stated Black Friday price. A future offer needs a date, not a vague waitlist.",
+          "title": "Package the past cohorts",
+          "description": "Package the past cohorts. The AI Workshop page now sells every past edition as one self-paced course with a single one-time price.",
           "action": "If you sell a cohort, publish the open date, the price, and what is in it. Do not imply it is open before that date.",
           "frequency": "Each cohort",
-          "example": "flaviocopes.com/courses/ai-workshop/, checked Nov 11, 2026.",
+          "example": "flaviocopes.com/courses/ai-workshop/, checked Dec 4, 2026: self-paced, $299 one-time.",
           "sourceUrl": "https://flaviocopes.com/courses/ai-workshop/"
         },
         {
@@ -4026,7 +4050,7 @@
         "dev-advocate",
         "verified"
       ],
-      "currentFocus": "Flavio is publishing a large free course library and a weekly developer newsletter on flaviocopes.com, and he has an AI Workshop cohort scheduled to open enrollment on November 23, 2026.",
+      "currentFocus": "Flavio is publishing a large free course library and a weekly developer newsletter on flaviocopes.com, and sells AI Workshop as a self-paced video course ($299 one-time).",
       "sources": [
         {
           "label": "X profile @flaviocopes",
@@ -4042,9 +4066,9 @@
         },
         {
           "label": "Free courses",
-          "url": "https://flaviocopes.com/free-courses-for-developers/",
+          "url": "https://flaviocopes.com/summer-launches/",
           "checked": "2026-11-11",
-          "note": "Post updated Aug 3, 2026."
+          "note": "The old free-courses URL now redirects to a newsletter sign-up. The 87-course figure is on the summer recap."
         },
         {
           "label": "Summer launches",
@@ -4056,10 +4080,11 @@
           "label": "AI Workshop",
           "url": "https://flaviocopes.com/courses/ai-workshop/",
           "checked": "2026-11-11",
-          "note": "Enrollment opens November 23, 2026, per the page."
+          "note": "Self-paced, $299 one-time, per the page on Dec 4, 2026."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "thepatwalls",
@@ -4336,7 +4361,7 @@
         {
           "name": "GitHub",
           "url": "https://github.com/NousResearch/hermes-agent",
-          "description": "Releases. v0.23.1 published November 9, 2026"
+          "description": "Releases. v0.23.6 published December 2, 2026"
         },
         {
           "name": "Discord",
@@ -4366,7 +4391,7 @@
         },
         {
           "label": "Latest release",
-          "value": "Hermes Agent v0.23.1 on Nov 9, 2026"
+          "value": "Hermes Agent v0.23.6 on Dec 2, 2026"
         },
         {
           "label": "Verified",
@@ -4434,7 +4459,7 @@
         "ai-shipper",
         "verified"
       ],
-      "currentFocus": "Nous Research is shipping Hermes Agent. Version 0.23.0 landed on November 5, 2026, and 0.23.1 on November 9. The profile link is the Hermes site.",
+      "currentFocus": "Nous Research is shipping Hermes Agent. The latest stable release is v0.23.6, published December 2, 2026 (ET). The profile link is the Hermes site.",
       "sources": [
         {
           "label": "X profile @NousResearch",
@@ -4461,7 +4486,8 @@
           "note": "Live."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "teknium",
@@ -4726,7 +4752,7 @@
       "banner": "/creators/karpathy/banner.jpg",
       "followers": 4442453,
       "followersStr": "4.44M",
-      "bio": "The X bio was empty on November 11, 2026. Public writing and repos still include nanochat and the archived LLM101n course. Press in May 2026 reported that he joined Anthropic's pretraining team and paused Eureka Labs.",
+      "bio": "The X bio is empty. In a May 19, 2026 X post he said he had joined Anthropic to get back to R&D and plans to resume his education work in time. Public repos include nanochat and the archived LLM101n course.",
       "products": [
         {
           "name": "nanochat",
@@ -4800,11 +4826,11 @@
           "id": "karpathy-primary",
           "emoji": "📰",
           "title": "Quote the person, then the headline",
-          "description": "On May 19, 2026, coverage quoted his X post that he was joining Anthropic to get back to R&D. The X bio is empty now, so the role should be dated and sourced, not treated as a bio line.",
+          "description": "On May 19, 2026 he posted that he had joined Anthropic to get back to R&D. The X bio is empty, so the role should be dated and linked to that post, not treated as a bio line.",
           "action": "When you change jobs, one post in your own words is the source. Later bios can stay empty. Anyone summarizing you should date the post.",
           "frequency": "When it happens",
-          "example": "Contemporary coverage of his May 19, 2026 post. His X bio on Nov 11, 2026 was empty, so the role is not copied from the profile.",
-          "sourceUrl": "https://www.startuphub.ai/ai-news/ai-figures/2026/figure-andrej-karpathy-anthropic-pretraining-2026-05-31"
+          "example": "His May 19, 2026 X post. His X bio on Dec 4, 2026 was still empty.",
+          "sourceUrl": "https://x.com/karpathy/status/2056753169888334312"
         }
       ],
       "hooks": [
@@ -4821,7 +4847,7 @@
         "ai-shipper",
         "verified"
       ],
-      "currentFocus": "Karpathy's X bio is empty. In May 2026 he wrote that he was joining Anthropic, and coverage of that move described Eureka Labs as paused. nanochat and the archived LLM101n repo are still the public teaching artifacts.",
+      "currentFocus": "Karpathy's X bio is empty. On May 19, 2026 he posted that he had joined Anthropic and that he plans to resume education work in time. nanochat and the archived LLM101n repo are still the public teaching artifacts.",
       "sources": [
         {
           "label": "X profile @karpathy",
@@ -4842,19 +4868,14 @@
           "note": "Archived. README says the course does not yet exist."
         },
         {
-          "label": "May 2026 coverage",
-          "url": "https://www.startuphub.ai/ai-news/ai-figures/2026/figure-andrej-karpathy-anthropic-pretraining-2026-05-31",
+          "label": "May 19, 2026 post",
+          "url": "https://x.com/karpathy/status/2056753169888334312",
           "checked": "2026-11-11",
-          "note": "Reports the May 19, 2026 move to Anthropic and quotes his post. Secondary source."
-        },
-        {
-          "label": "Eureka status",
-          "url": "https://www.techi.com/company/eureka-labs/",
-          "checked": "2026-11-11",
-          "note": "Describes Eureka as paused after the move. Secondary source."
+          "note": "His May 19, 2026 post. He said he had joined Anthropic to get back to R&D and plans to resume education work in time."
         }
       ],
-      "followersAsOf": "2026-11-11"
+      "followersAsOf": "2026-11-11",
+      "notesRevised": "2026-12-04"
     },
     {
       "id": "stabilityai",
@@ -5012,5 +5033,6 @@
       ],
       "followersAsOf": "2026-11-11"
     }
-  ]
+  ],
+  "textUpdated": "2026-12-04"
 }

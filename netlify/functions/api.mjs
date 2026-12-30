@@ -1,6 +1,7 @@
 import { getStore } from '@netlify/blobs';
 import dataset from '../../shared/creators.json' with { type: 'json' };
 import site from '../../site.json' with { type: 'json' };
+import { personNotice, placeFor, resolveCreatorId, STUDY_NOTICE } from '../../shared/copy.mjs';
 import { buildCorsHeaders, isUntrustedOrigin, jsonResponse } from './_security.mjs';
 
 const METHODS = 'GET, OPTIONS';
@@ -11,14 +12,13 @@ async function mergeWithBlob(store, creator) {
     if (!synced) return creator;
     return {
       ...creator,
-      followers: synced.followers || creator.followers,
-      followersStr: synced.followers ? `${(synced.followers / 1000).toFixed(1)}K+` : creator.followersStr,
-      bio: synced.bio || creator.bio,
+      // Follower counts and bios stay on shared/creators.json. Blob sync is older
+      // and was rewriting both so /api/creators disagreed with /api/export.
       avatar: synced.avatar || creator.avatar,
       banner: synced.banner || creator.banner,
-      recentTweets: synced.posts || [],
+      recentTweets: synced.posts || creator.recentTweets || [],
       scrapedAt: synced.syncedAt,
-      source: synced.source,
+      source: synced.source || creator.source,
     };
   } catch {
     return creator;
@@ -57,11 +57,12 @@ export default async (req) => {
     return jsonResponse(req, {
       ok: true,
       service: 'creatorplaybooks',
-      version: dataset.version || '1.1.0',
+      version: dataset.version || '1.2.0',
       creators: dataset.stats.creators,
       plays: dataset.stats.plays,
       places: dataset.stats.places,
       agentApi: true,
+      notice: STUDY_NOTICE,
       time: new Date().toISOString(),
     }, 200, METHODS);
   }
@@ -90,8 +91,9 @@ export default async (req) => {
       );
     }
     return jsonResponse(req, {
-      version: dataset.version || '1.1.0',
+      version: dataset.version || '1.2.0',
       count: list.length,
+      notice: STUDY_NOTICE,
       creators: list.map((c) => ({
         id: c.id,
         handle: c.handle,
@@ -99,6 +101,8 @@ export default async (req) => {
         emoji: c.emoji,
         status: c.status,
         category: c.category,
+        place: placeFor(c, dataset.places),
+        siteOwner: c.siteOwner === true,
         followersStr: c.followersStr,
         bio: c.bio,
         tags: c.tags || [],
@@ -109,7 +113,9 @@ export default async (req) => {
   }
 
   if (path === 'creator') {
-    const id = (url.searchParams.get('id') || 'maya').trim().toLowerCase();
+    const resolved = resolveCreatorId(url.searchParams);
+    if (!resolved.ok) return jsonResponse(req, resolved.body, resolved.status, METHODS);
+    const id = resolved.id;
     const creator = mergedCreators.find((c) => c.id.toLowerCase() === id);
     if (!creator) {
       return jsonResponse(req, { error: 'Creator not found', id }, 404, METHODS);
@@ -141,7 +147,10 @@ export default async (req) => {
         currentFocus: creator.currentFocus || '',
         followersAsOf: creator.followersAsOf || null,
         sources: creator.sources || [],
+        place: placeFor(creator, dataset.places),
+        siteOwner: creator.siteOwner === true,
       },
+      notice: personNotice(creator.name),
     };
 
     if (include('category') || include('theme')) {
@@ -169,16 +178,18 @@ export default async (req) => {
   }
 
   if (path === 'playbook') {
-    const creatorId = (url.searchParams.get('creator') || 'maya').trim().toLowerCase();
-    const creator = mergedCreators.find((c) => c.id.toLowerCase() === creatorId);
-    if (!creator) return jsonResponse(req, { error: 'Creator not found', creator: creatorId }, 404, METHODS);
-    return jsonResponse(req, { creatorId: creator.id, creator: creator.name, status: creator.status, count: creator.plays.length, plays: creator.plays }, 200, METHODS);
+    const resolved = resolveCreatorId(url.searchParams);
+    if (!resolved.ok) return jsonResponse(req, resolved.body, resolved.status, METHODS);
+    const creator = mergedCreators.find((c) => c.id.toLowerCase() === resolved.id);
+    if (!creator) return jsonResponse(req, { error: 'Creator not found', creator: resolved.id }, 404, METHODS);
+    return jsonResponse(req, { creatorId: creator.id, creator: creator.name, status: creator.status, count: creator.plays.length, plays: creator.plays, notice: personNotice(creator.name) }, 200, METHODS);
   }
 
   if (path === 'ideas') {
-    const creatorId = (url.searchParams.get('creator') || 'maya').trim().toLowerCase();
-    const creator = mergedCreators.find((c) => c.id.toLowerCase() === creatorId);
-    if (!creator) return jsonResponse(req, { error: 'Creator not found', creator: creatorId }, 404, METHODS);
+    const resolved = resolveCreatorId(url.searchParams);
+    if (!resolved.ok) return jsonResponse(req, resolved.body, resolved.status, METHODS);
+    const creator = mergedCreators.find((c) => c.id.toLowerCase() === resolved.id);
+    if (!creator) return jsonResponse(req, { error: 'Creator not found', creator: resolved.id }, 404, METHODS);
     const parsed = Number.parseInt(url.searchParams.get('count') || '6', 10);
     const count = Number.isFinite(parsed) ? Math.min(20, Math.max(1, parsed)) : 6;
     return jsonResponse(req, { creatorId: creator.id, creator: creator.name, count, ideas: generateIdeas(creator, count) }, 200, METHODS);

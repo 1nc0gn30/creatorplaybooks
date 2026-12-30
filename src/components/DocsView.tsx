@@ -17,12 +17,12 @@ export function DocsView({ activeCreator }: { activeCreator: CreatorProfile }) {
   const apiBase = useMemo(() => resolveApiBase(), []);
 
   const endpoints = [
-    { method: 'GET', path: '/health', desc: 'Service telemetry, version (1.1.0), and creator/play/place totals' },
-    { method: 'GET', path: '/api/creators', desc: 'Full 35-mentor index (supports ?q=, ?category=, ?tag=)' },
-    { method: 'GET', path: `/api/creator?id=${activeCreator.id}&expand=all`, desc: 'One mentor with plays, hooks, angles, products, and verified sources' },
-    { method: 'GET', path: `/api/playbook?creator=${activeCreator.id}`, desc: 'Repeatable plays only for a specific mentor' },
-    { method: 'GET', path: `/api/ideas?creator=${activeCreator.id}&count=6`, desc: 'Draft post ideas synthesized from that mentor’s hooks and angles' },
-    { method: 'GET', path: `/api/export?creator=${activeCreator.id}`, desc: 'Downloadable JSON agent-kit bundle (add &format=md for a Markdown pack)' },
+    { method: 'GET', path: '/health', desc: 'Service telemetry, version (1.2.0), and creator/play/place totals. JSON on Netlify and on loopback.' },
+    { method: 'GET', path: '/api/creators', desc: 'Full 35-builder index (supports ?q=, ?category=, ?tag=). Each row includes place. Follower counts match shared/creators.json.' },
+    { method: 'GET', path: `/api/creator?id=${activeCreator.id}&expand=all`, desc: 'One builder with plays, hooks, angles, products, and sources. id and creator are aliases. Missing id is 400, unknown id is 404.' },
+    { method: 'GET', path: `/api/playbook?creator=${activeCreator.id}`, desc: 'Repeatable plays for one builder. id= is accepted as an alias of creator=.' },
+    { method: 'GET', path: `/api/ideas?creator=${activeCreator.id}&count=6`, desc: 'Draft post ideas synthesized from that builder’s public hooks and angles' },
+    { method: 'GET', path: `/api/export?creator=${activeCreator.id}`, desc: 'JSON agent kit. format=md, format=csv, or format=zip. Other format values return 400.' },
   ];
 
   const handleCopy = (fullUrl: string, path: string) => {
@@ -35,10 +35,10 @@ export function DocsView({ activeCreator }: { activeCreator: CreatorProfile }) {
     <div className="page docs-page">
       <div className="docs-header">
         <div className="docs-header-badge">
-          Reference · v1.1.0
+          Reference · v1.2.0
         </div>
         <h2 className="page-title">API &amp; Agent Protocol</h2>
-        <p className="page-subtitle">Each mentor is served from the same shared dataset (shared/creators.json) both locally on 127.0.0.1:5185 and on Netlify Functions.</p>
+        <p className="page-subtitle">Each builder page is served from the same shared dataset (shared/creators.json) both locally on 127.0.0.1:5185 and on Netlify Functions. These notes are an independent study. The people listed are not affiliated with CreatorPlaybooks.</p>
       </div>
 
       <div className="docs-overview-grid">

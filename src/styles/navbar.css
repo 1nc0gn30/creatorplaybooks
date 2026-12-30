@@ -209,6 +209,12 @@
   letter-spacing: 0.02em;
 }
 
+a.tab,
+a.nav-sheet-link {
+  color: inherit;
+  text-decoration: none;
+}
+
 .nav-logout {
   width: 34px;
   height: 34px;

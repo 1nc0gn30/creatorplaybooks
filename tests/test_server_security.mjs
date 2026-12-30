@@ -151,6 +151,30 @@ test('server.mjs security, HTTP/API, path traversal, Host/Origin, and body limit
     const missingApi = await rawRequest({ port, reqPath: '/api/does-not-exist' });
     assert.equal(missingApi.status, 404);
     assert.match(missingApi.headers['content-type'], /application\/json/);
+
+    const byId = await rawRequest({ port, reqPath: '/api/playbook?id=levelsio' });
+    assert.equal(byId.status, 200);
+    assert.equal(JSON.parse(byId.body).creatorId, 'levelsio');
+
+    const missingId = await rawRequest({ port, reqPath: '/api/creator' });
+    assert.equal(missingId.status, 400);
+
+    const unknownId = await rawRequest({ port, reqPath: '/api/export?id=not-a-real-slug&format=md' });
+    assert.equal(unknownId.status, 404);
+
+    const badFormat = await rawRequest({ port, reqPath: '/api/export?creator=maya&format=xml' });
+    assert.equal(badFormat.status, 400);
+
+    const csv = await rawRequest({ port, reqPath: '/api/export?creator=maya&format=csv' });
+    assert.equal(csv.status, 200);
+    assert.match(csv.headers['content-type'], /text\/csv/);
+    assert.match(csv.body, /maya-show/);
+
+    const creators = JSON.parse(listRes.body);
+    const mayaRow = creators.creators.find((row) => row.id === 'maya');
+    assert.equal(mayaRow.followersStr, '4.2K');
+    assert.equal(typeof mayaRow.place, 'string');
+    assert.ok(creators.notice && creators.notice.includes('not affiliated'));
   });
 
   await t.test('Malformed JSON -> 400 JSON and >1 MiB POST body -> 413 JSON', async () => {
