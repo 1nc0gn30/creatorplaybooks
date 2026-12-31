@@ -38,10 +38,10 @@ const CANVAS_W = 1500;
 const CANVAS_H = 1150;
 
 const CATEGORY_CLUSTERS: Record<string, { x: number; y: number; label: string; color: string }> = {
-  'netlify-shippers': { x: 360, y: 360, label: 'Netlify', color: '#22d3ee' },
-  'builders':         { x: 1240, y: 780, label: 'Builders', color: '#a3e635' },
-  'indie-hackers':    { x: 1000, y: 310, label: 'Indie Hackers',  color: '#f59e0b' },
-  'big-players':      { x: 720, y: 820, label: 'Big Players',      color: '#ec4899' },
+  'first-principles':    { x: 360, y: 340, label: 'Science & First Principles', color: '#d4af37' },
+  'systems-engineering': { x: 1120, y: 340, label: 'Computing & Systems',       color: '#38bdf8' },
+  'product-design':      { x: 420, y: 820, label: 'Product Vision & Craft',     color: '#34d399' },
+  'growth-distribution': { x: 1080, y: 820, label: 'Strategy & Growth',         color: '#f59e0b' },
 };
 
 function computeBezier(from: { x: number; y: number }, to: { x: number; y: number }) {
@@ -581,14 +581,14 @@ export function PlaybookFlow({ creators, onOpenCreator }: PlaybookFlowProps) {
                   </div>
                   <div className="flow-card-info">
                     <h3>{expandedNodeData.creator.name}</h3>
-                    <span>{expandedNodeData.creator.handle}</span>
+                    <span>{expandedNodeData.creator.era || expandedNodeData.creator.handle}</span>
                   </div>
                 </div>
                 <p className="flow-card-bio">{expandedNodeData.creator.bio.split('\n')[0]}</p>
                 <div className="flow-card-stats">
                   <div className="flow-card-stat">
-                    <span className="flow-card-stat-val">{expandedNodeData.creator.followersStr}</span>
-                    <span className="flow-card-stat-lbl">Followers</span>
+                    <span className="flow-card-stat-val">{expandedNodeData.creator.domain || expandedNodeData.creator.category}</span>
+                    <span className="flow-card-stat-lbl">Domain</span>
                   </div>
                   <div className="flow-card-stat">
                     <span className="flow-card-stat-val">{expandedNodeData.creator.plays.length}</span>

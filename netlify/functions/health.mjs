@@ -1,5 +1,5 @@
 import dataset from '../../shared/creators.json' with { type: 'json' };
-import { STUDY_NOTICE } from '../../shared/copy.mjs';
+import { STUDY_NOTICE, VERSION } from '../../shared/copy.mjs';
 import { buildCorsHeaders, isUntrustedOrigin, jsonResponse } from './_security.mjs';
 
 const METHODS = 'GET, OPTIONS';
@@ -17,11 +17,14 @@ export default async (req) => {
   return jsonResponse(req, {
     ok: true,
     service: 'creatorplaybooks',
-    version: dataset.version || '1.2.0',
+    version: dataset.version || VERSION,
     creators: dataset.stats.creators,
     plays: dataset.stats.plays,
     places: dataset.stats.places,
     agentApi: true,
+    agentPipe: true,
+    autobotReady: true,
+    xDependencyRemoved: true,
     notice: STUDY_NOTICE,
     time: new Date().toISOString(),
   }, 200, METHODS);

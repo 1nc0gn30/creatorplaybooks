@@ -43,7 +43,7 @@ const VIEWS = [
   { path: '/dashboard', label: 'Dashboard' },
   { path: '/members', label: 'Members workspace' },
   { path: '/me', label: 'Your notes' },
-  { path: '/docs', label: 'API notes' },
+  { path: '/docs', label: 'API & Agent Pipe Protocol' },
 ];
 
 function escapeHtml(value) {
@@ -75,15 +75,16 @@ function render(html, meta) {
   next = setMeta(next, 'property', 'og:url', meta.url);
   next = setMeta(next, 'property', 'og:type', meta.type || 'website');
   const image = meta.image || `${origin}/og-card.png`;
+  const alt = meta.imageAlt || `CreatorPlaybooks — ${dataset.creators.length} timeless innovators and pipeable AI agent packs`;
   next = setMeta(next, 'property', 'og:image', image);
   next = setMeta(next, 'property', 'og:image:width', String(OG_WIDTH));
   next = setMeta(next, 'property', 'og:image:height', String(OG_HEIGHT));
-  next = setMeta(next, 'property', 'og:image:alt', 'CreatorPlaybooks — notes from 35 public builders');
+  next = setMeta(next, 'property', 'og:image:alt', alt);
   next = setMeta(next, 'property', 'og:locale', 'en_US');
   next = setMeta(next, 'name', 'twitter:title', meta.title);
   next = setMeta(next, 'name', 'twitter:description', meta.description);
   next = setMeta(next, 'name', 'twitter:image', image);
-  next = setMeta(next, 'name', 'twitter:image:alt', 'CreatorPlaybooks — notes from 35 public builders');
+  next = setMeta(next, 'name', 'twitter:image:alt', alt);
   const canonical = `<link rel="canonical" href="${meta.url}" />`;
   if (/<link rel="canonical"/i.test(next)) {
     next = next.replace(/<link rel="canonical"[^>]*>/i, canonical);
@@ -105,28 +106,28 @@ function render(html, meta) {
 function directoryBody() {
   const links = dataset.creators.map((creator) => {
     const place = placeFor(creator, dataset.places);
-    return `<li><a href="/mentors/${creator.id}">${escapeHtml(creator.name)}</a> (${escapeHtml(creator.handle)})${place ? ` — ${escapeHtml(place)}` : ''}${creator.siteOwner ? ' — Site owner' : ''}</li>`;
+    return `<li><a href="/mentors/${creator.id}">${escapeHtml(creator.name)}</a> (${escapeHtml(creator.era || creator.handle)})${place ? ` — ${escapeHtml(place)}` : ''} · <a href="/packs/${creator.id}.md">SKILL.md</a> · <a href="/packs/${creator.id}.autobot.json">AutoBot JSON</a></li>`;
   }).join('');
   const sections = VIEWS.map((view) => `<li><a href="${view.path}">${escapeHtml(view.label)}</a></li>`).join('');
-  return `<p>${escapeHtml(STUDY_NOTICE)}</p><h2>Builders</h2><ul>${links}</ul><h2>Sections</h2><ul>${sections}</ul><p><a href="/mentor-x-share-kit.html">Builder share kit</a></p>`;
+  return `<p>${escapeHtml(STUDY_NOTICE)}</p><h2>Innovators &amp; Creators</h2><ul>${links}</ul><h2>Sections</h2><ul>${sections}</ul><p><a href="/llms.txt">llms.txt agent index</a> · <a href="/mentor-x-share-kit.html">Agent Pack Directory</a></p>`;
 }
 
 function mentorBody(creator) {
   const place = placeFor(creator, dataset.places);
   const verified = formatStamp(lastVerified(creator));
-  const revised = formatStamp(creator.notesRevised);
   const plays = (creator.plays || []).map((play) => (
     `<li><a href="/plays/${play.id}">${escapeHtml(play.title)}</a> — ${escapeHtml(play.description)}</li>`
   )).join('');
+  const models = (creator.mentalModels || []).map((m) => `<li>${escapeHtml(m)}</li>`).join('');
   const related = relatedCreators(creator, dataset.creators, dataset.places).map((other) => (
     `<li><a href="/mentors/${other.id}">${escapeHtml(other.name)}</a></li>`
   )).join('');
-  return `<p>${escapeHtml(personNotice(creator.name))}</p>${creator.siteOwner ? '<p><strong>Site owner.</strong> Neal Frazier publishes CreatorPlaybooks.</p>' : ''}<p>${verified ? `Last verified ${escapeHtml(verified)}. ` : ''}${revised ? `Notes revised ${escapeHtml(revised)}. ` : ''}${escapeHtml(creator.followersStr)} on X${creator.followersAsOf ? ` as of ${escapeHtml(formatStamp(creator.followersAsOf) || creator.followersAsOf)}` : ''}${place ? ` · ${escapeHtml(place)}` : ''}.</p><p>${escapeHtml(creator.bio)}</p>${creator.currentFocus ? `<p>${escapeHtml(creator.currentFocus)}</p>` : ''}<h2>Plays</h2><ul>${plays}</ul>${related ? `<h2>Related builders</h2><ul>${related}</ul>` : ''}<p><a href="/">All builders</a> · <a href="https://x.com/${escapeHtml(creator.xHandle)}">${escapeHtml(creator.handle)} on X</a></p>`;
+  return `<p>${escapeHtml(personNotice(creator.name))}</p><p>${verified ? `Verified ${escapeHtml(verified)}. ` : ''}${escapeHtml(creator.followersStr)}${place ? ` · ${escapeHtml(place)}` : ''}.</p><p>${escapeHtml(creator.bio)}</p>${creator.currentFocus ? `<p>${escapeHtml(creator.currentFocus)}</p>` : ''}${models ? `<h2>Mental Models</h2><ul>${models}</ul>` : ''}<h2>Operational Plays</h2><ul>${plays}</ul><h2>Pipe to Any AI Agent</h2><ul><li><a href="/packs/${creator.id}.md">SKILL.md pack</a></li><li><a href="/packs/${creator.id}.txt">Raw system prompt (.txt)</a></li><li><a href="/packs/${creator.id}.autobot.json">Zoth AutoBot Forge Blueprint (.json)</a></li></ul>${related ? `<h2>Related thinkers</h2><ul>${related}</ul>` : ''}<p><a href="/">All innovators</a></p>`;
 }
 
 function viewBody(label) {
-  const links = dataset.creators.slice(0, 35).map((creator) => `<li><a href="/mentors/${creator.id}">${escapeHtml(creator.name)}</a></li>`).join('');
-  return `<p>${escapeHtml(viewDescription(label))}</p><p>${escapeHtml(STUDY_NOTICE)}</p><p><a href="/">Back to the directory</a></p><h2>Builders</h2><ul>${links}</ul>`;
+  const links = dataset.creators.map((creator) => `<li><a href="/mentors/${creator.id}">${escapeHtml(creator.name)}</a></li>`).join('');
+  return `<p>${escapeHtml(viewDescription(label))}</p><p>${escapeHtml(STUDY_NOTICE)}</p><p><a href="/">Back to the directory</a></p><h2>Innovators</h2><ul>${links}</ul>`;
 }
 
 function writeRoute(routePath, html) {
@@ -136,13 +137,15 @@ function writeRoute(routePath, html) {
   fs.writeFileSync(file, html);
 }
 
+const playCount = dataset.creators.reduce((sum, creator) => sum + (creator.plays || []).length, 0);
+
 const home = render(shell, {
   title: homeTitle(),
   description: homeDescription(),
   url: `${origin}/`,
   type: 'website',
-  h1: 'Notes from builders <em>who do not all live in one city.</em>',
-  lead: 'CreatorPlaybooks is a reading list of 35 public builders across 20 places with 115 repeatable plays. The people listed are not affiliated with this site.',
+  h1: `Operational playbooks from history's sharpest minds — <em>pipeable into any AI agent.</em>`,
+  lead: `CreatorPlaybooks distills ${dataset.creators.length} historical and modern innovators across ${dataset.places.length} places into ${playCount} structured plays, mental models, and Zoth AutoBot blueprints.`,
   body: directoryBody(),
   ld: homeGraph(dataset.creators, origin),
 });
@@ -151,13 +154,15 @@ writeRoute('/', home);
 for (const creator of dataset.creators) {
   const summary = creator.currentFocus || creator.bio;
   const card = `${origin}/og/mentors/${creator.id}.png`;
+  const primarySource = (creator.sources && creator.sources[0] && creator.sources[0].url) || `${origin}/mentors/${creator.id}`;
   writeRoute(`/mentors/${creator.id}`, render(shell, {
-    title: mentorTitle(creator.name, creator.handle),
+    title: mentorTitle(creator.name, creator.domain || creator.handle),
     description: mentorDescription(creator.name, summary),
     url: `${origin}/mentors/${creator.id}`,
     image: card,
+    imageAlt: `${creator.name} — operational playbook and AI agent pack`,
     type: 'article',
-    h1: `${escapeHtml(creator.name)} <em>${escapeHtml(creator.handle)}</em>`,
+    h1: `${escapeHtml(creator.name)} <em>${escapeHtml(creator.era || creator.domain || '')}</em>`,
     lead: personNotice(creator.name),
     body: mentorBody(creator),
     ld: mentorGraph(creator, origin),
@@ -168,20 +173,21 @@ for (const creator of dataset.creators) {
       description: playDescription(play, creator),
       url: `${origin}/plays/${play.id}`,
       image: card,
+      imageAlt: `${play.title} — ${creator.name} playbook`,
       type: 'article',
       h1: escapeHtml(play.title),
-      lead: `${creator.name} (${creator.handle}). ${personNotice(creator.name)}`,
-      body: `<p><a href="/mentors/${creator.id}">${escapeHtml(creator.name)}</a> · cadence ${escapeHtml(play.frequency)}</p><p>${escapeHtml(play.description)}</p>${play.example ? `<p>${escapeHtml(play.example)}</p>` : ''}<p>${escapeHtml(play.action)}</p><p><a href="/mentors/${creator.id}">All notes on ${escapeHtml(creator.name)}</a></p>`,
+      lead: `${creator.name} (${creator.domain || creator.era || ''}). ${personNotice(creator.name)}`,
+      body: `<p><a href="/mentors/${creator.id}">${escapeHtml(creator.name)}</a> · cadence ${escapeHtml(play.frequency)}</p><p>${escapeHtml(play.description)}</p>${play.example ? `<p>${escapeHtml(play.example)}</p>` : ''}<p>${escapeHtml(play.action)}</p><p><a href="/mentors/${creator.id}">All notes on ${escapeHtml(creator.name)}</a> · <a href="/packs/${creator.id}.md">Pipe as SKILL.md</a></p>`,
       ld: graphLd([
         webAppNode(origin),
         {
           '@type': 'Article',
           headline: play.title,
           description: playDescription(play, creator),
-          dateModified: creator.notesRevised || creator.followersAsOf || dataset.checkedDate,
+          dateModified: creator.notesRevised || dataset.checkedDate,
           url: `${origin}/plays/${play.id}`,
           author: { '@type': 'Organization', name: 'Neal Frazier Tech', url: 'https://nealfrazier.tech' },
-          about: { '@type': 'Person', name: creator.name, url: `https://x.com/${creator.xHandle}` },
+          about: { '@type': 'Person', name: creator.name, url: primarySource },
         },
       ]),
     }));
@@ -201,5 +207,4 @@ for (const view of VIEWS) {
   }));
 }
 
-const playCount = dataset.creators.reduce((sum, creator) => sum + (creator.plays || []).length, 0);
-console.log(`prerendered home, ${dataset.creators.length} builders, ${playCount} plays, and ${VIEWS.length} sections`);
+console.log(`prerendered home, ${dataset.creators.length} creators, ${playCount} plays, and ${VIEWS.length} sections`);

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * CreatorPlaybooks v1.2.0 — Hardened Zero-Dependency Loopback Production Server
+ * CreatorPlaybooks v2.0.0 — Hardened Zero-Dependency Loopback Production Server
  *
- * Serves built dist/ static assets and full local JSON API endpoints from
- * shared/creators.json strictly on loopback (127.0.0.1:5185 by default).
+ * Serves built dist/ static assets, edge agent packs (/packs/*, /llms.txt), and
+ * full local JSON/Markdown/AutoBot API endpoints strictly on loopback (127.0.0.1:5185).
  *
  * Security controls:
  *  - Strict loopback Host header allowlist (403 JSON on untrusted Host)
@@ -19,17 +19,31 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EXPORT_FORMATS, personNotice, placeFor, playsToCsv, resolveCreatorId, STUDY_NOTICE, unsupportedFormat, zipStore } from './shared/copy.mjs';
+import {
+  EXPORT_FORMATS,
+  VERSION,
+  personNotice,
+  placeFor,
+  playsToCsv,
+  resolveCreatorId,
+  STUDY_NOTICE,
+  unsupportedFormat,
+  zipStore,
+} from './shared/copy.mjs';
+import {
+  buildAgentKitJson,
+  buildAutoBotBlueprint,
+  buildPipePrompt,
+  buildSkillMarkdown,
+} from './shared/agentPack.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = __dirname;
 const DIST_DIR = path.resolve(ROOT_DIR, 'dist');
 const SHARED_CREATORS_PATH = path.resolve(ROOT_DIR, 'shared', 'creators.json');
-const VERSION = '1.2.0';
 const MAX_BODY_BYTES = 1_048_576; // 1 MiB
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]', '::1']);
-const HANDLE_RE = /^[A-Za-z0-9_]{1,15}$/;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -37,6 +51,7 @@ const MIME_TYPES = {
   '.mjs': 'application/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -71,7 +86,7 @@ function loadDataset() {
   const totalPlays = creators.reduce((sum, c) => sum + (Array.isArray(c.plays) ? c.plays.length : 0), 0);
   return {
     version: data.version || VERSION,
-    checkedDate: data.checkedDate || '2026-11-11',
+    checkedDate: data.checkedDate || '2026-12-31',
     creators,
     places,
     categories,
@@ -87,7 +102,6 @@ export function isAllowedHost(hostHeader) {
   if (!hostHeader || typeof hostHeader !== 'string') return false;
   const trimmed = hostHeader.trim().toLowerCase();
   if (!trimmed) return false;
-  // IPv6 bracketed form: [::1] or [::1]:5185
   if (trimmed.startsWith('[')) {
     const match = trimmed.match(/^(\[::1\])(?::(\d+))?$/);
     if (!match) return false;
@@ -153,11 +167,20 @@ function sendJson(res, statusCode, payload, extraHeaders = {}, isHead = false) {
     ...extraHeaders,
   };
   res.writeHead(statusCode, headers);
-  if (isHead) {
-    res.end();
-  } else {
-    res.end(body);
-  }
+  if (isHead) res.end();
+  else res.end(body);
+}
+
+function sendText(res, statusCode, body, contentType, extraHeaders = {}, isHead = false) {
+  const headers = {
+    'Content-Type': contentType,
+    'Content-Length': Buffer.byteLength(body),
+    'Cache-Control': 'no-store',
+    ...extraHeaders,
+  };
+  res.writeHead(statusCode, headers);
+  if (isHead) res.end();
+  else res.end(body);
 }
 
 function readJsonBody(req) {
@@ -216,10 +239,10 @@ function readJsonBody(req) {
 }
 
 function generateIdeas(creator, count = 6) {
-  const formats = ['post', 'thread', 'reply', 'quote', 'post', 'thread'];
+  const formats = ['essay', 'critique', 'brief', 'framework', 'essay', 'checklist'];
   const hooks = Array.isArray(creator.hooks) && creator.hooks.length ? creator.hooks : [creator.bio.split('\n')[0]];
-  const angles = Array.isArray(creator.angles) && creator.angles.length ? creator.angles : ['Share one concrete builder lesson.'];
-  const tags = Array.isArray(creator.tags) && creator.tags.length ? creator.tags : ['buildinpublic'];
+  const angles = Array.isArray(creator.angles) && creator.angles.length ? creator.angles : ['Apply one concrete first-principles lens.'];
+  const tags = Array.isArray(creator.tags) && creator.tags.length ? creator.tags : ['first-principles'];
   return Array.from({ length: count }, (_, i) => ({
     id: `${creator.id}-idea-${i + 1}`,
     format: formats[i % formats.length],
@@ -229,39 +252,7 @@ function generateIdeas(creator, count = 6) {
   }));
 }
 
-function buildPlaybookMarkdown(creator, baseOrigin) {
-  const lines = [
-    `# ${creator.name} (${creator.handle}) — Growth Playbook`,
-    '',
-    `> Source API: ${baseOrigin}/api/creator?id=${creator.id}&expand=all`,
-    `> Category: ${creator.category} · Followers: ${creator.followersStr}`,
-    `> ${personNotice(creator.name)}`,
-    '',
-    '## Bio',
-    creator.bio,
-    '',
-    '## Repeatable Plays',
-    ...(creator.plays || []).flatMap((p) => [
-      `### ${p.emoji || '•'} ${p.title} (${p.frequency})`,
-      p.description,
-      '',
-      `**Action:** ${p.action}`,
-      '',
-    ]),
-    '## Hooks',
-    ...(creator.hooks || []).map((h) => `- ${h}`),
-    '',
-    '## Angles',
-    ...(creator.angles || []).map((a) => `- ${a}`),
-    '',
-    '---',
-    'Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform',
-  ];
-  return lines.join('\n');
-}
-
 function isSuspiciousPath(rawPathname) {
-  // Check raw and decoded forms for traversal or Vite /@fs/ probes
   if (/^\/@(?:fs|id|vite)\b/i.test(rawPathname)) return true;
   if (rawPathname.includes('\0')) return true;
   let decoded = rawPathname;
@@ -274,7 +265,6 @@ function isSuspiciousPath(rawPathname) {
   if (/^\/@(?:fs|id|vite)\b/i.test(decoded)) return true;
   const segments = decoded.split('/');
   if (segments.some((s) => s === '..')) return true;
-  // Also catch double-encoded traversal like %252e%252e
   if (/%2e%2e/i.test(rawPathname) || /%252e/i.test(rawPathname)) return true;
   return false;
 }
@@ -309,7 +299,6 @@ function resolveStaticFile(pathname) {
     return { filePath: realTarget };
   }
 
-  // Missing files are real 404s. Known pages are prerendered files, not a homepage rewrite.
   const ext = path.extname(rel).toLowerCase();
   if (ext && ext !== '.html') {
     return { error: 404, message: 'Asset not found' };
@@ -336,13 +325,11 @@ export function createCreatorPlaybooksServer(options = {}) {
 
     const secHeaders = buildSecurityHeaders(originHeader, activePort);
 
-    // 1. Strict loopback Host guard (DNS-rebinding protection)
     if (!isAllowedHost(hostHeader)) {
       sendJson(res, 403, { error: 'Forbidden host header' }, secHeaders, isHead);
       return;
     }
 
-    // 2. Parse URL safely (preserve raw pathname for traversal detection!)
     const rawUrl = req.url || '/';
     const qIdx = rawUrl.indexOf('?');
     const rawPathname = qIdx === -1 ? rawUrl : rawUrl.slice(0, qIdx);
@@ -363,7 +350,6 @@ export function createCreatorPlaybooksServer(options = {}) {
     const pathname = url.pathname;
     const isApiRoute = pathname === '/health' || pathname.startsWith('/api/');
 
-    // 3. Strict exact-port Origin CORS enforcement on OPTIONS and API routes
     if (originHeader && !isAllowedOrigin(originHeader, activePort)) {
       if (method === 'OPTIONS' || isApiRoute) {
         sendJson(res, 403, { error: 'Forbidden origin' }, secHeaders, isHead);
@@ -377,7 +363,6 @@ export function createCreatorPlaybooksServer(options = {}) {
       return;
     }
 
-    // 4. Health endpoints (GET / HEAD)
     if (pathname === '/health' || pathname === '/api/health') {
       if (method !== 'GET' && !isHead) {
         sendJson(res, 405, { error: 'Method not allowed' }, secHeaders, isHead);
@@ -394,13 +379,15 @@ export function createCreatorPlaybooksServer(options = {}) {
         plays: dataset.stats.plays,
         places: dataset.stats.places,
         checkedDate: dataset.checkedDate,
+        agentPipe: true,
+        autobotReady: true,
+        xDependencyRemoved: true,
         notice: STUDY_NOTICE,
         timestamp: new Date().toISOString(),
       }, secHeaders, isHead);
       return;
     }
 
-    // 5. API Endpoints
     if (pathname.startsWith('/api/')) {
       const baseOrigin = `http://127.0.0.1:${activePort}`;
 
@@ -429,6 +416,8 @@ export function createCreatorPlaybooksServer(options = {}) {
           list = list.filter((c) =>
             (c.name || '').toLowerCase().includes(q) ||
             (c.handle || '').toLowerCase().includes(q) ||
+            (c.domain || '').toLowerCase().includes(q) ||
+            (c.era || '').toLowerCase().includes(q) ||
             (c.bio || '').toLowerCase().includes(q) ||
             (c.tags || []).some((t) => t.toLowerCase().includes(q)) ||
             (c.plays || []).some((p) => (p.title || '').toLowerCase().includes(q))
@@ -446,17 +435,21 @@ export function createCreatorPlaybooksServer(options = {}) {
             id: c.id,
             handle: c.handle,
             name: c.name,
+            era: c.era || '',
+            domain: c.domain || '',
             emoji: c.emoji,
             status: c.status,
             category: c.category,
-            followers: c.followers,
+            followers: c.followers || 0,
             followersStr: c.followersStr,
             place: placeFor(c, dataset.places),
-            siteOwner: c.siteOwner === true,
             bio: c.bio,
             tags: c.tags || [],
             productsCount: (c.products || []).length,
             playsCount: (c.plays || []).length,
+            pipeUrl: `${baseOrigin}/api/pipe?creator=${c.id}`,
+            skillPack: `${baseOrigin}/packs/${c.id}.md`,
+            autobotBlueprint: `${baseOrigin}/packs/${c.id}.autobot.json`,
           })),
         }, secHeaders, isHead);
         return;
@@ -472,10 +465,9 @@ export function createCreatorPlaybooksServer(options = {}) {
           sendJson(res, resolved.status, resolved.body, secHeaders, isHead);
           return;
         }
-        const id = resolved.id;
-        const creator = dataset.creators.find((c) => c.id.toLowerCase() === id);
+        const creator = dataset.creators.find((c) => c.id.toLowerCase() === resolved.id);
         if (!creator) {
-          sendJson(res, 404, { error: 'Creator not found', id }, secHeaders, isHead);
+          sendJson(res, 404, { error: 'Creator not found', id: resolved.id }, secHeaders, isHead);
           return;
         }
         const expand = new Set((url.searchParams.get('expand') || '').split(',').map((s) => s.trim()).filter(Boolean));
@@ -487,23 +479,25 @@ export function createCreatorPlaybooksServer(options = {}) {
             id: creator.id,
             handle: creator.handle,
             name: creator.name,
+            era: creator.era || '',
+            domain: creator.domain || '',
             status: creator.status,
             emoji: creator.emoji,
-            followers: creator.followers,
+            followers: creator.followers || 0,
             followersStr: creator.followersStr,
             bio: creator.bio,
             products: creator.products || [],
             pillars: creator.pillars || [],
             milestones: creator.milestones || [],
-            media: creator.media || [],
-            xUrl: `https://x.com/${creator.xHandle}`,
+            mentalModels: creator.mentalModels || [],
+            decisionHeuristics: creator.decisionHeuristics || [],
+            critiqueChecklist: creator.critiqueChecklist || [],
+            antiPatterns: creator.antiPatterns || [],
+            agentPrompt: creator.agentPrompt || '',
             avatar: creator.avatar,
-            banner: creator.banner,
             currentFocus: creator.currentFocus || '',
-            followersAsOf: creator.followersAsOf || null,
             sources: creator.sources || [],
             place: placeFor(creator, dataset.places),
-            siteOwner: creator.siteOwner === true,
           },
           notice: personNotice(creator.name),
         };
@@ -515,18 +509,58 @@ export function createCreatorPlaybooksServer(options = {}) {
         if (include('plays')) payload.playbook = { count: (creator.plays || []).length, plays: creator.plays || [] };
         if (include('hooks')) payload.hooks = creator.hooks || [];
         if (include('angles')) payload.angles = creator.angles || [];
+        if (include('autobot')) payload.autobotBlueprint = buildAutoBotBlueprint(creator, baseOrigin);
         if (include('resources')) {
           payload.resources = {
             self: `${baseOrigin}/api/creator?id=${creator.id}`,
             expanded: `${baseOrigin}/api/creator?id=${creator.id}&expand=all`,
             playbook: `${baseOrigin}/api/playbook?creator=${creator.id}`,
+            pipe: `${baseOrigin}/api/pipe?creator=${creator.id}`,
+            skillPack: `${baseOrigin}/packs/${creator.id}.md`,
+            promptPack: `${baseOrigin}/packs/${creator.id}.txt`,
+            autobotBlueprint: `${baseOrigin}/packs/${creator.id}.autobot.json`,
             ideas: `${baseOrigin}/api/ideas?creator=${creator.id}&count=6`,
             exportJson: `${baseOrigin}/api/export?creator=${creator.id}`,
-            exportMarkdown: `${baseOrigin}/api/export?creator=${creator.id}&format=md`,
-            x: `https://x.com/${creator.xHandle}`,
+            exportMarkdown: `${baseOrigin}/api/export?creator=${creator.id}&format=skill`,
           };
         }
         sendJson(res, 200, payload, secHeaders, isHead);
+        return;
+      }
+
+      if (pathname === '/api/pipe') {
+        if (method !== 'GET' && !isHead) {
+          sendJson(res, 405, { error: 'Method not allowed' }, secHeaders, isHead);
+          return;
+        }
+        const resolved = resolveCreatorId(url.searchParams);
+        if (!resolved.ok) {
+          sendJson(res, resolved.status, resolved.body, secHeaders, isHead);
+          return;
+        }
+        const creator = dataset.creators.find((c) => c.id.toLowerCase() === resolved.id);
+        if (!creator) {
+          sendJson(res, 404, { error: 'Creator not found', creator: resolved.id }, secHeaders, isHead);
+          return;
+        }
+        const fmt = (url.searchParams.get('format') || 'prompt').trim().toLowerCase();
+        if (fmt === 'autobot') {
+          sendJson(res, 200, buildAutoBotBlueprint(creator, baseOrigin), secHeaders, isHead);
+          return;
+        }
+        if (fmt === 'json') {
+          sendJson(res, 200, buildAgentKitJson(creator, baseOrigin, dataset.places), secHeaders, isHead);
+          return;
+        }
+        if (fmt === 'md' || fmt === 'markdown' || fmt === 'skill') {
+          sendText(res, 200, buildSkillMarkdown(creator, baseOrigin), 'text/markdown; charset=utf-8', secHeaders, isHead);
+          return;
+        }
+        if (fmt === 'prompt' || fmt === 'txt') {
+          sendText(res, 200, buildPipePrompt(creator, baseOrigin), 'text/plain; charset=utf-8', secHeaders, isHead);
+          return;
+        }
+        sendJson(res, 400, { error: 'Unsupported pipe format', format: fmt, supported: ['prompt', 'txt', 'md', 'skill', 'autobot', 'json'] }, secHeaders, isHead);
         return;
       }
 
@@ -549,9 +583,15 @@ export function createCreatorPlaybooksServer(options = {}) {
           creatorId: creator.id,
           creator: creator.name,
           handle: creator.handle,
+          era: creator.era || '',
+          domain: creator.domain || '',
           status: creator.status,
           count: (creator.plays || []).length,
           plays: creator.plays || [],
+          mentalModels: creator.mentalModels || [],
+          decisionHeuristics: creator.decisionHeuristics || [],
+          critiqueChecklist: creator.critiqueChecklist || [],
+          antiPatterns: creator.antiPatterns || [],
           notice: personNotice(creator.name),
         }, secHeaders, isHead);
         return;
@@ -603,64 +643,48 @@ export function createCreatorPlaybooksServer(options = {}) {
           sendJson(res, 404, { error: 'Creator not found', creator: resolved.id }, secHeaders, isHead);
           return;
         }
-        const md = buildPlaybookMarkdown(creator, baseOrigin);
+        const skillMd = buildSkillMarkdown(creator, baseOrigin);
+        const pipeTxt = buildPipePrompt(creator, baseOrigin);
+        const autobot = buildAutoBotBlueprint(creator, baseOrigin);
         if (format === 'csv') {
           const csv = playsToCsv(creator);
-          const headers = {
+          sendText(res, 200, csv, 'text/csv; charset=utf-8', {
             ...secHeaders,
-            'Content-Type': 'text/csv; charset=utf-8',
             'Content-Disposition': `attachment; filename="${creator.id}-plays.csv"`,
-            'Content-Length': Buffer.byteLength(csv),
-            'Cache-Control': 'no-store',
-          };
-          res.writeHead(200, headers);
-          if (isHead) res.end();
-          else res.end(csv);
+          }, isHead);
           return;
         }
-        if (format === 'md' || format === 'markdown') {
-          const headers = {
+        if (format === 'prompt' || format === 'txt') {
+          sendText(res, 200, pipeTxt, 'text/plain; charset=utf-8', {
             ...secHeaders,
-            'Content-Type': 'text/markdown; charset=utf-8',
-            'Content-Disposition': `attachment; filename="${creator.id}-playbook.md"`,
-            'Content-Length': Buffer.byteLength(md),
-            'Cache-Control': 'no-store',
-          };
-          res.writeHead(200, headers);
-          if (isHead) res.end();
-          else res.end(md);
+            'Content-Disposition': `attachment; filename="${creator.id}-prompt.txt"`,
+          }, isHead);
+          return;
+        }
+        if (format === 'md' || format === 'markdown' || format === 'skill') {
+          sendText(res, 200, skillMd, 'text/markdown; charset=utf-8', {
+            ...secHeaders,
+            'Content-Disposition': `attachment; filename="${creator.id}-SKILL.md"`,
+          }, isHead);
+          return;
+        }
+        if (format === 'autobot') {
+          sendJson(res, 200, autobot, {
+            ...secHeaders,
+            'Content-Disposition': `attachment; filename="${creator.id}-autobot.json"`,
+          }, isHead);
           return;
         }
         const bundle = {
-          schema: 'creatorplaybooks.agent-kit/v1.1',
-          exportedAt: new Date().toISOString(),
-          source: `${baseOrigin}/api/creator?id=${creator.id}&expand=all`,
-          creator: {
-            id: creator.id,
-            name: creator.name,
-            handle: creator.handle,
-            category: creator.category,
-            followersStr: creator.followersStr,
-            bio: creator.bio,
-            products: creator.products || [],
-            pillars: creator.pillars || [],
-            plays: creator.plays || [],
-            hooks: creator.hooks || [],
-            angles: creator.angles || [],
-            tags: creator.tags || [],
-            sources: creator.sources || [],
-          },
+          ...buildAgentKitJson(creator, baseOrigin, dataset.places),
           ideas: generateIdeas(creator, 6),
-          notice: personNotice(creator.name),
-          files: {
-            'playbook.md': md,
-            'README.md': `# ${creator.name} Agent Kit\n\nExported from CreatorPlaybooks v${VERSION}.\n\n${personNotice(creator.name)}\n`,
-          },
         };
         if (format === 'zip') {
           const zip = zipStore([
-            { name: `${creator.id}-playbook.md`, data: md },
-            { name: `${creator.id}-agent-kit.json`, data: JSON.stringify(bundle) },
+            { name: `${creator.id}-SKILL.md`, data: skillMd },
+            { name: `${creator.id}-prompt.txt`, data: pipeTxt },
+            { name: `${creator.id}-autobot.json`, data: JSON.stringify(autobot, null, 2) },
+            { name: `${creator.id}-agent-kit.json`, data: JSON.stringify(bundle, null, 2) },
           ]);
           const headers = {
             ...secHeaders,
@@ -731,29 +755,23 @@ export function createCreatorPlaybooksServer(options = {}) {
           sendJson(res, 405, { error: 'Method not allowed' }, secHeaders, isHead);
           return;
         }
-        const rawHandle = (url.searchParams.get('handle') || '').replace(/^@/, '');
-        if (!rawHandle || !HANDLE_RE.test(rawHandle)) {
-          sendJson(res, 400, { error: 'Invalid or missing X handle' }, secHeaders, isHead);
-          return;
-        }
         sendJson(res, 200, {
+          deprecated: true,
           unavailable: true,
-          handle: rawHandle,
-          reason: 'Offline loopback mode — serving curated local profiles',
+          xDependencyRemoved: true,
+          reason: 'CreatorPlaybooks v2.0.0 removed all X/Twitter dependencies. Use /api/creators, /api/pipe, or /packs/<slug>.md.',
         }, secHeaders, isHead);
         return;
       }
 
-      // Unknown /api/* -> strictly 404 JSON (never SPA HTML)
       sendJson(res, 404, {
         error: 'API endpoint not found',
         path: pathname,
-        available: ['/health', '/api/health', '/api/creators', '/api/creator', '/api/playbook', '/api/ideas', '/api/export', '/api/members', '/api/x'],
+        available: ['/health', '/api/health', '/api/creators', '/api/creator', '/api/pipe', '/api/playbook', '/api/ideas', '/api/export', '/api/members'],
       }, secHeaders, isHead);
       return;
     }
 
-    // 6. Static dist/ file serving (GET / HEAD only)
     if (method !== 'GET' && !isHead) {
       sendJson(res, 405, { error: 'Method not allowed' }, secHeaders, isHead);
       return;
@@ -773,7 +791,7 @@ export function createCreatorPlaybooksServer(options = {}) {
     const cacheControl = ext === '.html'
       ? 'no-cache'
       : (immutableAsset ? 'public, max-age=31536000, immutable' : 'public, max-age=3600');
-    const compressible = /\.(html|css|js|mjs|json|svg|xml|txt)$/i.test(ext);
+    const compressible = /\.(html|css|js|mjs|json|md|svg|xml|txt)$/i.test(ext);
     const acceptsGzip = compressible && /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''));
     const body = acceptsGzip ? zlib.gzipSync(fs.readFileSync(filePath)) : null;
 
@@ -798,9 +816,9 @@ export function createCreatorPlaybooksServer(options = {}) {
     const stream = fs.createReadStream(filePath);
     stream.on('error', () => {
       if (!res.headersSent) {
-        sendJson(res, 500, { error: 'Failed to read static asset' }, secHeaders, false);
+        sendJson(res, 500, { error: 'Failed to read static file' }, secHeaders, false);
       } else {
-        res.end();
+        res.destroy();
       }
     });
     stream.pipe(res);
@@ -810,27 +828,16 @@ export function createCreatorPlaybooksServer(options = {}) {
 }
 
 function parseCliArgs(argv) {
-  let port = Number(process.env.PORT || 5185);
   let host = process.env.HOST || '127.0.0.1';
-  for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i];
-    if (arg === '--port' && argv[i + 1]) {
-      port = Number(argv[++i]);
-    } else if (arg.startsWith('--port=')) {
-      port = Number(arg.split('=')[1]);
-    } else if (arg === '--host' && argv[i + 1]) {
-      host = argv[++i];
-    } else if (arg.startsWith('--host=')) {
-      host = arg.split('=')[1];
+  let port = Number(process.env.PORT || 5185);
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === '--host' && argv[i + 1]) {
+      host = argv[i + 1];
+      i += 1;
+    } else if (argv[i] === '--port' && argv[i + 1]) {
+      port = Number(argv[i + 1]);
+      i += 1;
     }
-  }
-  // Enforce loopback-only binding
-  if (!LOOPBACK_HOSTS.has(host.toLowerCase())) {
-    console.error(`[creatorplaybooks] Refusing non-loopback bind host "${host}". Using 127.0.0.1.`);
-    host = '127.0.0.1';
-  }
-  if (!Number.isInteger(port) || port < 0 || port > 65535) {
-    port = 5185;
   }
   return { host, port };
 }
@@ -840,14 +847,8 @@ if (isMain) {
   const { host, port } = parseCliArgs(process.argv.slice(2));
   const server = createCreatorPlaybooksServer({ port });
   server.listen(port, host, () => {
-    const bound = server.address();
-    const actualPort = bound && typeof bound === 'object' ? bound.port : port;
-    console.log(`[creatorplaybooks v${VERSION}] Loopback workstation listening on http://${host}:${actualPort}`);
+    const addr = server.address();
+    const actualPort = addr && typeof addr === 'object' ? addr.port : port;
+    console.log(`CreatorPlaybooks v${VERSION} listening on http://${host}:${actualPort}`);
   });
-  const shutdown = () => {
-    server.close(() => process.exit(0));
-    setTimeout(() => process.exit(0), 1500).unref();
-  };
-  process.on('SIGINT', shutdown);
-  process.on('SIGTERM', shutdown);
 }

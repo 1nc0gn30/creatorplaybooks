@@ -10,14 +10,14 @@ declare module '../../shared/copy.mjs' {
   export function viewTitle(label: string): string;
   export function viewDescription(label: string): string;
   export function formatStamp(iso: string | null | undefined): string | null;
-  export function lastVerified(creator: { followersAsOf?: string; sources?: { checked?: string }[] }): string | null;
+  export function lastVerified(creator: { notesRevised?: string; followersAsOf?: string; sources?: { checked?: string }[] }): string | null;
   export function playTitle(play: { title: string }, creator: { name: string }): string;
   export function playDescription(play: { description?: string }, creator: { name: string }): string;
   export function placeFor(
-    creator: { id: string; name: string; milestones?: { label: string; value: string }[] },
+    creator: { id: string; name: string; place?: string; milestones?: { label: string; value: string }[] },
     places: { label: string; who: string }[],
   ): string | null;
-  export function relatedCreators<T extends { id: string; name: string; category?: string; tags?: string[]; milestones?: { label: string; value: string }[] }>(
+  export function relatedCreators<T extends { id: string; name: string; place?: string; category?: string; tags?: string[]; milestones?: { label: string; value: string }[] }>(
     creator: T,
     creators: T[],
     places: { label: string; who: string }[],

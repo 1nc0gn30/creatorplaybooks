@@ -41,13 +41,13 @@ function rawRequest({ port, method = 'GET', reqPath = '/', headers = {}, body = 
   });
 }
 
-test('server.mjs security, HTTP/API, path traversal, Host/Origin, and body limits', async (t) => {
+test('server.mjs security, HTTP/API, pipe/AutoBot exports, path traversal, Host/Origin, and body limits', async (t) => {
   const server = createCreatorPlaybooksServer({ port: 0 });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
   t.after(() => new Promise((resolve) => server.close(resolve)));
 
-  await t.test('GET & HEAD /health emit 200 JSON, version 1.2.0, exact counts, all 4 security headers, zero /home/ leaks', async () => {
+  await t.test('GET & HEAD /health emit 200 JSON, version 2.0.0, exact counts, all 4 security headers, zero /home/ leaks', async () => {
     const res = await rawRequest({ port, reqPath: '/health' });
     assert.equal(res.status, 200);
     assert.equal(res.headers['x-frame-options'], 'SAMEORIGIN');
@@ -58,10 +58,13 @@ test('server.mjs security, HTTP/API, path traversal, Host/Origin, and body limit
     assert.ok(!res.body.includes('/home/'), 'Health payload must not leak /home/ paths');
     const data = JSON.parse(res.body);
     assert.equal(data.ok, true);
-    assert.equal(data.version, '1.2.0');
-    assert.equal(data.creators, 35);
-    assert.equal(data.plays, 115);
-    assert.equal(data.places, 20);
+    assert.equal(data.version, '2.0.0');
+    assert.equal(data.creators, 28);
+    assert.equal(data.plays, 112);
+    assert.equal(data.places, 27);
+    assert.equal(data.agentPipe, true);
+    assert.equal(data.autobotReady, true);
+    assert.equal(data.xDependencyRemoved, true);
 
     const headRes = await rawRequest({ port, method: 'HEAD', reqPath: '/health' });
     assert.equal(headRes.status, 200);
@@ -111,50 +114,67 @@ test('server.mjs security, HTTP/API, path traversal, Host/Origin, and body limit
     }
   });
 
-  await t.test('GET /api/creators, /api/creator, /api/playbook, /api/ideas, /api/export, and unknown /api/missing', async () => {
+  await t.test('GET /api/creators, /api/creator, /api/pipe, /api/playbook, /api/ideas, /api/export, and unknown /api/missing', async () => {
     const listRes = await rawRequest({ port, reqPath: '/api/creators' });
     assert.equal(listRes.status, 200);
     const listData = JSON.parse(listRes.body);
-    assert.equal(listData.count, 35);
+    assert.equal(listData.count, 28);
 
-    const filteredRes = await rawRequest({ port, reqPath: '/api/creators?q=maya' });
+    const filteredRes = await rawRequest({ port, reqPath: '/api/creators?q=einstein' });
     assert.equal(filteredRes.status, 200);
     assert.ok(JSON.parse(filteredRes.body).count >= 1);
 
-    const mayaRes = await rawRequest({ port, reqPath: '/api/creator?id=maya&expand=all' });
-    assert.equal(mayaRes.status, 200);
-    const mayaData = JSON.parse(mayaRes.body);
-    assert.equal(mayaData.profile.id, 'maya');
-    assert.ok(mayaData.playbook.count >= 4);
+    const einsteinRes = await rawRequest({ port, reqPath: '/api/creator?id=einstein&expand=all' });
+    assert.equal(einsteinRes.status, 200);
+    const einsteinData = JSON.parse(einsteinRes.body);
+    assert.equal(einsteinData.profile.id, 'einstein');
+    assert.ok(einsteinData.playbook.count >= 4);
+    assert.ok(einsteinData.profile.mentalModels.length >= 2);
+    assert.ok(!einsteinRes.body.includes('x.com'));
+
+    const pipePrompt = await rawRequest({ port, reqPath: '/api/pipe?creator=einstein' });
+    assert.equal(pipePrompt.status, 200);
+    assert.match(pipePrompt.headers['content-type'], /text\/plain/);
+    assert.match(pipePrompt.body, /OPERATIONAL THINKING FRAMEWORK: ALBERT EINSTEIN/);
+
+    const pipeAutobot = await rawRequest({ port, reqPath: '/api/pipe?creator=walter-obrien&format=autobot' });
+    assert.equal(pipeAutobot.status, 200);
+    const ab = JSON.parse(pipeAutobot.body);
+    assert.equal(ab.action, 'FORGE_BOT');
+    assert.equal(ab.blueprint.id, 'advisor-walter-obrien');
 
     const notFoundCreator = await rawRequest({ port, reqPath: '/api/creator?id=nonexistent-slug' });
     assert.equal(notFoundCreator.status, 404);
 
-    const pbRes = await rawRequest({ port, reqPath: '/api/playbook?creator=maya' });
+    const pbRes = await rawRequest({ port, reqPath: '/api/playbook?creator=jobs' });
     assert.equal(pbRes.status, 200);
     assert.ok(JSON.parse(pbRes.body).plays.length >= 4);
 
-    const ideasRes = await rawRequest({ port, reqPath: '/api/ideas?creator=maya&count=4' });
+    const ideasRes = await rawRequest({ port, reqPath: '/api/ideas?creator=jobs&count=4' });
     assert.equal(ideasRes.status, 200);
     assert.equal(JSON.parse(ideasRes.body).ideas.length, 4);
 
-    const expJson = await rawRequest({ port, reqPath: '/api/export?creator=maya' });
+    const expJson = await rawRequest({ port, reqPath: '/api/export?creator=jobs' });
     assert.equal(expJson.status, 200);
-    assert.match(expJson.headers['content-disposition'], /attachment; filename="maya-agent-kit\.json"/);
+    assert.match(expJson.headers['content-disposition'], /attachment; filename="jobs-agent-kit\.json"/);
     assert.ok(!expJson.body.includes('mayagrowth.app'));
 
-    const expMd = await rawRequest({ port, reqPath: '/api/export?creator=maya&format=md' });
-    assert.equal(expMd.status, 200);
-    assert.match(expMd.headers['content-type'], /text\/markdown/);
-    assert.match(expMd.body, /# Maya \(@buildwithmaya\)/);
+    const expSkill = await rawRequest({ port, reqPath: '/api/export?creator=jobs&format=skill' });
+    assert.equal(expSkill.status, 200);
+    assert.match(expSkill.headers['content-type'], /text\/markdown/);
+    assert.match(expSkill.body, /name: creatorplaybook-jobs/);
+
+    const expAutobot = await rawRequest({ port, reqPath: '/api/export?creator=einstein&format=autobot' });
+    assert.equal(expAutobot.status, 200);
+    assert.equal(JSON.parse(expAutobot.body).blueprint.id, 'advisor-einstein');
 
     const missingApi = await rawRequest({ port, reqPath: '/api/does-not-exist' });
     assert.equal(missingApi.status, 404);
     assert.match(missingApi.headers['content-type'], /application\/json/);
 
-    const byId = await rawRequest({ port, reqPath: '/api/playbook?id=levelsio' });
+    const byId = await rawRequest({ port, reqPath: '/api/playbook?id=feynman' });
     assert.equal(byId.status, 200);
-    assert.equal(JSON.parse(byId.body).creatorId, 'levelsio');
+    assert.equal(JSON.parse(byId.body).creatorId, 'feynman');
 
     const missingId = await rawRequest({ port, reqPath: '/api/creator' });
     assert.equal(missingId.status, 400);
@@ -162,19 +182,17 @@ test('server.mjs security, HTTP/API, path traversal, Host/Origin, and body limit
     const unknownId = await rawRequest({ port, reqPath: '/api/export?id=not-a-real-slug&format=md' });
     assert.equal(unknownId.status, 404);
 
-    const badFormat = await rawRequest({ port, reqPath: '/api/export?creator=maya&format=xml' });
+    const badFormat = await rawRequest({ port, reqPath: '/api/export?creator=jobs&format=xml' });
     assert.equal(badFormat.status, 400);
 
-    const csv = await rawRequest({ port, reqPath: '/api/export?creator=maya&format=csv' });
+    const csv = await rawRequest({ port, reqPath: '/api/export?creator=einstein&format=csv' });
     assert.equal(csv.status, 200);
     assert.match(csv.headers['content-type'], /text\/csv/);
-    assert.match(csv.body, /maya-show/);
+    assert.match(csv.body, /einstein-thought-experiment/);
 
-    const creators = JSON.parse(listRes.body);
-    const mayaRow = creators.creators.find((row) => row.id === 'maya');
-    assert.equal(mayaRow.followersStr, '4.2K');
-    assert.equal(typeof mayaRow.place, 'string');
-    assert.ok(creators.notice && creators.notice.includes('not affiliated'));
+    const retiredX = await rawRequest({ port, reqPath: '/api/x?handle=anything' });
+    assert.equal(retiredX.status, 200);
+    assert.equal(JSON.parse(retiredX.body).xDependencyRemoved, true);
   });
 
   await t.test('Malformed JSON -> 400 JSON and >1 MiB POST body -> 413 JSON', async () => {
@@ -213,27 +231,39 @@ test('server.mjs security, HTTP/API, path traversal, Host/Origin, and body limit
   });
 });
 
-test('CLI and Unicode U+2800 Braille TUI work cleanly with zero /home/ leaks', () => {
+test('CLI (list, pipe, forge, --json) and Unicode U+2800 Braille TUI work cleanly with zero /home/ leaks', () => {
   const cliBin = path.join(ROOT, 'bin', 'creatorplaybooks');
   const tuiBin = path.join(ROOT, 'bin', 'creatorplaybooks-tui');
 
   const cliVer = execFileSync(cliBin, ['--version'], { encoding: 'utf8' });
-  assert.match(cliVer, /1\.2\.0/);
+  assert.match(cliVer, /2\.0\.0/);
 
   const cliJsonRaw = execFileSync(cliBin, ['--json'], { encoding: 'utf8' });
   assert.ok(!cliJsonRaw.includes('/home/'), 'CLI --json leaked /home/ path');
   const cliJson = JSON.parse(cliJsonRaw);
-  assert.equal(cliJson.version, '1.2.0');
-  assert.equal(cliJson.dataset.creators, 35);
+  assert.equal(cliJson.version, '2.0.0');
+  assert.equal(cliJson.dataset.creators, 28);
+
+  const listJson = JSON.parse(execFileSync(cliBin, ['list', '--json'], { encoding: 'utf8' }));
+  assert.equal(listJson.count, 28);
+
+  const pipeOut = execFileSync(cliBin, ['pipe', 'einstein'], { encoding: 'utf8' });
+  assert.match(pipeOut, /OPERATIONAL THINKING FRAMEWORK: ALBERT EINSTEIN/);
+  assert.match(pipeOut, /MENTAL MODELS/);
+  assert.match(pipeOut, /CRITIQUE CHECKLIST/);
+
+  const forgeDry = JSON.parse(execFileSync(cliBin, ['forge', 'walter-obrien', '--dry-run'], { encoding: 'utf8' }));
+  assert.equal(forgeDry.action, 'FORGE_BOT');
+  assert.equal(forgeDry.blueprint.id, 'advisor-walter-obrien');
 
   const tuiOnce = execFileSync(tuiBin, ['--once'], { encoding: 'utf8' });
   assert.ok(/[\u2800-\u28ff]/.test(tuiOnce), 'TUI --once must contain Unicode U+2800 Braille characters');
   assert.ok(!tuiOnce.includes('/home/'), 'TUI --once leaked /home/ path');
 
-  const tuiJsonRaw = execFileSync(tuiBin, ['--search', 'maya', '--json'], { encoding: 'utf8' });
+  const tuiJsonRaw = execFileSync(tuiBin, ['--search', 'einstein', '--json'], { encoding: 'utf8' });
   assert.ok(!tuiJsonRaw.includes('/home/'), 'TUI --json leaked /home/ path');
   const tuiJson = JSON.parse(tuiJsonRaw);
-  assert.equal(tuiJson.version, '1.2.0');
+  assert.equal(tuiJson.version, '2.0.0');
   assert.ok(tuiJson.matchCount >= 1);
   assert.ok(/[\u2800-\u28ff]/.test(tuiJson.brailleHeader));
 });

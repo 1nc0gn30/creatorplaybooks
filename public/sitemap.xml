@@ -2,949 +2,1063 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://creatorplaybooks.netlify.app/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://creatorplaybooks.netlify.app/flow</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://creatorplaybooks.netlify.app/dashboard</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://creatorplaybooks.netlify.app/members</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://creatorplaybooks.netlify.app/me</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://creatorplaybooks.netlify.app/docs</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/llms.txt</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://creatorplaybooks.netlify.app/mentor-x-share-kit.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://creatorplaybooks.netlify.app/feed.xml</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/maya</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/mentors/einstein</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/maya-show</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/einstein.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/einstein-thought-experiment</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/maya-owned</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/einstein-invariance-audit</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/maya-product</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/einstein-problem-formulation</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/maya-cadence</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/einstein-unification-compression</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/kp</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/kp-room</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/kp-role</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/kp-ship</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/kp-credit</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/gerrit</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/mentors/jobs</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/gerrit-log</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/jobs.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/jobs-start-with-experience</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/gerrit-search</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/jobs-2x2-focus-cut</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/gerrit-free</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/jobs-three-click-demo</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/gerrit-new</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/jobs-back-of-fence</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/lynnzeng</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/lynn-credit</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/lynn-early</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/lynn-bio</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/lynn-series</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/jaibhagat</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/mentors/walter-obrien</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/jai-example</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/walter-obrien.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/walter-scenario-matrix</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/jai-stack</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/walter-executive-brief</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/jai-teach</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/walter-asymmetric-leverage</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/jai-human</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/walter-specialist-routing</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/nealfrazier</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/neal-day</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/neal-honest</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/neal-local</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/neal-offer</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/maddiedreese</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/mentors/feynman</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/maddie-toy</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/feynman.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/feynman-technique</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/maddie-hack</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/feynman-cargo-cult-check</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/maddie-index</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/feynman-ice-water-test</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/clarklab</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/clark-studio</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/feynman-twelve-problems</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/clark-make</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/clark-craft</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/rasaljaya</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/mentors/tesla</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/rasal-show</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/tesla.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/tesla-mental-dryrun</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/rasal-roles</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/tesla-remove-commutator</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/rasal-region</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/tesla-network-topology</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/ayushtweetshere</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/ayush-menu</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/tesla-resonance-tuning</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/ayush-free</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/ayush-one</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/phanindra_ai</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/mentors/davinci</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/phan-one</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/davinci.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/davinci-saper-vedere</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/phan-bottleneck</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/davinci-cross-domain-map</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/phan-place</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/davinci-exploded-diagram</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/ash_wesley_</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/ash-launch</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/davinci-notebook-discipline</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/ash-host</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/ash-name</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/conormartin_</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/mentors/curie</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/conor-yt</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/curie.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/curie-anomaly-isolation</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/conor-seo</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/curie-open-methods</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/conor-handle</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/curie-instrument-precision</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/monroe_carol</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/carol-adopt</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/curie-quiet-endurance</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/carol-oss</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/carol-show</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/picsoung</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/mentors/lovelace</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/nico-toy</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/lovelace.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/lovelace-symbolic-leap</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/nico-city</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/lovelace-state-table</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/nico-logo</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/lovelace-poetical-science</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/nkgoutham</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/krishna-offer</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/lovelace-limits-clarity</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/krishna-buyer</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/krishna-bio</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/markbowley</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/mentors/shannon</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/mark-menu</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/shannon.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/shannon-signal-compression</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/mark-letter</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/shannon-toy-reduction</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/mark-craft</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/shannon-clean-abstraction</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/hacksultan</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/shannon-error-correction</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/turing</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/sultan-school</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/turing.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/turing-operational-test</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/sultan-story</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/turing-state-machine</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/sultan-name</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/turing-crib-pruning</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/dhruvalgolakiya</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/turing-decidability-check</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/hopper</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/dhruval-aso</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/hopper.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/hopper-kill-inertia</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/dhruval-claim</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/hopper-nanosecond-prop</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/dhruval-pace</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/hopper-human-readable-dsl</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/idohodl</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/hopper-working-artifact</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/carmack</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/vamshi-role</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/carmack.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/carmack-profile-first</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/vamshi-friction</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/carmack-inline-clarity</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/vamshi-dead</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/carmack-static-analysis</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/levelsio</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/carmack-deep-focus-log</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/torvalds</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/levels-bio</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/torvalds.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/torvalds-good-taste</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/levels-portfolio</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/torvalds-never-break-userspace</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/levels-book</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/torvalds-scratch-real-itch</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/levels-log</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/torvalds-show-the-code</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/tdinh_me</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/mentors/beer</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/tony-flag</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/beer.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/beer-posiwid-audit</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/tony-new</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/beer-algedonic-alerts</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/tony-book</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/beer-vsm-layers</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/tony-self</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/beer-variety-engineering</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/dannypostma</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/mentors/rams</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/danny-one</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/rams.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/rams-10-point-audit</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/danny-intro</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/rams-honest-ui</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/danny-proof</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/rams-unobtrusive-tool</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/arvidkahl</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/rams-timeless-craft</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/meadows</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/arvid-now</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/meadows.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/meadows-leverage-ladder</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/arvid-show</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/meadows-restore-feedback</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/arvid-kind</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/meadows-spot-delays</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/yongfook</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/meadows-trap-check</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/kay</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/yong-mrr</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/kay.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/kay-80-iq-reframe</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/yong-auto</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/kay-simple-complex</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/yong-free</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/kay-message-passing</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/hnshah</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/kay-live-inspectable</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/tufte</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/hiten-endure</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/tufte.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/tufte-data-ink-purge</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/hiten-year</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/tufte-small-multiples</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/hiten-site</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/tufte-sparklines</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/damengchen</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/tufte-honest-scale</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/ogilvy</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/damon-links</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/ogilvy.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/ogilvy-facts-over-adjectives</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/damon-handle</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/ogilvy-headline-80-20</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/damon-one</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/ogilvy-homework-first</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/flaviocopes</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/ogilvy-useful-long-copy</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/munger</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/flavio-site</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/munger.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/munger-inversion</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/flavio-free</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/munger-incentive-xray</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/flavio-cohort</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/munger-too-hard-pile</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/flavio-week</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/munger-bias-checklist</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/thepatwalls</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/mentors/aurelius</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/pat-story</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/aurelius.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/aurelius-control-split</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/pat-build</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/aurelius-essential-cut</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/pat-mission</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/aurelius-objective-view</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/biilmann</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/aurelius-premeditatio</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/pg</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/matt-role</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/pg.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/pg-unscalable-first-10</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/matt-room</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/pg-makers-schedule</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/matt-term</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/pg-write-to-think</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/nousresearch</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/pg-default-alive</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/godin</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/nous-release</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/godin.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/godin-smallest-viable-audience</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/nous-link</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/godin-permission-asset</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/nous-proof</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/godin-purple-cow</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/teknium</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/godin-daily-shipping</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/sivers</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/tek-role</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/sivers.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/sivers-hell-yeah</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/tek-notes</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/sivers-multiplier</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/tek-code</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/sivers-human-delight</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/demishassabis</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/sivers-plain-html-ownership</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/franklin</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/demis-roles</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/franklin.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/franklin-modest-persuasion</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/demis-lab</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/franklin-virtue-ledger</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/demis-quiet</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/franklin-junto-club</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/karpathy</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/franklin-copywork-style</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/thompson-ritchie</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/karpathy-repo</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/thompson-ritchie.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/unix-do-one-thing</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/karpathy-honest</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/unix-universal-pipe</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/karpathy-primary</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/unix-worse-is-better</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/mentors/stabilityai</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/unix-silence-is-golden</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/disney</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/stab-date</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/packs/disney.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/disney-three-rooms</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/stab-doors</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/disney-storyboard-first</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/stab-audio</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/disney-plussing</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://creatorplaybooks.netlify.app/plays/stab-price</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://creatorplaybooks.netlify.app/plays/disney-visual-magnet</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/mentors/suntzu</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/packs/suntzu.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/suntzu-recon-first</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/suntzu-concentrate-force</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/suntzu-win-before-fighting</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://creatorplaybooks.netlify.app/plays/suntzu-avoid-attrition</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

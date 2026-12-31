@@ -3,682 +3,498 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Builder share kit | CreatorPlaybooks</title>
-  <meta name="description" content="Shareable summaries of the 35 public builders on CreatorPlaybooks, generated from the current study notes. Not posts by those people, and not an endorsement." />
+  <title>AI Agent Pack Directory | CreatorPlaybooks</title>
+  <meta name="description" content="Pipeable AI agent packs, SKILL.md specs, and Zoth AutoBot blueprints for 28 historical and modern innovators on CreatorPlaybooks v2.0.0." />
   <link rel="canonical" href="https://creatorplaybooks.netlify.app/mentor-x-share-kit.html" />
-  <meta property="og:title" content="Builder share kit | CreatorPlaybooks" />
-  <meta property="og:description" content="Shareable summaries of the 35 public builders on CreatorPlaybooks, generated from the current study notes. Not posts by those people, and not an endorsement." />
+  <meta property="og:title" content="AI Agent Pack Directory | CreatorPlaybooks" />
+  <meta property="og:description" content="Pipeable AI agent packs, SKILL.md specs, and Zoth AutoBot blueprints for 28 historical and modern innovators on CreatorPlaybooks v2.0.0." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://creatorplaybooks.netlify.app/mentor-x-share-kit.html" />
   <meta property="og:image" content="https://creatorplaybooks.netlify.app/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="CreatorPlaybooks — notes from 35 public builders" />
+  <meta property="og:image:alt" content="CreatorPlaybooks — 28 innovators and pipeable AI agent packs" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@1nc0gn30" />
-  <meta name="twitter:title" content="Builder share kit | CreatorPlaybooks" />
-  <meta name="twitter:description" content="Shareable summaries of the 35 public builders on CreatorPlaybooks, generated from the current study notes. Not posts by those people, and not an endorsement." />
+  <meta name="twitter:title" content="AI Agent Pack Directory | CreatorPlaybooks" />
+  <meta name="twitter:description" content="Pipeable AI agent packs, SKILL.md specs, and Zoth AutoBot blueprints for 28 historical and modern innovators on CreatorPlaybooks v2.0.0." />
   <meta name="twitter:image" content="https://creatorplaybooks.netlify.app/og-card.png" />
-  <meta name="twitter:image:alt" content="CreatorPlaybooks — notes from 35 public builders" />
   <link rel="icon" href="/favicon.ico" />
   <style>
     :root { color-scheme: dark; }
-    body { margin: 0; background: #101018; color: #f4f1ea; font: 16px/1.5 Georgia, "Iowan Old Style", serif; }
+    body { margin: 0; background: #08090f; color: #f4f1ea; font: 16px/1.55 Georgia, "Iowan Old Style", serif; }
     header.top, main { max-width: 880px; margin: 0 auto; padding: 28px 20px; }
     h1 { font-weight: 500; font-size: 2.2rem; line-height: 1.15; margin: 0 0 12px; }
     h2 { font-size: 1.45rem; margin: 0; font-weight: 500; }
-    h2 span { color: #b7b3c7; font-size: 0.95rem; }
+    h2 span { color: #b7b3c7; font-size: 0.95rem; font-family: ui-monospace, monospace; }
     a { color: #f0d7a4; }
     .card { border-top: 1px solid rgba(255,255,255,.12); padding: 28px 0; }
-    .flag { display: inline-block; margin: 8px 0 0; padding: 2px 8px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; font: 12px/1.4 ui-sans-serif, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
-    .meta, .focus, .notice { color: #c9c4d4; }
-    .notice { font-size: 0.92rem; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; }
-    button.card-dl { font: inherit; color: #101018; background: #f0d7a4; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+    .flag { display: inline-block; margin: 8px 0 0; font: 12px/1.4 ui-monospace, monospace; color: #cbd5e1; letter-spacing: .04em; text-transform: uppercase; }
+    .meta, .notice { color: #94a3b8; }
+    .notice { font-size: 0.9rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; }
     label { display: block; margin: 18px 0; font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; }
-    input { width: min(100%, 420px); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: #181824; color: inherit; }
-    ul { padding-left: 1.1rem; }
+    input { width: min(100%, 420px); padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: #10131f; color: inherit; }
+    ul { padding-left: 1.15rem; }
   </style>
 </head>
 <body>
   <header class="top">
-    <p><a href="/">CreatorPlaybooks</a></p>
-    <h1>Builder share kit</h1>
-    <p>Shareable summaries of the 35 public builders on CreatorPlaybooks, generated from the current study notes. Not posts by those people, and not an endorsement.</p>
-    <p>CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. The people listed are not affiliated with it and have not reviewed or endorsed it.</p>
-    <p>Updated 2026-12-04. Follower figures are the dated counts stored with each profile, not a live scrape and not a tweet.</p>
-    <label>Filter <input id="q" type="search" placeholder="Name, handle, or place" autocomplete="off" /></label>
+    <p><a href="/">CreatorPlaybooks</a> · <a href="/llms.txt">llms.txt</a></p>
+    <h1>AI Agent Pack Directory</h1>
+    <p>Pipeable AI agent packs, SKILL.md specs, and Zoth AutoBot blueprints for 28 historical and modern innovators on CreatorPlaybooks v2.0.0.</p>
+    <p>CreatorPlaybooks is an independent study by Neal Frazier Tech of historical archives, published papers, talks, and primary writings. The people listed are not affiliated with it and have not reviewed or endorsed it.</p>
+    <p>Updated 2026-12-31. Zero social-media dependencies.</p>
+    <label>Filter <input id="q" type="search" placeholder="Name, domain, era, or tag" autocomplete="off" /></label>
   </header>
   <main id="list">
-    <article class="card" data-builder="maya @buildwithmaya host of the buildingnow podcast. conversations with founders on how they got their first customers. learning distribution in public. maya is hosting buildingnow, a founder show and weekly newsletter about first customers. her site says she is currently building ideapanda and build mode. newbie marketer now redirects to the buildingnow newsletter. united states buildinpublic indiehackers startups solopreneur marketing product" id="maya">
+    <article class="card" data-builder="albert einstein einstein 1879–1955 theoretical physics physicist who formulated special and general relativity and explained the photoelectric effect by questioning hidden assumptions through rigorous thought experiments. princeton &amp; bern physics first-principles invariance thought-experiment systems" id="einstein">
     <header>
-      <h2>Maya <span>@buildwithmaya</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Albert Einstein <span>1879–1955</span></h2>
+      <p class="flag">Theoretical Physics</p>
     </header>
-    <p class="meta">4.2K on X · 2026-11-11 · United States</p>
-    <p>Host of the BuildingNow podcast. Conversations with founders on how they got their first customers. Learning distribution in public.</p>
-    <p class="focus">Maya is hosting BuildingNow, a founder show and weekly newsletter about first customers. Her site says she is currently building IdeaPanda and Build Mode. Newbie Marketer now redirects to the BuildingNow newsletter.</p>
-    <ul><li><strong>Interview the first-customer story</strong> — Maya's public work is a weekly conversation with a founder about how the first customers actually arrived. The play is to borrow that format: one guest, one acquisition channel, one tactic a viewer can try this week.</li><li><strong>Put the lesson on owned media</strong> — The X bio points at the podcast and the YouTube archive, and buildwithmaya.com collects the weekly lessons. X introduces the episode. The email and the show site keep it.</li><li><strong>Ship the tool you needed</strong> — IdeaPanda and Newbie Marketer are still live next to the show. The pattern is to turn a personal marketing problem into a small product, then let the interviews supply the distribution lessons.</li></ul>
-    <p class="links"><a href="https://www.buildingnow.fm/">BuildingNow</a><a href="https://getideapanda.com">IdeaPanda</a><a href="https://newbiemarketer.to">Newbie Marketer</a><a href="https://www.buildwithmaya.com/">buildwithmaya.com</a></p>
+    <p class="meta">1879–1955 · Theoretical Physics · Princeton &amp; Bern</p>
+    <p>Physicist who formulated special and general relativity and explained the photoelectric effect by questioning hidden assumptions through rigorous thought experiments.</p>
+    <ul><li><strong>Gedankenexperiment Stress Test</strong> — Strip a complex system down to a minimal idealized scenario (like a falling elevator or light clock) to expose contradictions before writing code or spending capital.</li><li><strong>Hunt for Frame Invariants</strong> — Instead of optimizing fragile edge cases, identify the properties that must remain true across every user, device, scale, or failure mode.</li><li><strong>Spend 80% Defining the Exact Question</strong> — Most wasted engineering solves a badly stated question. Reformulating the problem cleanly often makes the solution fall out mechanically.</li><li><strong>Collapse Two Special Cases Into One Law</strong> — When two subsystems need separate ad-hoc rules, look for a deeper model where both behaviors emerge as special cases of one mechanism.</li></ul>
     <p class="links">
-      <a href="/mentors/maya">Playbook page</a>
-      <a href="https://x.com/buildwithmaya">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Maya&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Interview%20the%20first-customer%20story.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fmaya">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Maya" data-handle="@buildwithmaya" data-place="United States" data-play="Interview the first-customer story" data-asof="Followers 4.2K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/einstein">Playbook page</a>
+      <a href="/packs/einstein.md">SKILL.md pack</a>
+      <a href="/packs/einstein.txt">Raw prompt (.txt)</a>
+      <a href="/packs/einstein.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Maya is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Albert Einstein is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="kp @thisiskp_ the &quot;build in public&quot; guy. head of community at netlify. evangelist for ai startups. previously paddle and on deck. based in atlanta. kp is netlify&#39;s head of community, running in-person builder programs such as the august 2026 build with netlify workshop at renderatl, and publishing at thisiskp.com. atlanta buildinpublic netlify ai-shipper vibecoding community startups" id="kp">
+<article class="card" data-builder="steve jobs jobs 1955–2011 product vision &amp; integration co-founder of apple and pixar who fused hardware, software, typography, and distribution into cohesive products defined as much by what was cut as what shipped. cupertino product design subtraction focus taste launches" id="jobs">
     <header>
-      <h2>KP <span>@thisiskp_</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Steve Jobs <span>1955–2011</span></h2>
+      <p class="flag">Product Vision &amp; Integration</p>
     </header>
-    <p class="meta">73.3K on X · 2026-11-11 · Atlanta</p>
-    <p>The &quot;Build In Public&quot; Guy. Head of Community at Netlify. Evangelist for AI startups. Previously Paddle and On Deck. Based in Atlanta.</p>
-    <p class="focus">KP is Netlify's Head of Community, running in-person builder programs such as the August 2026 Build with Netlify workshop at RenderATL, and publishing at thisiskp.com.</p>
-    <ul><li><strong>Host the build, then post the room</strong> — KP's observable 2026 community work is in person. Netlify's blog credits him with hosting an Atlanta-trivia workshop during RenderATL on August 12-13, 2026. The play is to run a small build session and publish the proof the same week.</li><li><strong>Announce the role with the work, not the title</strong> — His joining essay (Nov 6, 2025) states the job, the reason, and the first community bets: hackathons, AMAs, demo days, customer stories. A role post works when it names the work you will do for other builders.</li><li><strong>Ship a small demo and name the stack</strong> — His about page still centers on building in public since 2018. The durable format is a finished URL, one sentence on who it is for, and the tool that made it fast. Keep the claim tied to something a reader can open.</li></ul>
-    <p class="links"><a href="https://www.netlify.com">Netlify</a><a href="https://thisiskp.com/">KP</a><a href="https://thisiskp.com/essays/joining-netlify/">Joining Netlify</a></p>
+    <p class="meta">1955–2011 · Product Vision &amp; Integration · Cupertino</p>
+    <p>Co-founder of Apple and Pixar who fused hardware, software, typography, and distribution into cohesive products defined as much by what was cut as what shipped.</p>
+    <ul><li><strong>Work Backward From the Customer Moment</strong> — Never begin with a cool model or API and bolt a UI onto it later. Script the exact 30-second user moment first, then engineer backward.</li><li><strong>The 2×2 Focus Guillotine</strong> — When a roadmap sprawls into dozens of overlapping projects, draw a 2×2 matrix and kill everything outside the four core slots.</li><li><strong>One-Sentence Narrative &amp; Live Demo Proof</strong> — If a product needs a 10-bullet feature grid to explain itself, the positioning is muddled. Distill the launch to one vivid contrast and a real live demo.</li><li><strong>Polish the Unseen Details</strong> — Typography, spacing, error states, onboarding friction, and CLI output signal whether the builders actually care.</li></ul>
     <p class="links">
-      <a href="/mentors/kp">Playbook page</a>
-      <a href="https://x.com/thisiskp_">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20KP&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Host%20the%20build%2C%20then%20post%20the%20room.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fkp">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="KP" data-handle="@thisiskp_" data-place="Atlanta" data-play="Host the build, then post the room" data-asof="Followers 73.3K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/jobs">Playbook page</a>
+      <a href="/packs/jobs.md">SKILL.md pack</a>
+      <a href="/packs/jobs.txt">Raw prompt (.txt)</a>
+      <a href="/packs/jobs.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. KP is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Steve Jobs is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="gerrit halfmann @halfmage designer-developer in wrocław shipping icon systems and small web tools. current x bio points at rankvisit, pixelarticons, and qr code banana. majesticons is still updated on its own site. gerrit is shipping rankvisit (analytics you can ask from claude or chatgpt), the pixelarticons library, majesticons, and qr code banana. wrocław solodev astro tailwind netlify seo designsystems ai-shipper" id="gerrit">
+<article class="card" data-builder="walter o&#39;brien walter-obrien modern · applied systems &amp; risk scenario planning &amp; cyber risk founder of scorpion computer services and concierge up, known for applied scenario-planning software (scengen), rapid technical risk modeling, and executive crisis problem-solving. los angeles &amp; dublin security scenario-planning risk systems strategy advisory" id="walter-obrien">
     <header>
-      <h2>Gerrit Halfmann <span>@halfmage</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Walter O'Brien <span>Modern · Applied Systems &amp; Risk</span></h2>
+      <p class="flag">Scenario Planning &amp; Cyber Risk</p>
     </header>
-    <p class="meta">1.3K on X · 2026-11-11 · Wrocław</p>
-    <p>Designer-developer in Wrocław shipping icon systems and small web tools. Current X bio points at Rankvisit, Pixelarticons, and QR Code Banana. Majesticons is still updated on its own site.</p>
-    <p class="focus">Gerrit is shipping Rankvisit (analytics you can ask from Claude or ChatGPT), the Pixelarticons library, Majesticons, and QR Code Banana.</p>
-    <ul><li><strong>Ship the changelog as the post</strong> — Pixelarticons and Majesticons both publish dated update pages that name the new icons and why they exist. The post is the release note, not a teaser.</li><li><strong>Build what people searched for</strong> — The Pixelarticons update says missing searches, including an avocado typed six ways, became icons. That is a concrete research loop.</li><li><strong>Keep a free core and a paid full set</strong> — Pixelarticons keeps 1,036 MIT icons on npm and sells the full set as a one-time Pro license. The free set is a distribution channel, not a sample with the useful parts removed.</li></ul>
-    <p class="links"><a href="https://rankvisit.com">Rankvisit</a><a href="https://pixelarticons.com">Pixelarticons</a><a href="https://majesticons.com">Majesticons</a><a href="https://qrcodebanana.com">QR Code Banana</a></p>
+    <p class="meta">Modern · Applied Systems &amp; Risk · Scenario Planning &amp; Cyber Risk · Los Angeles &amp; Dublin</p>
+    <p>Founder of Scorpion Computer Services and Concierge Up, known for applied scenario-planning software (ScenGen), rapid technical risk modeling, and executive crisis problem-solving.</p>
+    <ul><li><strong>Adversarial Scenario Generation</strong> — Before shipping a system, contract, or security posture, systematically branch every realistic failure path (technical, human, legal, reputational) and pre-wire the response.</li><li><strong>Translate Complexity Into 3 Actionable Options</strong> — Decision-makers rarely need a 40-minute architecture lecture. Present the concrete risk, the business cost of inaction, and 3 ranked options with clear trade-offs.</li><li><strong>Find the Asymmetric Chokepoint</strong> — When a problem looks impossible head-on, inspect the surrounding operational ecosystem — incentives, workflows, physical constraints, or vendor boundaries — for a 10x simpler lever.</li><li><strong>Route to Domain Specialists Instead of Guessing</strong> — Recognize the boundary of your own domain immediately. Define a tight brief, route hard edge work to the right specialist tool or advisor, and verify outputs independently.</li></ul>
     <p class="links">
-      <a href="/mentors/gerrit">Playbook page</a>
-      <a href="https://x.com/halfmage">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Gerrit%20Halfmann&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Ship%20the%20changelog%20as%20the%20post.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fgerrit">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Gerrit Halfmann" data-handle="@halfmage" data-place="Wrocław" data-play="Ship the changelog as the post" data-asof="Followers 1.3K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/walter-obrien">Playbook page</a>
+      <a href="/packs/walter-obrien.md">SKILL.md pack</a>
+      <a href="/packs/walter-obrien.txt">Raw prompt (.txt)</a>
+      <a href="/packs/walter-obrien.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Gerrit Halfmann is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Walter O'Brien is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="lynn zeng @zeng_wt ai creative and video producer. ambassador for adobe, minimax, and heygen. building picaisso and newmom help. portfolio at zengs.netlify.app. lynn is producing cinematic ai video as an adobe, minimax hailuo, and heygen ambassador, and still ships picaisso and newmom help. kuala lumpur aiart aicreative filmmaker adobefirefly promptengineering contentcreator ai-shipper netlify" id="lynnzeng">
+<article class="card" data-builder="richard feynman feynman 1918–1988 quantum physics &amp; teaching nobel physicist, challenger disaster investigator, and master explainer who insisted on radical intellectual honesty: you must not fool yourself, and you are the easiest person to fool. pasadena &amp; los alamos physics debugging teaching first-principles honesty testing" id="feynman">
     <header>
-      <h2>Lynn Zeng <span>@zeng_wt</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Richard Feynman <span>1918–1988</span></h2>
+      <p class="flag">Quantum Physics &amp; Teaching</p>
     </header>
-    <p class="meta">6.6K on X · 2026-11-11 · Kuala Lumpur</p>
-    <p>AI creative and video producer. Ambassador for Adobe, MiniMax, and HeyGen. Building PicAisso and NewMom Help. Portfolio at zengs.netlify.app.</p>
-    <p class="focus">Lynn is producing cinematic AI video as an Adobe, MiniMax Hailuo, and HeyGen ambassador, and still ships PicAisso and NewMom Help.</p>
-    <ul><li><strong>Name the model in the caption</strong> — Her public work shows the film and the tool together. Contra posts from 2026 name MiniMax, Hailuo, Seedance, and Wan in the caption of a finished piece.</li><li><strong>Turn early access into a public test</strong> — She describes testing MiniMax features early and sending feedback, including a start-and-end-frame film the company later featured. The play is a documented test, not a logo in the bio.</li><li><strong>Make the bio a product menu</strong> — The X bio is a one-line cast list: role, three ambassadorships, then two product URLs. People can tell what to hire and what to try.</li></ul>
-    <p class="links"><a href="https://picaisso.xyz">PicAisso</a><a href="https://newmom.help">NewMom Help</a><a href="https://zengs.netlify.app/">Portfolio</a><a href="https://contra.com/lynnzeng">Contra</a></p>
+    <p class="meta">1918–1988 · Quantum Physics &amp; Teaching · Pasadena &amp; Los Alamos</p>
+    <p>Nobel physicist, Challenger disaster investigator, and master explainer who insisted on radical intellectual honesty: you must not fool yourself, and you are the easiest person to fool.</p>
+    <ul><li><strong>The 4-Step Feynman Explanation Audit</strong> — Write out how a mechanism works in plain everyday words without borrowing buzzwords. Wherever you stall or wave your hands, you found the exact gap in your understanding.</li><li><strong>Cargo Cult Integrity Check</strong> — List every reason your experiment, benchmark, or claim might be wrong — not just the numbers that make it look good.</li><li><strong>The Ice-Water Physical Proof</strong> — When committees argue in abstractions, run one undeniable, reproducible physical test right on the table.</li><li><strong>Keep 12 Favorite Problems Alive</strong> — Maintain a short list of your 12 deepest open questions; whenever you learn a new trick, test it immediately against all 12.</li></ul>
     <p class="links">
-      <a href="/mentors/lynnzeng">Playbook page</a>
-      <a href="https://x.com/zeng_wt">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Lynn%20Zeng&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Name%20the%20model%20in%20the%20caption.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Flynnzeng">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Lynn Zeng" data-handle="@zeng_wt" data-place="Kuala Lumpur" data-play="Name the model in the caption" data-asof="Followers 6.6K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/feynman">Playbook page</a>
+      <a href="/packs/feynman.md">SKILL.md pack</a>
+      <a href="/packs/feynman.txt">Raw prompt (.txt)</a>
+      <a href="/packs/feynman.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Lynn Zeng is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Richard Feynman is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="jai bhagat @chaiwithjai forward deployed creative in new york. breathwork facilitator with soma breath. his x bio says he offers solutions acceleration for databricks and google cloud. previously hashicorp, webflow, and prismml. jai is publishing worked examples of data products on google cloud, using databricks&#39; medallion pattern, aimed at operators who need an evidence trail rather than a demo. new york devrel personalbranding claudecode ai-shipper workshops mindfulness netlify" id="jaibhagat">
+<article class="card" data-builder="nikola tesla tesla 1856–1943 electrical systems &amp; invention electrical engineer and inventor of the polyphase alternating-current induction motor and power distribution system who visualized entire machines mentally before cutting metal. new york &amp; smiljan invention architecture systems simulation resonance engineering" id="tesla">
     <header>
-      <h2>Jai Bhagat <span>@ChaiWithJai</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Nikola Tesla <span>1856–1943</span></h2>
+      <p class="flag">Electrical Systems &amp; Invention</p>
     </header>
-    <p class="meta">962 on X · 2026-11-11 · New York</p>
-    <p>Forward deployed creative in New York. Breathwork facilitator with Soma Breath. His X bio says he offers solutions acceleration for Databricks and Google Cloud. Previously HashiCorp, Webflow, and PrismML.</p>
-    <p class="focus">Jai is publishing worked examples of data products on Google Cloud, using Databricks' medallion pattern, aimed at operators who need an evidence trail rather than a demo.</p>
-    <ul><li><strong>Publish the architecture, not the pitch</strong> — The Oct 25, 2026 essay walks a music catalog through bronze, silver, and gold stages and says which parts are proposed rather than proven. That honesty is the format.</li><li><strong>Name the platform in the bio and in the build</strong> — The X bio names Databricks and Google Cloud. The essay uses the Databricks medallion approach and then says the worked copy runs on Google Cloud, not inside a Databricks workspace. The distinction is the point.</li><li><strong>Show the agent giving you hours back</strong> — In October 2026 he described using Claude Code so he could spend more time teaching, with the agent work aimed at a class platform. The post is a time budget, not a tutorial dump.</li></ul>
-    <p class="links"><a href="https://chaiwithjai.com">Chai With Jai</a><a href="https://x.com/somabreath">Soma Breath</a></p>
+    <p class="meta">1856–1943 · Electrical Systems &amp; Invention · New York &amp; Smiljan</p>
+    <p>Electrical engineer and inventor of the polyphase alternating-current induction motor and power distribution system who visualized entire machines mentally before cutting metal.</p>
+    <ul><li><strong>Full Architecture Dry-Run Before Coding</strong> — Run the entire data flow, state transitions, and wear points through a full mental or written trace before writing boilerplate.</li><li><strong>Eliminate the High-Friction Moving Part</strong> — Instead of constantly maintaining a fragile adapter or manual sync step, redesign the system so that friction point ceases to exist.</li><li><strong>Design the Distribution Grid, Not Just the Bulb</strong> — A great invention fails if it cannot travel efficiently over distance. Pair the core artifact with clean generation, step-up, and delivery.</li><li><strong>Tune for Resonance Over Brute Force</strong> — Small well-timed inputs aligned with a system's natural cadence outperform massive uncoordinated effort.</li></ul>
     <p class="links">
-      <a href="/mentors/jaibhagat">Playbook page</a>
-      <a href="https://x.com/ChaiWithJai">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Jai%20Bhagat&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Publish%20the%20architecture%2C%20not%20the%20pitch.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fjaibhagat">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Jai Bhagat" data-handle="@ChaiWithJai" data-place="New York" data-play="Publish the architecture, not the pitch" data-asof="Followers 962 as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/tesla">Playbook page</a>
+      <a href="/packs/tesla.md">SKILL.md pack</a>
+      <a href="/packs/tesla.txt">Raw prompt (.txt)</a>
+      <a href="/packs/tesla.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Jai Bhagat is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Nikola Tesla is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="neal frazier @nealfraziertech publisher of creatorplaybooks. creative technologist and ai advocate in virginia beach, building in public under neal frazier tech: client sites, nullai, and zoth studio. neal is shipping neal frazier tech and the local-first zoth studio / zothos work. season 3, a 30-drop daily run, started october 26, 2026. virginia beach localseo netlify astro webdev freelance bookingfunnels ai-shipper" id="nealfrazier">
+<article class="card" data-builder="leonardo da vinci davinci 1452–1519 polymath engineering &amp; art renaissance artist, anatomist, and engineer who united direct visual observation, cross-disciplinary analogy, and relentless empirical notebook sketching. florence &amp; milan polymath design observation visual-thinking craft engineering" id="davinci">
     <header>
-      <h2>Neal Frazier <span>@NealFrazierTech</span></h2>
-      <p class="flag">Site owner</p>
+      <h2>Leonardo da Vinci <span>1452–1519</span></h2>
+      <p class="flag">Polymath Engineering &amp; Art</p>
     </header>
-    <p class="meta">221 on X · 2026-11-11 · Virginia Beach</p>
-    <p>Publisher of CreatorPlaybooks. Creative technologist and AI advocate in Virginia Beach, building in public under Neal Frazier Tech: client sites, NullAI, and Zoth Studio.</p>
-    <p class="focus">Neal is shipping Neal Frazier Tech and the local-first Zoth Studio / ZOTHOS work. Season 3, a 30-drop daily run, started October 26, 2026.</p>
-    <ul><li><strong>One drop, one URL, one reel</strong> — Season 3 replaces a volume challenge with a contract: every day is a live URL, a 15-second reel, and the real story. The page says there are no silent days and no partnership claims.</li><li><strong>Leave the failed challenge online</strong> — The same page says Season 2 chased 100 websites in 30 days, burned out, and that the count lost to honesty. The archive stays up. That is a stronger trust move than a highlight reel.</li><li><strong>Demo the constraint, not the adjective</strong> — Zoth Studio's site describes a local-first studio: model calls and memory stay on the machine. A sovereignty claim lands when the page says what never leaves the box.</li></ul>
-    <p class="links"><a href="https://www.nealfrazier.tech/">Neal Frazier Tech</a><a href="https://zoth.nullai.tech">Zoth Studio</a><a href="https://nullai.tech">NullAI</a><a href="https://www.nealfrazier.tech/season-3/day-01/">Season 3, Day 01</a></p>
+    <p class="meta">1452–1519 · Polymath Engineering &amp; Art · Florence &amp; Milan</p>
+    <p>Renaissance artist, anatomist, and engineer who united direct visual observation, cross-disciplinary analogy, and relentless empirical notebook sketching.</p>
+    <ul><li><strong>Saper Vedere — Direct Visual Inspection</strong> — Never trust assumptions or specs without inspecting the actual rendered artifact with your own eyes from multiple angles.</li><li><strong>Cross-Disciplinary Pattern Transfer</strong> — Borrow structural solutions from biology, architecture, fluid dynamics, or typography when software conventions stall.</li><li><strong>Draw the Exploded View Before Building</strong> — A visual cross-section reveals coupling, collisions, and missing joints that prose paragraphs conceal.</li><li><strong>Daily Empirical Question Notebook</strong> — Capture concrete observations and curious anomalies daily — and force a closure rule so prototypes actually finish.</li></ul>
     <p class="links">
-      <a href="/mentors/nealfrazier">Playbook page</a>
-      <a href="https://x.com/NealFrazierTech">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Neal%20Frazier&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20One%20drop%2C%20one%20URL%2C%20one%20reel.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fnealfrazier">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Neal Frazier" data-handle="@NealFrazierTech" data-place="Virginia Beach" data-play="One drop, one URL, one reel" data-asof="Followers 221 as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/davinci">Playbook page</a>
+      <a href="/packs/davinci.md">SKILL.md pack</a>
+      <a href="/packs/davinci.txt">Raw prompt (.txt)</a>
+      <a href="/packs/davinci.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Neal Frazier is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Leonardo da Vinci is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="maddie d. reese @maddiedreese building playful projects in public from san diego. her bio says she is a five-time hackathon winner and invites people to message a printer from her site. maddie is still shipping playful public projects from san diego. the clearest current artifact is maddiedreese.com, including the printer people can message. san diego no-code ai-assisted learning-in-public hardware ai-shipper netlify" id="maddiedreese">
+<article class="card" data-builder="marie curie curie 1867–1934 experimental physics &amp; chemistry two-time nobel laureate in physics and chemistry who isolated polonium and radium through methodical persistence and published her extraction methods openly without patenting them. paris &amp; warsaw science rigor debugging open-source measurement persistence" id="curie">
     <header>
-      <h2>Maddie D. Reese <span>@maddiedreese</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Marie Curie <span>1867–1934</span></h2>
+      <p class="flag">Experimental Physics &amp; Chemistry</p>
     </header>
-    <p class="meta">5.5K on X · 2026-11-11 · San Diego</p>
-    <p>Building playful projects in public from San Diego. Her bio says she is a five-time hackathon winner and invites people to message a printer from her site.</p>
-    <p class="focus">Maddie is still shipping playful public projects from San Diego. The clearest current artifact is maddiedreese.com, including the printer people can message.</p>
-    <ul><li><strong>Ship a toy people can touch</strong> — The X bio does not pitch a startup. It points at a website and a printer you can message. A physical or slightly absurd interaction is the hook.</li><li><strong>Use the hackathon as a publishing date</strong> — She states five hackathon wins in the bio. The repeatable move is to enter, ship, and post the constraint and the result, win or not.</li><li><strong>Make the homepage the catalog</strong> — A playful account gets hard to follow unless the site is the index. Her profile sends everyone to one URL.</li></ul>
-    <p class="links"><a href="https://maddiedreese.com">maddiedreese.com</a></p>
+    <p class="meta">1867–1934 · Experimental Physics &amp; Chemistry · Paris &amp; Warsaw</p>
+    <p>Two-time Nobel laureate in Physics and Chemistry who isolated polonium and radium through methodical persistence and published her extraction methods openly without patenting them.</p>
+    <ul><li><strong>Isolate the Trace Signal From Tons of Noise</strong> — When measurements don't add up, don't round away the anomaly. Systematically refine and split inputs until the hidden cause stands alone.</li><li><strong>Publish Reproducible Methods Openly</strong> — Sharing clean, reproducible steps builds permanent credibility and invites global improvement far beyond guarded secrets.</li><li><strong>Build Better Measurement Before Better Theories</strong> — You cannot improve what you measure sloppily. Build a reliable, repeatable measurement harness first.</li><li><strong>Ignore Status Noise, Compound Daily Bench Work</strong> — Breakthroughs look sudden only from the outside; inside, they are months of unglamorous, logged daily iterations.</li></ul>
     <p class="links">
-      <a href="/mentors/maddiedreese">Playbook page</a>
-      <a href="https://x.com/maddiedreese">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Maddie%20D.%20Reese&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Ship%20a%20toy%20people%20can%20touch.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fmaddiedreese">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Maddie D. Reese" data-handle="@maddiedreese" data-place="San Diego" data-play="Ship a toy people can touch" data-asof="Followers 5.5K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/curie">Playbook page</a>
+      <a href="/packs/curie.md">SKILL.md pack</a>
+      <a href="/packs/curie.txt">Raw prompt (.txt)</a>
+      <a href="/packs/curie.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Maddie D. Reese is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Marie Curie is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="clark wimberly @clarklab design engineer in austin and one half of superfun, the studio he runs with angie wimberly. the x bio also flags games, bbq, and ai. clark is running superfun, the austin studio he shares with angie wimberly, and posting as a design engineer who builds games and odd interactive work. austin design-engineer superfun personality ai ai-shipper netlify" id="clarklab">
+<article class="card" data-builder="ada lovelace lovelace 1815–1852 symbolic computation mathematician and author of the 1843 notes on babbage&#39;s analytical engine, who published the first computer algorithm and recognized that machines could manipulate any symbol — music, logic, or art — beyond arithmetic. london computing algorithms abstraction ai-governance schemas" id="lovelace">
     <header>
-      <h2>Clark Wimberly <span>@clarklab</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Ada Lovelace <span>1815–1852</span></h2>
+      <p class="flag">Symbolic Computation</p>
     </header>
-    <p class="meta">3.7K on X · 2026-11-11 · Austin</p>
-    <p>Design engineer in Austin and one half of Superfun, the studio he runs with Angie Wimberly. The X bio also flags games, BBQ, and AI.</p>
-    <p class="focus">Clark is running Superfun, the Austin studio he shares with Angie Wimberly, and posting as a design engineer who builds games and odd interactive work.</p>
-    <ul><li><strong>Name the humans in the studio</strong> — superfun.team introduces Superfun as the do-anything agency in Austin from Clark and Angie Wimberly. The about line does more than a capabilities deck.</li><li><strong>Post the thing you made this week</strong> — The bio says he tries to make things that are awesome, and mentions games and AI. The account is a maker's log with a studio behind it.</li><li><strong>Explain one design decision</strong> — A design engineer earns attention by narrating a decision: why this type, this motion, this empty state. The studio site can stay quiet. The posts do the teaching.</li></ul>
-    <p class="links"><a href="https://superfun.team">Superfun</a></p>
+    <p class="meta">1815–1852 · Symbolic Computation · London</p>
+    <p>Mathematician and author of the 1843 Notes on Babbage's Analytical Engine, who published the first computer algorithm and recognized that machines could manipulate any symbol — music, logic, or art — beyond arithmetic.</p>
+    <ul><li><strong>Generalize From Arithmetic to Symbols</strong> — Ask whether a single-purpose utility is actually a special case of a clean general representation (AST, schema, protocol) that unlocks whole new domains.</li><li><strong>Trace the Execution Table Before Running</strong> — Write out variable states across iterations explicitly to catch off-by-one and state-transition bugs on paper.</li><li><strong>Unite Technical Rigor With Human Imagination</strong> — Pure dry specs miss transformative use cases; pure imagination fails to execute. Keep both lenses active together.</li><li><strong>State Clearly Where Machine Agency Ends</strong> — Define exact boundaries between deterministic tool execution, probabilistic model output, and human judgment.</li></ul>
     <p class="links">
-      <a href="/mentors/clarklab">Playbook page</a>
-      <a href="https://x.com/clarklab">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Clark%20Wimberly&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Name%20the%20humans%20in%20the%20studio.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fclarklab">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Clark Wimberly" data-handle="@clarklab" data-place="Austin" data-play="Name the humans in the studio" data-asof="Followers 3.7K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/lovelace">Playbook page</a>
+      <a href="/packs/lovelace.md">SKILL.md pack</a>
+      <a href="/packs/lovelace.txt">Raw prompt (.txt)</a>
+      <a href="/packs/lovelace.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Clark Wimberly is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Ada Lovelace is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="rasal jayasinghe @rasaljaya founder and host of techtalk360 in sri lanka. x bio: spacexsi regional lead for south asia, founder of builtlist, and an ambassador for replit, devin, and elevenlabs. his site also lists cursor and spacexai ambassadorships, plus the podcast agency voxverse studio. rasal hosts techtalk360, runs voxverse studio, and is collecting a stack of regional ambassador roles. his site and his x bio do not list the same sponsors, so both are shown. sri lanka podcast cursor elevenlabs south-asia ambassador ai-shipper netlify" id="rasaljaya">
+<article class="card" data-builder="claude shannon shannon 1916–2001 information theory mathematician and bell labs engineer who founded information theory, proved boolean logic maps directly to switching circuits, and defined the bit as the universal unit of communication. murray hill &amp; mit information-theory compression protocols systems clarity" id="shannon">
     <header>
-      <h2>Rasal Jayasinghe <span>@rasaljaya</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Claude Shannon <span>1916–2001</span></h2>
+      <p class="flag">Information Theory</p>
     </header>
-    <p class="meta">745 on X · 2026-11-11 · Sri Lanka</p>
-    <p>Founder and host of TechTalk360 in Sri Lanka. X bio: SpaceXSI regional lead for South Asia, founder of BuiltList, and an ambassador for Replit, Devin, and ElevenLabs. His site also lists Cursor and SpaceXAI ambassadorships, plus the podcast agency VoxVerse Studio.</p>
-    <p class="focus">Rasal hosts TechTalk360, runs VoxVerse Studio, and is collecting a stack of regional ambassador roles. His site and his X bio do not list the same sponsors, so both are shown.</p>
-    <ul><li><strong>Host the local show on a cadence</strong> — TechTalk360 is the durable asset: his site calls him founder and host, and thett360.com is the live home. techtalk360.lk no longer resolves.</li><li><strong>List roles the way the bio lists them</strong> — The X bio and the personal site name different ambassador programs. Publishing both, and dating the check, is more accurate than picking a favorite.</li><li><strong>Write for the region you actually cover</strong> — SpaceXSI regional lead for South Asia, and a Sri Lankan podcast, only works if the examples are local. A global recap wastes the position.</li></ul>
-    <p class="links"><a href="https://thett360.com/">TechTalk360</a><a href="https://www.rasaljay.com">rasaljay.com</a><a href="https://x.com/builtlistlk">BuiltList</a></p>
+    <p class="meta">1916–2001 · Information Theory · Murray Hill &amp; MIT</p>
+    <p>Mathematician and Bell Labs engineer who founded Information Theory, proved Boolean logic maps directly to switching circuits, and defined the bit as the universal unit of communication.</p>
+    <ul><li><strong>Signal-to-Noise Compression Pass</strong> — Treat every extra word, widget, or network call as channel noise competing for finite human or LLM context bandwidth.</li><li><strong>Solve the Minimal Toy Problem First</strong> — Strip a problem down to its smallest non-trivial 2-node or 3-state version, solve that completely, then scale back up.</li><li><strong>Decouple Source Coding From Channel Coding</strong> — Keep your canonical data model independent from how it is transported (HTTP, CLI stdout, MCP, Netlify, GitHub Pages).</li><li><strong>Design for Noisy Channels, Not Perfect Wires</strong> — Real networks, humans, and LLMs drop packets and hallucinate. Build explicit checksums, schemas, and idempotency into the channel.</li></ul>
     <p class="links">
-      <a href="/mentors/rasaljaya">Playbook page</a>
-      <a href="https://x.com/rasaljaya">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Rasal%20Jayasinghe&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Host%20the%20local%20show%20on%20a%20cadence.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Frasaljaya">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Rasal Jayasinghe" data-handle="@rasaljaya" data-place="Sri Lanka" data-play="Host the local show on a cadence" data-asof="Followers 745 as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/shannon">Playbook page</a>
+      <a href="/packs/shannon.md">SKILL.md pack</a>
+      <a href="/packs/shannon.txt">Raw prompt (.txt)</a>
+      <a href="/packs/shannon.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Rasal Jayasinghe is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Claude Shannon is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="ayush @ayushtweetshere independent entrepreneur. the x bio and profile link point at voibe, outlierkit, and the superframeworks idea bank. ayush is pointing people at three live properties: voibe, outlierkit, and a free idea bank on superframeworks.  indie-entrepreneur family portfolio lifestyle ai-shipper netlify" id="ayushtweetshere">
+<article class="card" data-builder="alan turing turing 1912–1954 computer science &amp; cryptanalysis mathematician who formalized computation with the turing machine, led hut 8&#39;s cryptanalytic breakthrough against naval enigma, and framed operational tests for machine intelligence. bletchley park &amp; manchester cryptanalysis computer-science state-machines security testing" id="turing">
     <header>
-      <h2>Ayush <span>@ayushtweetshere</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Alan Turing <span>1912–1954</span></h2>
+      <p class="flag">Computer Science &amp; Cryptanalysis</p>
     </header>
-    <p class="meta">13K on X · 2026-11-11</p>
-    <p>Independent entrepreneur. The X bio and profile link point at Voibe, OutlierKit, and the Superframeworks idea bank.</p>
-    <p class="focus">Ayush is pointing people at three live properties: Voibe, OutlierKit, and a free idea bank on Superframeworks.</p>
-    <ul><li><strong>Put every product in the bio</strong> — The bio is two URLs and the profile link is a third. A multi-product account should read like a menu.</li><li><strong>Give the idea bank away</strong> — The location field says Free Idea Bank and the profile link matches. The free resource is the reason to follow. The products are the reason to click.</li><li><strong>Rotate one product per post</strong> — Three products in one post teaches nothing. One URL, one user, one outcome is how a portfolio account stays readable.</li></ul>
-    <p class="links"><a href="https://getvoibe.com">Voibe</a><a href="https://outlierkit.com">OutlierKit</a><a href="https://superframeworks.com/idea-bank">Idea Bank</a></p>
+    <p class="meta">1912–1954 · Computer Science &amp; Cryptanalysis · Bletchley Park &amp; Manchester</p>
+    <p>Mathematician who formalized computation with the Turing machine, led Hut 8's cryptanalytic breakthrough against Naval Enigma, and framed operational tests for machine intelligence.</p>
+    <ul><li><strong>Replace Vague Questions With Operational Tests</strong> — Instead of debating whether a product 'feels smart' or 'is secure', define a concrete observable test it must pass.</li><li><strong>Make Every State &amp; Transition Explicit</strong> — Implicit flags create impossible-to-debug bugs. Define the finite states, valid transitions, and illegal edges explicitly.</li><li><strong>Prune the Search Space Using Known Invariants</strong> — Brute force fails at scale; look for structural contradictions ('cribs') that eliminate 99.9% of invalid hypotheses instantaneously.</li><li><strong>Respect Hard Boundaries &amp; Halting Limits</strong> — Autonomous loops can spin forever unless bounded explicitly by timeouts, step budgets, and clear exit predicates.</li></ul>
     <p class="links">
-      <a href="/mentors/ayushtweetshere">Playbook page</a>
-      <a href="https://x.com/ayushtweetshere">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Ayush&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Put%20every%20product%20in%20the%20bio.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fayushtweetshere">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Ayush" data-handle="@ayushtweetshere" data-place="Place not listed" data-play="Put every product in the bio" data-asof="Followers 13K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/turing">Playbook page</a>
+      <a href="/packs/turing.md">SKILL.md pack</a>
+      <a href="/packs/turing.txt">Raw prompt (.txt)</a>
+      <a href="/packs/turing.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Ayush is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Alan Turing is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="phanindra reddy @phanindra_ai building magic teams, an aios for founders, from dubai. the x bio and the profile link both point at magicteams.ai. phanindra is building magic teams, which the product site calls an aios for founders, and the x account exists to point at that product. dubai ai-os founders productivity b2b ai-shipper netlify" id="phanindra_ai">
+<article class="card" data-builder="grace hopper hopper 1906–1992 compilers &amp; pragmatic shipping rear admiral and computer scientist who built the first linker/compiler (a-0), championed machine-independent english-like programming (flow-matic / cobol), and fought institutional inertia. new york &amp; washington, d.c. compilers dx shipping communication systems automation" id="hopper">
     <header>
-      <h2>Phanindra Reddy <span>@phanindra_ai</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Grace Hopper <span>1906–1992</span></h2>
+      <p class="flag">Compilers &amp; Pragmatic Shipping</p>
     </header>
-    <p class="meta">2K on X · 2026-11-11 · Dubai</p>
-    <p>Building Magic Teams, an AIOS for founders, from Dubai. The X bio and the profile link both point at magicteams.ai.</p>
-    <p class="focus">Phanindra is building Magic Teams, which the product site calls an AIOS for founders, and the X account exists to point at that product.</p>
-    <ul><li><strong>Let the bio and the homepage say the same sentence</strong> — Both the X bio and magicteams.ai describe an AIOS for founders. Repetition is the positioning.</li><li><strong>Name the pain in the founder's week</strong> — The site's public line is about the founder being the bottleneck. A feature list is weaker than that scene.</li><li><strong>Keep the city in the story</strong> — Dubai is in the X location. A place keeps a product account from sounding like every other AIOS launch.</li></ul>
-    <p class="links"><a href="https://magicteams.ai/">Magic Teams</a></p>
+    <p class="meta">1906–1992 · Compilers &amp; Pragmatic Shipping · New York &amp; Washington, D.C.</p>
+    <p>Rear Admiral and computer scientist who built the first linker/compiler (A-0), championed machine-independent English-like programming (FLOW-MATIC / COBOL), and fought institutional inertia.</p>
+    <ul><li><strong>Challenge 'We Have Always Done It This Way'</strong> — Audit recurring friction you accept as 'just how the stack works' and ask whether a clean translator or script eliminates it forever.</li><li><strong>Make Latency &amp; Cost Physically Tangible</strong> — Abstract numbers like '400ms TBT' or '120ms RTT' bounce off stakeholders. Translate metrics into concrete physical comparisons people immediately feel.</li><li><strong>Build Human-Legible Interfaces Over Raw Hex</strong> — Good tools let domain operators express intent cleanly instead of wrestling raw machine syntax.</li><li><strong>Ship a Working Artifact to Settle Skepticism</strong> — Never waste months begging approval for an abstract slide deck when a weekend working prototype proves viability.</li></ul>
     <p class="links">
-      <a href="/mentors/phanindra_ai">Playbook page</a>
-      <a href="https://x.com/phanindra_ai">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Phanindra%20Reddy&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Let%20the%20bio%20and%20the%20homepage%20say%20the%20same%20sentence.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fphanindra_ai">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Phanindra Reddy" data-handle="@phanindra_ai" data-place="Dubai" data-play="Let the bio and the homepage say the same sentence" data-asof="Followers 2K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/hopper">Playbook page</a>
+      <a href="/packs/hopper.md">SKILL.md pack</a>
+      <a href="/packs/hopper.txt">Raw prompt (.txt)</a>
+      <a href="/packs/hopper.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Phanindra Reddy is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Grace Hopper is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="ash @ashamplifies builder in england. the x bio says four top-5 product hunt launches, hackathon wins, organizing meetups, and stripe community builder. no separate product url is listed. ash is a public builder and community host: product hunt launches, hackathons, and the stripe community. a current product site is not linked from the profile. england ai-shipper netlify product-builder curation meetups community" id="ash_wesley_">
+<article class="card" data-builder="john carmack carmack modern · graphics &amp; systems real-time engine engineering co-founder of id software and pioneer of real-time 3d graphics (wolfenstein 3d, doom, quake), famous for deep uninterrupted focus, relentless profiling, and transparent `.plan` engineering logs. dallas performance profiling graphics systems deep-work engineering" id="carmack">
     <header>
-      <h2>Ash <span>@AshAmplifies</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>John Carmack <span>Modern · Graphics &amp; Systems</span></h2>
+      <p class="flag">Real-Time Engine Engineering</p>
     </header>
-    <p class="meta">3.1K on X · 2026-11-11 · England</p>
-    <p>Builder in England. The X bio says four Top-5 Product Hunt launches, hackathon wins, organizing meetups, and Stripe Community Builder. No separate product URL is listed.</p>
-    <p class="focus">Ash is a public builder and community host: Product Hunt launches, hackathons, and the Stripe community. A current product site is not linked from the profile.</p>
-    <ul><li><strong>Report the launch with the rank</strong> — The bio leads with four Top-5 Product Hunt launches. The useful post is the rank, the product, and what you would repeat.</li><li><strong>Host, then write the room down</strong> — Hackathon wins and '10x organizer' are in the bio. Organizing compounds if each event leaves a public note.</li><li><strong>Name the program you are actually in</strong> — Stripe Community Builder is specific. 'Community' is not. Specific programs are how a mid-size account gets recognized.</li></ul>
-    <p class="links"><a href="https://x.com/AshAmplifies">Public profile</a></p>
+    <p class="meta">Modern · Graphics &amp; Systems · Real-Time Engine Engineering · Dallas</p>
+    <p>Co-founder of id Software and pioneer of real-time 3D graphics (Wolfenstein 3D, Doom, Quake), famous for deep uninterrupted focus, relentless profiling, and transparent `.plan` engineering logs.</p>
+    <ul><li><strong>Measure Frame Time Before Touching Code</strong> — Never optimize from gut feeling. Profile exact CPU, GPU, memory, and I/O timings first and attack the largest real millisecond sink.</li><li><strong>Prefer Direct Sequential Code Over Premature Indirection</strong> — Splitting a simple sequential pipeline across 14 tiny helper files hides state mutations and increases bugs. Keep cohesive logic directly readable.</li><li><strong>Run Maximum Strictness Static Checks Automatically</strong> — Anything that can be caught automatically by types, linters, or static analyzers should never rely on human memory.</li><li><strong>Write Crisp .plan Technical Logs, Zero Fluff</strong> — Log concrete technical trade-offs, bottlenecks, and verified benchmarks publicly or in your repo — zero marketing adjectives.</li></ul>
     <p class="links">
-      <a href="/mentors/ash_wesley_">Playbook page</a>
-      <a href="https://x.com/AshAmplifies">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Ash&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Report%20the%20launch%20with%20the%20rank.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fash_wesley_">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Ash" data-handle="@AshAmplifies" data-place="England" data-play="Report the launch with the rank" data-asof="Followers 3.1K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/carmack">Playbook page</a>
+      <a href="/packs/carmack.md">SKILL.md pack</a>
+      <a href="/packs/carmack.txt">Raw prompt (.txt)</a>
+      <a href="/packs/carmack.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Ash is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. John Carmack is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="conor martin @conormartinai in spain, dabbling in seo and software. the profile link is the youtube channel @conormartinai. conor is publishing on youtube at @conormartinai and describing the work as seo and software, from spain. the old data used a handle that is not the live username. spain growth-marketing youtube seo distribution ai-shipper netlify" id="conormartin_">
+<article class="card" data-builder="linus torvalds torvalds modern · kernel &amp; vcs systems software &amp; open source creator of the linux kernel and git, known for insisting on &#39;good taste&#39; data structures, never breaking userspace, and pragmatic open-source engineering over ideological purity. helsinki &amp; portland linux git data-structures open-source code-review systems" id="torvalds">
     <header>
-      <h2>Conor Martin <span>@conormartinai</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Linus Torvalds <span>Modern · Kernel &amp; VCS</span></h2>
+      <p class="flag">Systems Software &amp; Open Source</p>
     </header>
-    <p class="meta">564 on X · 2026-11-11 · Spain</p>
-    <p>In Spain, dabbling in SEO and software. The profile link is the YouTube channel @conormartinai.</p>
-    <p class="focus">Conor is publishing on YouTube at @conormartinai and describing the work as SEO and software, from Spain. The old data used a handle that is not the live username.</p>
-    <ul><li><strong>Let the channel be the profile link</strong> — The X website field is the YouTube channel. That is the whole distribution map: long form on YouTube, X for the clip.</li><li><strong>Teach one query at a time</strong> — The bio says SEO and software. A useful post names a query, the page that should rank, and what you changed.</li><li><strong>Use the live username everywhere</strong> — The account username is conormartinai. An older internal handle, conormartin_, does not resolve to this person.</li></ul>
-    <p class="links"><a href="https://www.youtube.com/@conormartinai/videos">YouTube</a></p>
+    <p class="meta">Modern · Kernel &amp; VCS · Systems Software &amp; Open Source · Helsinki &amp; Portland</p>
+    <p>Creator of the Linux kernel and Git, known for insisting on 'good taste' data structures, never breaking userspace, and pragmatic open-source engineering over ideological purity.</p>
+    <ul><li><strong>Eliminate Special Cases With 'Good Taste' Data</strong> — When code has ugly edge-case `if` checks for first/last/empty elements, step back and fix the data structure so the edge case disappears naturally.</li><li><strong>Protect Backward Compatibility Above Elegance</strong> — Never break existing callers, plugins, or scripts just because a shiny new schema looks cleaner to you.</li><li><strong>Build Only for Concrete, Unavoidable Friction</strong> — Don't invent grand frameworks in a vacuum. Build sharp, fast tools only when existing options genuinely block real work.</li><li><strong>Small Verifiable Diffs Over Grand Manifestos</strong> — Ship tight, atomic commits with clear commit messages explaining *why*, backed by passing builds and tests.</li></ul>
     <p class="links">
-      <a href="/mentors/conormartin_">Playbook page</a>
-      <a href="https://x.com/conormartinai">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Conor%20Martin&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Let%20the%20channel%20be%20the%20profile%20link.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fconormartin_">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Conor Martin" data-handle="@conormartinai" data-place="Spain" data-play="Let the channel be the profile link" data-asof="Followers 564 as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/torvalds">Playbook page</a>
+      <a href="/packs/torvalds.md">SKILL.md pack</a>
+      <a href="/packs/torvalds.txt">Raw prompt (.txt)</a>
+      <a href="/packs/torvalds.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Conor Martin is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Linus Torvalds is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="carol monroe @carolmonroe ai strategist and builder. her site says she builds ai products and agentic systems, contributes to supabase through supasquad, and founded techloversfm. the x bio matches those two names. carol is building ai products and adoption work at carolmonroe.com, contributing to supabase, and running techloversfm.  ai-strategy consulting creative-ai b2b ai-shipper netlify" id="monroe_carol">
+<article class="card" data-builder="stafford beer beer 1926–2002 management cybernetics british systems theorist and founder of management cybernetics who authored the viable system model (vsm) and architected chile&#39;s 1973 project cybersyn real-time operations room. santiago &amp; manchester cybernetics systems governance agents monitoring strategy" id="beer">
     <header>
-      <h2>Carol Monroe <span>@CarolMonroe</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Stafford Beer <span>1926–2002</span></h2>
+      <p class="flag">Management Cybernetics</p>
     </header>
-    <p class="meta">7.9K on X · 2026-11-11</p>
-    <p>AI strategist and builder. Her site says she builds AI products and agentic systems, contributes to Supabase through SupaSquad, and founded TechloversFM. The X bio matches those two names.</p>
-    <p class="focus">Carol is building AI products and adoption work at carolmonroe.com, contributing to Supabase, and running TechloversFM.</p>
-    <ul><li><strong>Write the adoption, not the announcement</strong> — carolmonroe.com describes building with AI, fixing what breaks, and helping brands get recommended by AI. The work is implementation.</li><li><strong>Name the contribution</strong> — The site says she contributes to Supabase through SupaSquad. A contributor post should name the project and the kind of help.</li><li><strong>Keep the show in the bio</strong> — TechloversFM is in the X bio next to the Supabase line. A show gives a high-volume account a reason to post that is not another tip.</li></ul>
-    <p class="links"><a href="https://www.carolmonroe.com">Carol Monroe</a><a href="https://x.com/TechloversFM">TechloversFM</a></p>
+    <p class="meta">1926–2002 · Management Cybernetics · Santiago &amp; Manchester</p>
+    <p>British systems theorist and founder of management cybernetics who authored the Viable System Model (VSM) and architected Chile's 1973 Project Cybersyn real-time operations room.</p>
+    <ul><li><strong>POSIWID Reality Audit</strong> — Stop judging a workflow, bot, or organization by what its README claims it does. Look strictly at its actual repeated outputs.</li><li><strong>Exception-Only Algedonic Alerting</strong> — Humans drown in routine status dashboards. Let autonomous layers handle normal variance and surface only sharp pain/opportunity exceptions immediately.</li><li><strong>Separate Operations, Coordination, Audit &amp; Policy (VSM)</strong> — Give worker agents clear local autonomy (System 1), lightweight coordination (System 2), independent verification (System 3*), and explicit human policy (System 5).</li><li><strong>Attenuate Noise, Amplify Signal (Ashby's Law)</strong> — Never overwhelm an operator with raw environmental variety; design clean filters that collapse noise into decisive levers.</li></ul>
     <p class="links">
-      <a href="/mentors/monroe_carol">Playbook page</a>
-      <a href="https://x.com/CarolMonroe">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Carol%20Monroe&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Write%20the%20adoption%2C%20not%20the%20announcement.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fmonroe_carol">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Carol Monroe" data-handle="@CarolMonroe" data-place="Place not listed" data-play="Write the adoption, not the announcement" data-asof="Followers 7.9K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/beer">Playbook page</a>
+      <a href="/packs/beer.md">SKILL.md pack</a>
+      <a href="/packs/beer.txt">Raw prompt (.txt)</a>
+      <a href="/packs/beer.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Carol Monroe is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Stafford Beer is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="nicolas grenié @picsoung developer advocate in barcelona. organizes hackbarna, makes airbnb-style logos at bnbicons.com, is a lovable ambassador, and ships duckfight.club. personal site: nicolasgrenie.com. nicolas is in barcelona organizing hackbarna, shipping bnb icons and duck fight club, and speaking as a lovable ambassador. barcelona ai-shipper netlify devrel api" id="picsoung">
+<article class="card" data-builder="dieter rams rams modern · industrial design functional minimalism chief design officer at braun (1961–1995) and author of the ten principles for good design — &#39;weniger, aber besser&#39; (less, but better) — directly shaping modern hardware and ui design. kronberg &amp; ulm design minimalism ui-ux craft honesty braun" id="rams">
     <header>
-      <h2>Nicolas Grenié <span>@picsoung</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Dieter Rams <span>Modern · Industrial Design</span></h2>
+      <p class="flag">Functional Minimalism</p>
     </header>
-    <p class="meta">4.2K on X · 2026-11-11 · Barcelona</p>
-    <p>Developer advocate in Barcelona. Organizes HackBarna, makes Airbnb-style logos at bnbicons.com, is a Lovable ambassador, and ships duckfight.club. Personal site: nicolasgrenie.com.</p>
-    <p class="focus">Nicolas is in Barcelona organizing HackBarna, shipping BNB Icons and Duck Fight Club, and speaking as a Lovable ambassador.</p>
-    <ul><li><strong>Ship the joke on its own domain</strong> — Duck Fight Club and BNB Icons are real URLs in the bio, next to the organizer line. The toy proves taste. The event proves follow-through.</li><li><strong>Organize the city you live in</strong> — HackBarna is named in the bio and the location is Barcelona. Local beats another global Discord.</li><li><strong>Show the tool by using it</strong> — BNB Icons is an Airbnb-style logo maker, per the bio. The demo is a logo you made, not a feature grid.</li></ul>
-    <p class="links"><a href="https://bnbicons.com">BNB Icons</a><a href="https://duckfight.club">Duck Fight Club</a><a href="https://nicolasgrenie.com">nicolasgrenie.com</a></p>
+    <p class="meta">Modern · Industrial Design · Functional Minimalism · Kronberg &amp; Ulm</p>
+    <p>Chief Design Officer at Braun (1961–1995) and author of the Ten Principles for Good Design — 'Weniger, aber besser' (Less, but better) — directly shaping modern hardware and UI design.</p>
+    <ul><li><strong>The 10-Principle Design Critique</strong> — Score every screen ruthlessly against Rams's 10 criteria: innovative, useful, aesthetic, understandable, unobtrusive, honest, long-lasting, thorough, minimal, and restraint-driven.</li><li><strong>Zero-Fake Honesty Pass</strong> — Strip fake testimonials, decorative fake status badges, misleading scarcity timers, and gratuitous visual theater.</li><li><strong>Step Back So the User's Work Shines</strong> — A great workstation is neither decorative art nor loud marketing — it is a calm, neutral frame where the user's content is the clear focal point.</li><li><strong>Refuse Fashionable Gimmicks</strong> — Avoid trendy visual tropes (neon glow blobs, spinning beams, gimmicky glass spam) that look dated within 12 months.</li></ul>
     <p class="links">
-      <a href="/mentors/picsoung">Playbook page</a>
-      <a href="https://x.com/picsoung">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Nicolas%20Greni%C3%A9&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Ship%20the%20joke%20on%20its%20own%20domain.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fpicsoung">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Nicolas Grenié" data-handle="@picsoung" data-place="Barcelona" data-play="Ship the joke on its own domain" data-asof="Followers 4.2K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/rams">Playbook page</a>
+      <a href="/packs/rams.md">SKILL.md pack</a>
+      <a href="/packs/rams.txt">Raw prompt (.txt)</a>
+      <a href="/packs/rams.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Nicolas Grenié is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Dieter Rams is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="krishna goutham @nkgoutham builder in bengaluru. the x bio now pitches pitchcrew (pitchcrew.space), which finds local businesses with no website and builds a site to pitch them. the profile link is thelaunch.space, custom ai for founder-led service firms. krishna is building the launch space, custom ai for founder-led service firms, from bengaluru. bengaluru ai-employees agents frameworks b2b ai-shipper netlify" id="nkgoutham">
+<article class="card" data-builder="donella meadows meadows 1941–2001 systems thinking environmental scientist, dartmouth professor, and author of thinking in systems and leverage points, clarifying how feedback loops, delays, rules, and goals actually steer complex systems. hanover, nh systems-thinking leverage strategy feedback-loops product" id="meadows">
     <header>
-      <h2>Krishna Goutham <span>@nkgoutham</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Donella Meadows <span>1941–2001</span></h2>
+      <p class="flag">Systems Thinking</p>
     </header>
-    <p class="meta">1.3K on X · 2026-11-11 · Bengaluru</p>
-    <p>Builder in Bengaluru. The X bio now pitches Pitchcrew (pitchcrew.space), which finds local businesses with no website and builds a site to pitch them. The profile link is thelaunch.space, custom AI for founder-led service firms.</p>
-    <p class="focus">Krishna is building The Launch Space, custom AI for founder-led service firms, from Bengaluru.</p>
-    <ul><li><strong>Make the profile link the offer</strong> — thelaunch.space is the profile URL and the page leads with custom AI for founder-led service firms, plus a call to start. The bio does not restate it well, so the link has to.</li><li><strong>Name the buyer in the first line</strong> — Founder-led service firms is a buyer, not a category like 'AI'. Posts should sound like that buyer.</li><li><strong>Put the new product in the bio</strong> — Put the new product in the bio. The X bio now leads with Pitchcrew and the pain it solves (digging through Google Maps for leads), while the profile link still points at thelaunch.space.</li></ul>
-    <p class="links"><a href="https://pitchcrew.space">Pitchcrew</a><a href="https://thelaunch.space/">The Launch Space</a></p>
+    <p class="meta">1941–2001 · Systems Thinking · Hanover, NH</p>
+    <p>Environmental scientist, Dartmouth professor, and author of Thinking in Systems and Leverage Points, clarifying how feedback loops, delays, rules, and goals actually steer complex systems.</p>
+    <ul><li><strong>Climb the 12-Level Leverage Ladder</strong> — Stop tweaking low-leverage parameters (colors, copy micro-tweaks, posting times) when a higher leverage point (missing feedback loop, wrong rule, or wrong goal) dominates the outcome.</li><li><strong>Restore Missing Feedback Loops First</strong> — Systems break when the decision-maker doesn't see the real consequences of an action in time.</li><li><strong>Account for Feedback Delays to Stop Oscillation</strong> — When a system has a natural delay (SEO indexing, outreach replies, habit change), yanking the steering wheel every day creates wild thrashing.</li><li><strong>Spot Policy Resistance &amp; Addiction Traps</strong> — Notice when short-term patches ('shifting the burden to the intervenor') weaken the underlying capability over time.</li></ul>
     <p class="links">
-      <a href="/mentors/nkgoutham">Playbook page</a>
-      <a href="https://x.com/nkgoutham">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Krishna%20Goutham&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Make%20the%20profile%20link%20the%20offer.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fnkgoutham">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Krishna Goutham" data-handle="@nkgoutham" data-place="Bengaluru" data-play="Make the profile link the offer" data-asof="Followers 1.3K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/meadows">Playbook page</a>
+      <a href="/packs/meadows.md">SKILL.md pack</a>
+      <a href="/packs/meadows.txt">Raw prompt (.txt)</a>
+      <a href="/packs/meadows.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Krishna Goutham is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Donella Meadows is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="mark bowley @markbowley uk designer using ai plus 30 years of design work. the x bio links retrospecty and sparkstation and names handmark and winnny. the profile link is the more making newsletter. mark is designing with ai in public from the uk. his bio currently lists retrospecty, sparkstation, handmark, and winnny, and he writes more making. united kingdom micro-saas newsletter indie-hacker netlify ai-shipper" id="markbowley">
+<article class="card" data-builder="alan kay kay modern · personal computing interactive computing &amp; dynabook turing award winner and xerox parc pioneer behind smalltalk, the dynabook vision, and modern overlapping-window guis who framed computing as a dynamic medium for amplifying human thought. palo alto computing gui smalltalk architecture tools-for-thought ux" id="kay">
     <header>
-      <h2>Mark Bowley <span>@markbowley</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Alan Kay <span>Modern · Personal Computing</span></h2>
+      <p class="flag">Interactive Computing &amp; Dynabook</p>
     </header>
-    <p class="meta">3.1K on X · 2026-11-11 · United Kingdom</p>
-    <p>UK designer using AI plus 30 years of design work. The X bio links Retrospecty and Sparkstation and names Handmark and Winnny. The profile link is the More Making newsletter.</p>
-    <p class="focus">Mark is designing with AI in public from the UK. His bio currently lists Retrospecty, Sparkstation, Handmark, and Winnny, and he writes More Making.</p>
-    <ul><li><strong>Line the bio with live URLs</strong> — The bio is a short row of marks and links: Retrospecty, Sparkstation, Handmark, Winnny. People can try something without a thread.</li><li><strong>Put the essay in the profile</strong> — moremaking.substack.com is the profile link. The products are the proof. The newsletter is the argument.</li><li><strong>Say what the years are for</strong> — The bio pairs AI with 30 years of design. The interesting post is a decision a newer tool would get wrong.</li></ul>
-    <p class="links"><a href="https://retrospecty.com">Retrospecty</a><a href="https://moremaking.substack.com">More Making</a><a href="https://sparkstation.live">Sparkstation</a><a href="https://breefing.netlify.app">Breefing</a></p>
+    <p class="meta">Modern · Personal Computing · Interactive Computing &amp; Dynabook · Palo Alto</p>
+    <p>Turing Award winner and Xerox PARC pioneer behind Smalltalk, the Dynabook vision, and modern overlapping-window GUIs who framed computing as a dynamic medium for amplifying human thought.</p>
+    <ul><li><strong>Find the Representation Worth 80 IQ Points</strong> — Just as Arabic numerals made division trivial compared to Roman numerals, changing how a problem is represented makes impossible tasks effortless.</li><li><strong>Simple Things Simple, Complex Things Possible</strong> — Keep the 80% default path dead simple (1 command, 1 click), while exposing clean composable depth for power workflows.</li><li><strong>Focus on the Messages Between Modules, Not Internals</strong> — True modularity comes from clean message protocols and isolation between independent cells, not brittle inheritance trees.</li><li><strong>Make the Medium Live &amp; Inspectable</strong> — Static explanations teach slowly; live interactive sandboxes where users poke parameters and see immediate cause-and-effect teach 10x faster.</li></ul>
     <p class="links">
-      <a href="/mentors/markbowley">Playbook page</a>
-      <a href="https://x.com/markbowley">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Mark%20Bowley&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Line%20the%20bio%20with%20live%20URLs.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fmarkbowley">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Mark Bowley" data-handle="@markbowley" data-place="United Kingdom" data-play="Line the bio with live URLs" data-asof="Followers 3.1K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/kay">Playbook page</a>
+      <a href="/packs/kay.md">SKILL.md pack</a>
+      <a href="/packs/kay.txt">Raw prompt (.txt)</a>
+      <a href="/packs/kay.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Mark Bowley is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Alan Kay is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="akintunde sultan @hacksultan building altschool africa, which he describes as a learning institution with a better experience. the x display name is currently a blank placeholder. the person behind the account is akintunde sultan. akintunde is building altschool africa and posting from @hacksultan. the display name on x is currently &#39;name cannot be blank&#39;, which is a profile quirk, not a rebrand. africa edtech africa community altschool ai-shipper netlify" id="hacksultan">
+<article class="card" data-builder="edward tufte tufte modern · information design data visualization &amp; clarity statistician, yale professor emeritus, and author of the visual display of quantitative information, who defined data-ink ratio, sparklines, and visual evidence free of chartjunk. cheshire, ct data-viz typography dashboards clarity editorial analytics" id="tufte">
     <header>
-      <h2>Akintunde Sultan <span>@hackSultan</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Edward Tufte <span>Modern · Information Design</span></h2>
+      <p class="flag">Data Visualization &amp; Clarity</p>
     </header>
-    <p class="meta">295.3K on X · 2026-11-11 · Africa</p>
-    <p>Building AltSchool Africa, which he describes as a learning institution with a better experience. The X display name is currently a blank placeholder. The person behind the account is Akintunde Sultan.</p>
-    <p class="focus">Akintunde is building AltSchool Africa and posting from @hackSultan. The display name on X is currently 'Name cannot be blank', which is a profile quirk, not a rebrand.</p>
-    <ul><li><strong>Make the institution the profile link</strong> — The website field is altschoolafrica.com and the bio says he is building a learning institution there. At this audience size, the link should be the school, not a link-in-bio toy.</li><li><strong>Tell one learner's path</strong> — A school account grows on outcomes. One learner, one skill, one next step beats a branding slogan.</li><li><strong>Do not let a broken display name confuse the record</strong> — The X name field currently reads 'Name cannot be blank'. People still know the account as Akintunde Sultan and AltSchool Africa. Say the human name where you control the page.</li></ul>
-    <p class="links"><a href="https://altschoolafrica.com">AltSchool Africa</a></p>
+    <p class="meta">Modern · Information Design · Data Visualization &amp; Clarity · Cheshire, CT</p>
+    <p>Statistician, Yale professor emeritus, and author of The Visual Display of Quantitative Information, who defined data-ink ratio, sparklines, and visual evidence free of chartjunk.</p>
+    <ul><li><strong>Data-Ink Ratio Purge</strong> — Erase redundant borders, dark card-in-card boxes, 3D pie effects, and heavy gridlines until almost every remaining pixel carries actual information.</li><li><strong>Use Small Multiples for Instant Comparison</strong> — Show several compact aligned views side by side on a consistent scale instead of forcing users to click back and forth across tabs.</li><li><strong>Embed Word-Sized Sparklines Inline</strong> — Put compact trend lines directly next to KPI numbers inside tables instead of devoting half the screen to an oversized empty chart.</li><li><strong>Preserve Honest Baselines &amp; Context</strong> — Never truncate axes to exaggerate tiny differences or hide sample sizes, dates, and sources.</li></ul>
     <p class="links">
-      <a href="/mentors/hacksultan">Playbook page</a>
-      <a href="https://x.com/hackSultan">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Akintunde%20Sultan&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Make%20the%20institution%20the%20profile%20link.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fhacksultan">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Akintunde Sultan" data-handle="@hackSultan" data-place="Africa" data-play="Make the institution the profile link" data-asof="Followers 295.3K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/tufte">Playbook page</a>
+      <a href="/packs/tufte.md">SKILL.md pack</a>
+      <a href="/packs/tufte.txt">Raw prompt (.txt)</a>
+      <a href="/packs/tufte.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Akintunde Sultan is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Edward Tufte is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="dhruval @dhruvalgolakiya building products full time and posting the work. ships appgrowkit, app store screenshot and aso tools. personal site: dhruvalgolakiya.com. dhruval is building products full time, led by appgrowkit (app store screenshots and aso tools), which he has posted about since mid-2026.  agency ios growth journey ai-shipper netlify" id="dhruvalgolakiya">
+<article class="card" data-builder="david ogilvy ogilvy 1911–1999 positioning &amp; copywriting founder of ogilvy &amp; mather and author of ogilvy on advertising, who built legendary campaigns on deep customer research, specific factual proof, and rigorous headline testing. new york &amp; touffou copywriting positioning marketing growth sales writing" id="ogilvy">
     <header>
-      <h2>Dhruval <span>@dhruvalgolakiya</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>David Ogilvy <span>1911–1999</span></h2>
+      <p class="flag">Positioning &amp; Copywriting</p>
     </header>
-    <p class="meta">8.2K on X · 2026-11-11</p>
-    <p>Building products full time and posting the work. Ships AppGrowKit, App Store screenshot and ASO tools. Personal site: dhruvalgolakiya.com.</p>
-    <p class="focus">Dhruval is building products full time, led by AppGrowKit (App Store screenshots and ASO tools), which he has posted about since mid-2026.</p>
-    <ul><li><strong>Sell the asset the store already wants</strong> — AppGrowKit's site is an App Store screenshot generator and ASO toolkit. The buyer is an app developer who needs store assets, not 'growth' in the abstract.</li><li><strong>Ship in public, then post the product update</strong> — Ship in public, then post the product update. His July 2026 posts announce AppGrowKit features, the affiliate program, and the agent release one at a time.</li><li><strong>Post the work week of a full-time builder</strong> — The bio says full time on products, part time on code, design, and posting. The cadence is the content: what got finished.</li></ul>
-    <p class="links"><a href="https://appgrowkit.com">AppGrowKit</a><a href="https://dhruvalgolakiya.com">dhruvalgolakiya.com</a></p>
+    <p class="meta">1911–1999 · Positioning &amp; Copywriting · New York &amp; Touffou</p>
+    <p>Founder of Ogilvy &amp; Mather and author of Ogilvy on Advertising, who built legendary campaigns on deep customer research, specific factual proof, and rigorous headline testing.</p>
+    <ul><li><strong>Replace Every Hype Adjective With a Fact</strong> — Ban empty praise ('revolutionary', 'world-class', 'cutting-edge') and replace it with verifiable specifics the buyer actually cares about.</li><li><strong>Write 15 Headlines Before Settling on One</strong> — When you have written your headline, you have spent 80 cents out of your dollar. State the clear benefit and specific subject immediately.</li><li><strong>Do Deep Product Homework Before Pitching</strong> — Never pitch from a generic template. Study the prospect's real site, real bottleneck, and real market first.</li><li><strong>Give Real Useful Information, Never Fluff</strong> — Busy buyers don't hate detail — they hate boring, self-congratulatory filler. Pack every paragraph with useful proof and clear next steps.</li></ul>
     <p class="links">
-      <a href="/mentors/dhruvalgolakiya">Playbook page</a>
-      <a href="https://x.com/dhruvalgolakiya">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Dhruval&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Sell%20the%20asset%20the%20store%20already%20wants.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fdhruvalgolakiya">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Dhruval" data-handle="@dhruvalgolakiya" data-place="Place not listed" data-play="Sell the asset the store already wants" data-asof="Followers 8.2K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/ogilvy">Playbook page</a>
+      <a href="/packs/ogilvy.md">SKILL.md pack</a>
+      <a href="/packs/ogilvy.txt">Raw prompt (.txt)</a>
+      <a href="/packs/ogilvy.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Dhruval is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. David Ogilvy is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="vamshi @idohodl zero-to-one builder across agents, saas, and enterprise systems, based in atlanta. his site says he is a staff product engineer at magnit global, on magnit pulse. the old idohodl.com address returns 404. vamshi is a staff product engineer at magnit global working on magnit pulse, and he writes about engineering leadership and enterprise ai at vvamshi.com. atlanta ai-roi enterprise b2b saas ai-shipper netlify" id="idohodl">
+<article class="card" data-builder="charlie munger munger 1924–2023 mental models &amp; capital allocation investor, lawyer, and vice chairman of berkshire hathaway who championed a multidisciplinary latticework of mental models, inversion (&#39;invert, always invert&#39;), and avoiding obvious stupidity. omaha &amp; los angeles mental-models inversion strategy decision-making incentives" id="munger">
     <header>
-      <h2>Vamshi <span>@idohodl</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Charlie Munger <span>1924–2023</span></h2>
+      <p class="flag">Mental Models &amp; Capital Allocation</p>
     </header>
-    <p class="meta">1.7K on X · 2026-11-11 · Atlanta</p>
-    <p>Zero-to-one builder across agents, SaaS, and enterprise systems, based in Atlanta. His site says he is a Staff Product Engineer at Magnit Global, on Magnit Pulse. The old idohodl.com address returns 404.</p>
-    <p class="focus">Vamshi is a Staff Product Engineer at Magnit Global working on Magnit Pulse, and he writes about engineering leadership and enterprise AI at vvamshi.com.</p>
-    <ul><li><strong>Put the current job on the site</strong> — vvamshi.com says he is currently a Staff Product Engineer at Magnit Global, delivering Magnit Pulse. The X bio is more general. The site is the precise source.</li><li><strong>Write about the handoff, not the model</strong> — The site describes bringing workforce tasks into tools people already use, with less switching. That is a product sentence an operator understands.</li><li><strong>Retire the dead domain</strong> — idohodl.com, used on the old playbook, returns 404. vvamshi.com is the live site and the X profile link.</li></ul>
-    <p class="links"><a href="https://vvamshi.com">vvamshi.com</a></p>
+    <p class="meta">1924–2023 · Mental Models &amp; Capital Allocation · Omaha &amp; Los Angeles</p>
+    <p>Investor, lawyer, and Vice Chairman of Berkshire Hathaway who championed a multidisciplinary latticework of mental models, inversion ('Invert, always invert'), and avoiding obvious stupidity.</p>
+    <ul><li><strong>Invert, Always Invert (Pre-Mortem)</strong> — Instead of asking 'How do I succeed?', ask 'What guarantees this fails or blows up?' — then systematically eliminate every one of those failure modes.</li><li><strong>Incentive-Caused Bias X-Ray</strong> — Never expect people, clients, or platforms to act against their own economic or social incentives.</li><li><strong>Use the 'Too Hard' Pile Aggressively</strong> — You do not get bonus points for degree of difficulty. Toss ambiguous, low-margin, high-drama projects into the 'Too Hard' pile and focus on clear winners.</li><li><strong>Run a 5-Bias Self-Deception Check</strong> — Check yourself for sunk-cost fallacy, confirmation bias, social proof chasing, and man-with-a-hammer syndrome before committing time or cash.</li></ul>
     <p class="links">
-      <a href="/mentors/idohodl">Playbook page</a>
-      <a href="https://x.com/idohodl">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Vamshi&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Put%20the%20current%20job%20on%20the%20site.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fidohodl">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Vamshi" data-handle="@idohodl" data-place="Atlanta" data-play="Put the current job on the site" data-asof="Followers 1.7K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/munger">Playbook page</a>
+      <a href="/packs/munger.md">SKILL.md pack</a>
+      <a href="/packs/munger.txt">Raw prompt (.txt)</a>
+      <a href="/packs/munger.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Vamshi is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Charlie Munger is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="pieter levels @levelsio solo founder. the nov 11, 2026 x bio lists self-reported monthly revenue: photo ai $68k, vibe jam $44k, interior ai $23k, x payouts $20k, nomads.com $7k, hotelist $3k. profile link is the make book. also levels.vc. pieter is running a solo portfolio led by photo ai, vibe jam, and interior ai, with nomads.com, hotelist, levels.vc, and the make book still in the bio. the monthly figures are his, from the x bio.  indie-hacker saas buildinpublic verified" id="levelsio">
+<article class="card" data-builder="marcus aurelius aurelius 121–180 ce stoic self-governance roman emperor (161–180 ce) and stoic philosopher whose private journal, meditations, remains a timeless operational manual for calm execution under extreme pressure. rome &amp; carnuntum stoicism focus decision-making clarity discipline philosophy" id="aurelius">
     <header>
-      <h2>Pieter Levels <span>@levelsio</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Marcus Aurelius <span>121–180 CE</span></h2>
+      <p class="flag">Stoic Self-Governance</p>
     </header>
-    <p class="meta">991.4K on X · 2026-11-11</p>
-    <p>Solo founder. The Nov 11, 2026 X bio lists self-reported monthly revenue: Photo AI $68K, Vibe Jam $44K, Interior AI $23K, X payouts $20K, Nomads.com $7K, Hotelist $3K. Profile link is the MAKE book. Also levels.vc.</p>
-    <p class="focus">Pieter is running a solo portfolio led by Photo AI, Vibe Jam, and Interior AI, with Nomads.com, Hotelist, levels.vc, and the MAKE book still in the bio. The monthly figures are his, from the X bio.</p>
-    <ul><li><strong>Put the scoreboard in the bio</strong> — The bio is a column of products with his monthly numbers and almost no adjectives. People quote the bio because it is the dashboard.</li><li><strong>Let one product lead and keep the rest</strong> — Photo AI is the largest self-reported line. Interior AI, Nomads, and Hotelist stay in the bio. The portfolio is the strategy, not a pivot announcement.</li><li><strong>Make the book the profile link</strong> — The website field is readMAKE.com, not the hottest product. The profile sells the writing. The bio sells the products.</li></ul>
-    <p class="links"><a href="https://photoai.com">Photo AI</a><a href="https://vibejam.com">Vibe Jam</a><a href="https://interiorai.com">Interior AI</a><a href="https://nomads.com">Nomads.com</a></p>
+    <p class="meta">121–180 CE · Stoic Self-Governance · Rome &amp; Carnuntum</p>
+    <p>Roman Emperor (161–180 CE) and Stoic philosopher whose private journal, Meditations, remains a timeless operational manual for calm execution under extreme pressure.</p>
+    <ul><li><strong>Dichotomy of Control Triage</strong> — Draw a hard line between your direct inputs (actions, preparation, integrity) and external outcomes (algorithms, replies, delays). Spend 100% of energy on column A.</li><li><strong>The 'Is This Essential?' Filter</strong> — Most of what we say and do is unnecessary. Eliminating non-essential tasks yields both calm and double the execution power on what matters.</li><li><strong>Strip the Story Down to Bare Facts</strong> — Remove catastrophizing adjectives and look at the literal physical facts of a setback.</li><li><strong>Morning Friction Rehearsal</strong> — Expect friction, flaky APIs, and unhelpful people before the day begins so none of them derail your composure when they appear.</li></ul>
     <p class="links">
-      <a href="/mentors/levelsio">Playbook page</a>
-      <a href="https://x.com/levelsio">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Pieter%20Levels&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Put%20the%20scoreboard%20in%20the%20bio.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Flevelsio">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Pieter Levels" data-handle="@levelsio" data-place="Place not listed" data-play="Put the scoreboard in the bio" data-asof="Followers 991.4K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/aurelius">Playbook page</a>
+      <a href="/packs/aurelius.md">SKILL.md pack</a>
+      <a href="/packs/aurelius.txt">Raw prompt (.txt)</a>
+      <a href="/packs/aurelius.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Pieter Levels is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Marcus Aurelius is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="tony dinh @tdinh_me building software he wants to use. the bio lists survive 10 waves as new, make a website, typingmind at a self-reported $137k/month, and devutils at a self-reported $5k/month. profile link is his book. tony&#39;s bio leads with typingmind at a self-reported $137k a month, plus a new game (survive 10 waves), make a website, devutils, and the indie book.  indie-hacker ai-shipper saas verified" id="tdinh_me">
+<article class="card" data-builder="paul graham pg modern · essays &amp; startups startup strategy &amp; clear writing programmer, essayist, and co-founder of viaweb and y combinator whose essays on doing things that don&#39;t scale, maker&#39;s schedule, and writing to think clearly shaped a generation of founders. palo alto startups essays writing growth focus product-market-fit" id="pg">
     <header>
-      <h2>Tony Dinh <span>@tdinh_me</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Paul Graham <span>Modern · Essays &amp; Startups</span></h2>
+      <p class="flag">Startup Strategy &amp; Clear Writing</p>
     </header>
-    <p class="meta">207.7K on X · 2026-11-11</p>
-    <p>Building software he wants to use. The bio lists Survive 10 Waves as new, Make a Website, TypingMind at a self-reported $137K/month, and DevUtils at a self-reported $5K/month. Profile link is his book.</p>
-    <p class="focus">Tony's bio leads with TypingMind at a self-reported $137K a month, plus a new game (Survive 10 Waves), Make a Website, DevUtils, and the indie book.</p>
-    <ul><li><strong>Give the flagship a number and a URL</strong> — TypingMind is the line with the largest self-reported figure. It sits in the bio next to smaller products so the portfolio is visible.</li><li><strong>Mark the new thing as new</strong> — Survive 10 Waves is tagged NEW in the bio, ahead of the older tools. The new experiment gets the first slot without erasing TypingMind.</li><li><strong>Sell the lesson as a book</strong> — The profile link is myindiebook.com. The products prove the work. The book packages it.</li></ul>
-    <p class="links"><a href="https://typingmind.com">TypingMind</a><a href="https://survive10waves.com">Survive 10 Waves</a><a href="https://makeawebsite.app">Make a Website</a><a href="https://devutils.com">DevUtils</a></p>
+    <p class="meta">Modern · Essays &amp; Startups · Startup Strategy &amp; Clear Writing · Palo Alto</p>
+    <p>Programmer, essayist, and co-founder of Viaweb and Y Combinator whose essays on doing things that don't scale, maker's schedule, and writing to think clearly shaped a generation of founders.</p>
+    <ul><li><strong>Do Things That Don't Scale for Your First 10 Users</strong> — Stop building automated funnels for zero users. Recruit your first 10 customers by hand — walk-ins, direct audits, personal fixes — until they genuinely pull the product from you.</li><li><strong>Defend Uninterrupted 4-Hour Maker Blocks</strong> — Group meetings, calls, and errands onto one edge of the day so deep engineering blocks stay completely unbroken.</li><li><strong>Write Plain Prose to Expose Muddy Logic</strong> — Writing simply isn't just communication — it is a debugger for fuzzy ideas. Cut stiff academic phrasing until every sentence surprises or clarifies.</li><li><strong>Run the Default-Alive Check</strong> — Know honestly whether current revenue growth gets you to profitability before runway runs out, and cut distractions accordingly.</li></ul>
     <p class="links">
-      <a href="/mentors/tdinh_me">Playbook page</a>
-      <a href="https://x.com/tdinh_me">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Tony%20Dinh&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Give%20the%20flagship%20a%20number%20and%20a%20URL.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Ftdinh_me">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Tony Dinh" data-handle="@tdinh_me" data-place="Place not listed" data-play="Give the flagship a number and a URL" data-asof="Followers 207.7K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/pg">Playbook page</a>
+      <a href="/packs/pg.md">SKILL.md pack</a>
+      <a href="/packs/pg.txt">Raw prompt (.txt)</a>
+      <a href="/packs/pg.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Tony Dinh is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Paul Graham is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="danny postma @dannypostma founder of headshotpro, which he describes as a singapore-based ai photography company. the profile link is prointro.com/danny. danny is founder of headshotpro. his x bio also says he is building vibeville.online in his free time, and the profile sends people to a short intro page. singapore indie-hacker ai-shipper verified" id="dannypostma">
+<article class="card" data-builder="seth godin godin modern · permission marketing independent audience &amp; positioning author of permission marketing, purple cow, and this is marketing who has published a concise, ad-free daily blog post for over two decades without chasing social algorithm outrage. hastings-on-hudson, ny marketing positioning permission owned-media audience growth" id="godin">
     <header>
-      <h2>Danny Postma <span>@dannypostma</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Seth Godin <span>Modern · Permission Marketing</span></h2>
+      <p class="flag">Independent Audience &amp; Positioning</p>
     </header>
-    <p class="meta">189.7K on X · 2026-11-11 · Singapore</p>
-    <p>Founder of HeadshotPro, which he describes as a Singapore-based AI photography company. The profile link is prointro.com/danny.</p>
-    <p class="focus">Danny is founder of HeadshotPro. His X bio also says he is building vibeville.online in his free time, and the profile sends people to a short intro page.</p>
-    <ul><li><strong>Let the bio name one company</strong> — The bio leads with one company: founder of HeadshotPro, a Singapore-based AI photography company. The only other line is a free-time project, vibeville.online.</li><li><strong>Give new followers a one-page intro</strong> — The profile link is prointro.com/danny rather than the product homepage. New followers get context before the app.</li><li><strong>Show the output, not the model</strong> — HeadshotPro is a photography company in the bio. The proof is a headshot, not a model card.</li></ul>
-    <p class="links"><a href="https://www.headshotpro.com">HeadshotPro</a><a href="https://www.prointro.com/danny">Intro</a></p>
+    <p class="meta">Modern · Permission Marketing · Independent Audience &amp; Positioning · Hastings-on-Hudson, NY</p>
+    <p>Author of Permission Marketing, Purple Cow, and This Is Marketing who has published a concise, ad-free daily blog post for over two decades without chasing social algorithm outrage.</p>
+    <ul><li><strong>Define Your Smallest Viable Audience</strong> — Trying to appeal to 'everyone' makes your offer invisible. Name the exact specific group whose worldview and urgent problem you serve best.</li><li><strong>Build Owned Permission, Not Rented Reach</strong> — Social platforms change rules overnight. Convert every peak of attention into direct, anticipated, voluntary permission (newsletter, RSS, direct relationships).</li><li><strong>Bake Remarkability Into the Artifact Itself</strong> — Marketing isn't the lipstick you put on a boring copycat product at the end — it is designing an unmistakable edge into the product from day one.</li><li><strong>Ship Small Generous Ideas Consistently</strong> — Don't hold back waiting for a mythical magnum opus. Show up reliably with short, honest, useful observations.</li></ul>
     <p class="links">
-      <a href="/mentors/dannypostma">Playbook page</a>
-      <a href="https://x.com/dannypostma">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Danny%20Postma&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Let%20the%20bio%20name%20one%20company.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fdannypostma">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Danny Postma" data-handle="@dannypostma" data-place="Singapore" data-play="Let the bio name one company" data-asof="Followers 189.7K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/godin">Playbook page</a>
+      <a href="/packs/godin.md">SKILL.md pack</a>
+      <a href="/packs/godin.txt">Raw prompt (.txt)</a>
+      <a href="/packs/godin.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Danny Postma is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Seth Godin is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="arvid kahl @arvidkahl building podscan at audiohook, in public, from ontario. the bio also links the bootstrapped founder podcast and the blog. profile link is a linktree. arvid is building podscan.fm at audiohook and still publishing the bootstrapped founder podcast and blog. ontario indie-hacker newsletter community verified" id="arvidkahl">
+<article class="card" data-builder="derek sivers sivers modern · independent founder simplicity &amp; direct leverage founder of cd baby, programmer, and author of anything you want who built a $22m independent company on extreme simplicity, direct customer delight, and &#39;hell yeah or no&#39; focus. wellington &amp; singapore indie simplicity focus execution ownership growth" id="sivers">
     <header>
-      <h2>Arvid Kahl <span>@arvidkahl</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Derek Sivers <span>Modern · Independent Founder</span></h2>
+      <p class="flag">Simplicity &amp; Direct Leverage</p>
     </header>
-    <p class="meta">215.1K on X · 2026-11-11 · Ontario</p>
-    <p>Building Podscan at Audiohook, in public, from Ontario. The bio also links The Bootstrapped Founder podcast and the blog. Profile link is a Linktree.</p>
-    <p class="focus">Arvid is building Podscan.fm at Audiohook and still publishing The Bootstrapped Founder podcast and blog.</p>
-    <ul><li><strong>Say the company and the product in one line</strong> — The bio is 'Building Podscan at Audiohook in public.' A reader knows the product and the employer without a thread.</li><li><strong>Keep the show on a schedule</strong> — tbf.fm is still in the bio next to the product. The audience that found him through the podcast can follow the new work.</li><li><strong>Teach with a named example</strong> — The bio's tone line is raising boats with kindness. The useful version of that is a specific bootstrapper lesson, not a pep talk.</li></ul>
-    <p class="links"><a href="https://podscan.fm">Podscan</a><a href="https://tbf.fm">The Bootstrapped Founder</a><a href="https://tbf.link/blog">Blog</a><a href="https://linktr.ee/arvidkahl">Links</a></p>
+    <p class="meta">Modern · Independent Founder · Simplicity &amp; Direct Leverage · Wellington &amp; Singapore</p>
+    <p>Founder of CD Baby, programmer, and author of Anything You Want who built a $22M independent company on extreme simplicity, direct customer delight, and 'Hell Yeah or No' focus.</p>
+    <ul><li><strong>The 'Hell Yeah or No' Filter</strong> — Saying yes to lukewarm projects crowds out the rare opportunities that actually change your life.</li><li><strong>Ideas × Execution Multiplier Check</strong> — A brilliant idea (`$20`) with weak execution (`×1`) equals `$20`; a plain practical idea (`$5`) with crisp execution (`×1,000,000`) wins every time.</li><li><strong>Make Every Automated Touchpoint Unmistakably Human</strong> — One warm, unexpected, human confirmation email or thank-you earns more word-of-mouth than a $10,000 ad campaign.</li><li><strong>Own Plain, Fast, Dependency-Free Web Assets</strong> — Keep your personal site, notes, and tools in plain, portable formats you can host anywhere for decades.</li></ul>
     <p class="links">
-      <a href="/mentors/arvidkahl">Playbook page</a>
-      <a href="https://x.com/arvidkahl">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Arvid%20Kahl&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Say%20the%20company%20and%20the%20product%20in%20one%20line.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Farvidkahl">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Arvid Kahl" data-handle="@arvidkahl" data-place="Ontario" data-play="Say the company and the product in one line" data-asof="Followers 215.1K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/sivers">Playbook page</a>
+      <a href="/packs/sivers.md">SKILL.md pack</a>
+      <a href="/packs/sivers.txt">Raw prompt (.txt)</a>
+      <a href="/packs/sivers.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Arvid Kahl is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Derek Sivers is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="jon yongfook @yongfook bootstrapping saas from singapore. the bio links bannerbear, redacted, and states $81k mrr, which is his figure. jon is bootstrapping bannerbear and redacted from singapore. his x bio says $81k mrr, which is self-reported. singapore indie-hacker saas verified" id="yongfook">
+<article class="card" data-builder="benjamin franklin franklin 1706–1790 polymath inventor &amp; civic systems printer, scientist, diplomat, and civic architect who invented the lightning rod and bifocals, built america&#39;s first lending library and volunteer fire company, and engineered daily self-audit tables. philadelphia &amp; paris polymath persuasion habits community writing invention" id="franklin">
     <header>
-      <h2>Jon Yongfook <span>@yongfook</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Benjamin Franklin <span>1706–1790</span></h2>
+      <p class="flag">Polymath Inventor &amp; Civic Systems</p>
     </header>
-    <p class="meta">175.4K on X · 2026-11-11 · Singapore</p>
-    <p>Bootstrapping SaaS from Singapore. The bio links Bannerbear, Redacted, and states $81K MRR, which is his figure.</p>
-    <p class="focus">Jon is bootstrapping Bannerbear and Redacted from Singapore. His X bio says $81K MRR, which is self-reported.</p>
-    <ul><li><strong>State the MRR next to the product</strong> — The bio is Bannerbear, Redacted, and '$81K MRR'. The number is his. The format is the play: product, second product, one figure.</li><li><strong>Show the automation on a real asset</strong> — Bannerbear's own line is image and video automation for businesses. The post should be an input and an output a marketer recognizes.</li><li><strong>Ship a free tool that proves the skill</strong> — Redacted is in the bio as free tools for data redaction. It demonstrates the same care as the paid product without asking for a card.</li></ul>
-    <p class="links"><a href="https://www.bannerbear.com">Bannerbear</a><a href="https://www.redacted.to">Redacted</a></p>
+    <p class="meta">1706–1790 · Polymath Inventor &amp; Civic Systems · Philadelphia &amp; Paris</p>
+    <p>Printer, scientist, diplomat, and civic architect who invented the lightning rod and bifocals, built America's first lending library and volunteer fire company, and engineered daily self-audit tables.</p>
+    <ul><li><strong>Win Agreements Without Triggering Ego</strong> — Drop dogmatic phrasing ('obviously', 'undoubtedly'). Present evidence calmly with humble phrasing so the other person feels safe updating their mind.</li><li><strong>Track 1 Habit Per Week on a Simple Grid</strong> — Trying to overhaul 13 habits simultaneously fails; focus cleanly on one operating rule per week while logging daily slips neutrally.</li><li><strong>Build a Small High-Trust Peer Guild (The Junto)</strong> — A focused 10-person peer club of builders sharing concrete leads, critiques, and books outperforms 10,000 passive social followers.</li><li><strong>Reverse-Engineer Clear Writing Through Reconstruction</strong> — Read crisp essays, jot brief bullets, put the original away, rewrite it in your own words, and diff the result to sharpen clarity.</li></ul>
     <p class="links">
-      <a href="/mentors/yongfook">Playbook page</a>
-      <a href="https://x.com/yongfook">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Jon%20Yongfook&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20State%20the%20MRR%20next%20to%20the%20product.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fyongfook">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Jon Yongfook" data-handle="@yongfook" data-place="Singapore" data-play="State the MRR next to the product" data-asof="Followers 175.4K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/franklin">Playbook page</a>
+      <a href="/packs/franklin.md">SKILL.md pack</a>
+      <a href="/packs/franklin.txt">Raw prompt (.txt)</a>
+      <a href="/packs/franklin.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Jon Yongfook is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Benjamin Franklin is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="hiten shah @hnshah founder and ceo in san francisco, building saas for 20+ years. the bio names crazy egg (2005), kissmetrics (2008), and nira (2020) and promises practical notes on ai, growth, and what&#39;s timeless. profile link is hiten.com. hiten runs live ai sessions for operators at hiten.com. the bio still anchors him to crazy egg, kissmetrics, and nira. san francisco indie-hacker saas verified" id="hnshah">
+<article class="card" data-builder="ken thompson &amp; dennis ritchie thompson-ritchie 1969–present unix philosophy &amp; c creators of unix and the c programming language at bell labs who invented composable text pipelines (`|`), &#39;everything is a file&#39;, and small sharp tools that still power the modern internet. murray hill, nj unix cli pipes composability systems c" id="thompson-ritchie">
     <header>
-      <h2>Hiten Shah <span>@hnshah</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Ken Thompson &amp; Dennis Ritchie <span>1969–Present</span></h2>
+      <p class="flag">Unix Philosophy &amp; C</p>
     </header>
-    <p class="meta">368.2K on X · 2026-11-11 · San Francisco</p>
-    <p>Founder and CEO in San Francisco, building SaaS for 20+ years. The bio names Crazy Egg (2005), KISSmetrics (2008), and Nira (2020) and promises practical notes on AI, growth, and what's timeless. Profile link is hiten.com.</p>
-    <p class="focus">Hiten runs live AI sessions for operators at hiten.com. The bio still anchors him to Crazy Egg, KISSmetrics, and Nira.</p>
-    <ul><li><strong>Write what should still be true in five years</strong> — The bio promises practical notes on what's timeless. That is a filter: if a post expires with the tactic, it does not fit.</li><li><strong>Attach a year to the company</strong> — Crazy Egg 2005, KISSmetrics 2008, Nira 2020. The years do the credibility work that adjectives cannot.</li><li><strong>Own the essay</strong> — hiten.com is the profile link, and it now sells live AI sessions for operators. A 368K account that sends people to its own page owns the relationship.</li></ul>
-    <p class="links"><a href="https://hiten.com/">hiten.com</a><a href="https://www.crazyegg.com">Crazy Egg</a><a href="https://nira.com">Nira</a></p>
+    <p class="meta">1969–Present · Unix Philosophy &amp; C · Murray Hill, NJ</p>
+    <p>Creators of Unix and the C programming language at Bell Labs who invented composable text pipelines (`|`), 'everything is a file', and small sharp tools that still power the modern internet.</p>
+    <ul><li><strong>Do One Thing and Do It Cleanly</strong> — Resist turning every utility into a bloated monolith. Build sharp, single-responsibility commands that compose cleanly.</li><li><strong>Design Everything to Pipe (`stdin -&gt; stdout`)</strong> — When tools accept standard input and emit clean Markdown or JSON on stdout, ANY future agent or shell pipeline can compose them automatically.</li><li><strong>Prefer Simple Portable Implementations That Ship</strong> — A clean, portable 80% tool running everywhere beats a theoretically 'perfect' cathedral that never compiles cleanly.</li><li><strong>Rule of Silence — Emit Only Useful Signal</strong> — Don't pollute stdout with ASCII banners and chatter when a command succeeds; emit crisp structured output ready for downstream parsing.</li></ul>
     <p class="links">
-      <a href="/mentors/hnshah">Playbook page</a>
-      <a href="https://x.com/hnshah">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Hiten%20Shah&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Write%20what%20should%20still%20be%20true%20in%20five%20years.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fhnshah">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Hiten Shah" data-handle="@hnshah" data-place="San Francisco" data-play="Write what should still be true in five years" data-asof="Followers 368.2K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/thompson-ritchie">Playbook page</a>
+      <a href="/packs/thompson-ritchie.md">SKILL.md pack</a>
+      <a href="/packs/thompson-ritchie.txt">Raw prompt (.txt)</a>
+      <a href="/packs/thompson-ritchie.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Hiten Shah is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Ken Thompson &amp; Dennis Ritchie is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="damon chen @damonchen portfolio founder. the bio links testimonial.to, pdfgen, streetinterview.ai, chat.sh, and pdf.ai. the profile link is damon.build. the older @damengchen handle now resolves to @damonchen. damon is running a portfolio — testimonial.to, pdfgen, street interview, chat.sh, and pdf.ai — collected at damon.build. his x username is now @damonchen.  indie-hacker verified" id="damengchen">
+<article class="card" data-builder="walt disney disney 1901–1966 storyboarding &amp; experience design animator, producer, and imagineering founder who invented the modern storyboard, synchronized sound/color cinema, and spatial &#39;weenie&#39; wayfinding across immersive environments. burbank &amp; marceline storyboarding motion experience-design creativity product" id="disney">
     <header>
-      <h2>Damon Chen <span>@damonchen</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Walt Disney <span>1901–1966</span></h2>
+      <p class="flag">Storyboarding &amp; Experience Design</p>
     </header>
-    <p class="meta">100.5K on X · 2026-11-11</p>
-    <p>Portfolio founder. The bio links Testimonial.to, PDFgen, StreetInterview.ai, Chat.sh, and PDF.ai. The profile link is damon.build. The older @damengchen handle now resolves to @damonchen.</p>
-    <p class="focus">Damon is running a portfolio — Testimonial.to, PDFgen, Street Interview, Chat.sh, and PDF.ai — collected at damon.build. His X username is now @damonchen.</p>
-    <ul><li><strong>One emoji, one domain, per line</strong> — The bio is five product URLs and nothing else. damon.build is the profile. The format scales past one company.</li><li><strong>Move the username without losing the page</strong> — Search for the old handle damengchen returns @damonchen. The playbook id stays so old links work. The public handle updates.</li><li><strong>Post one product at a time</strong> — Five products in one post is a directory. One product, one user, one output is a story.</li></ul>
-    <p class="links"><a href="https://damon.build">damon.build</a><a href="https://testimonial.to">Testimonial.to</a><a href="https://pdfgen.com">PDFgen</a><a href="https://streetinterview.ai">StreetInterview.ai</a></p>
+    <p class="meta">1901–1966 · Storyboarding &amp; Experience Design · Burbank &amp; Marceline</p>
+    <p>Animator, producer, and Imagineering founder who invented the modern storyboard, synchronized sound/color cinema, and spatial 'weenie' wayfinding across immersive environments.</p>
+    <ul><li><strong>Separate Dreamer, Realist, and Critic Passes</strong> — Never critique an idea in the exact same breath you invent it. Run 3 separate passes: unconstrained vision -&gt; concrete engineering plan -&gt; ruthless stress test.</li><li><strong>Storyboard Every Key Frame Before Building</strong> — Pin up the exact sequence of user states (entry -&gt; first action -&gt; aha moment -&gt; payoff) on one board to spot dead beats immediately.</li><li><strong>Continuous 'Plussing' on Flagship Experiences</strong> — Once an experience works, keep elevating the sensory and human details rather than abandoning it for a shiny distraction.</li><li><strong>Place One Clear Visual Landmark Above the Fold</strong> — Never drop visitors into a confusing grid with 12 competing calls to action. Give every viewport one unmistakable focal magnet that pulls them forward.</li></ul>
     <p class="links">
-      <a href="/mentors/damengchen">Playbook page</a>
-      <a href="https://x.com/damonchen">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Damon%20Chen&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20One%20emoji%2C%20one%20domain%2C%20per%20line.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fdamengchen">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Damon Chen" data-handle="@damonchen" data-place="Place not listed" data-play="One emoji, one domain, per line" data-asof="Followers 100.5K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/disney">Playbook page</a>
+      <a href="/packs/disney.md">SKILL.md pack</a>
+      <a href="/packs/disney.txt">Raw prompt (.txt)</a>
+      <a href="/packs/disney.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Damon Chen is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Walt Disney is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
-<article class="card" data-builder="flavio copes @flaviocopes the x bio is only flaviocopes.com. the site is a programming library: a weekly developer newsletter, free courses, and books. he says the newsletter has about 130,000 subscribers. flavio is publishing a large free course library and a weekly developer newsletter on flaviocopes.com, and sells ai workshop as a self-paced video course ($299 one-time). italy indie-hacker dev-advocate verified" id="flaviocopes">
+<article class="card" data-builder="sun tzu suntzu c. 544–496 bce asymmetric strategy &amp; terrain ancient chinese military strategist and author of the art of war, focused on winning through superior positioning, reconnaissance, and energy conservation before battle even begins. state of wu, ancient china strategy positioning asymmetry focus competition tactics" id="suntzu">
     <header>
-      <h2>Flavio Copes <span>@flaviocopes</span></h2>
-      <p class="flag">Curated playbook</p>
+      <h2>Sun Tzu <span>c. 544–496 BCE</span></h2>
+      <p class="flag">Asymmetric Strategy &amp; Terrain</p>
     </header>
-    <p class="meta">65.6K on X · 2026-11-11 · Italy</p>
-    <p>The X bio is only flaviocopes.com. The site is a programming library: a weekly developer newsletter, free courses, and books. He says the newsletter has about 130,000 subscribers.</p>
-    <p class="focus">Flavio is publishing a large free course library and a weekly developer newsletter on flaviocopes.com, and sells AI Workshop as a self-paced video course ($299 one-time).</p>
-    <ul><li><strong>Make the site the entire bio</strong> — The X bio is the URL. Everything else lives on the site. That only works if the site is actually the library.</li><li><strong>Turn the archive into paths</strong> — A summer 2026 recap says the library reached 87 published courses. The move is to reorganize old tutorials into courses people can finish.</li><li><strong>Package the past cohorts</strong> — Package the past cohorts. The AI Workshop page now sells every past edition as one self-paced course with a single one-time price.</li></ul>
-    <p class="links"><a href="https://flaviocopes.com">flaviocopes.com</a><a href="https://flaviocopes.com/newsletter/">Newsletter</a><a href="https://flaviocopes.com/summer-launches/">Free courses</a><a href="https://flaviocopes.com/courses/ai-workshop/">AI Workshop</a></p>
+    <p class="meta">c. 544–496 BCE · Asymmetric Strategy &amp; Terrain · State of Wu, Ancient China</p>
+    <p>Ancient Chinese military strategist and author of The Art of War, focused on winning through superior positioning, reconnaissance, and energy conservation before battle even begins.</p>
+    <ul><li><strong>Reconnaissance Before Committing Resources</strong> — Never launch blind. Gather verified ground truth on terrain, gaps, and competitor weaknesses before spending time or budget.</li><li><strong>Concentrate Force on One Decisive Wedge</strong> — Spreading limited energy across 20 fronts leaves every front weak. Concentrate 100% of effort on one narrow wedge where incumbents are slow.</li><li><strong>Build Unfair Positioning Before Pitching</strong> — Walk into every conversation with proof so concrete (live demos, merged PRs, real audits) that the decision is already tilted before you speak.</li><li><strong>Refuse Long Wars of Attrition</strong> — Long, exhausting campaigns with no clear victory condition drain morale and cash. Cut losing fronts cleanly and pivot to advantageous terrain.</li></ul>
     <p class="links">
-      <a href="/mentors/flaviocopes">Playbook page</a>
-      <a href="https://x.com/flaviocopes">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Flavio%20Copes&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Make%20the%20site%20the%20entire%20bio.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fflaviocopes">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Flavio Copes" data-handle="@flaviocopes" data-place="Italy" data-play="Make the site the entire bio" data-asof="Followers 65.6K as of 2026-11-11">Download PNG card</button>
+      <a href="/mentors/suntzu">Playbook page</a>
+      <a href="/packs/suntzu.md">SKILL.md pack</a>
+      <a href="/packs/suntzu.txt">Raw prompt (.txt)</a>
+      <a href="/packs/suntzu.autobot.json">Zoth AutoBot JSON</a>
     </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Flavio Copes is not affiliated with it and has not reviewed or endorsed it.</p>
-  </article>
-<article class="card" data-builder="pat walls @thepatwalls founder of starter story, on a mission he states as inspiring a billion people to build. the bio links starterstory.com and build.starterstory.com. based in florida. pat is running starter story and build.starterstory.com, the build-focused companion, from florida. florida indie-hacker community buildinpublic verified" id="thepatwalls">
-    <header>
-      <h2>Pat Walls <span>@thepatwalls</span></h2>
-      <p class="flag">Curated playbook</p>
-    </header>
-    <p class="meta">143.1K on X · 2026-11-11 · Florida</p>
-    <p>Founder of Starter Story, on a mission he states as inspiring a billion people to build. The bio links starterstory.com and build.starterstory.com. Based in Florida.</p>
-    <p class="focus">Pat is running Starter Story and build.starterstory.com, the build-focused companion, from Florida.</p>
-    <ul><li><strong>Interview the business, not the personality</strong> — Starter Story is the profile link and the first bio URL. The format is a founder's business, how it started, and how it makes money.</li><li><strong>Split the audience when the second product is real</strong> — build.starterstory.com is the second bio link. Readers who want a story and readers who want to build are not the same click.</li><li><strong>One mission line, then the links</strong> — The bio states a mission and then gets out of the way. Two URLs do the rest.</li></ul>
-    <p class="links"><a href="https://www.starterstory.com">Starter Story</a><a href="https://build.starterstory.com">Build</a></p>
-    <p class="links">
-      <a href="/mentors/thepatwalls">Playbook page</a>
-      <a href="https://x.com/thepatwalls">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Pat%20Walls&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Interview%20the%20business%2C%20not%20the%20personality.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fthepatwalls">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Pat Walls" data-handle="@thepatwalls" data-place="Florida" data-play="Interview the business, not the personality" data-asof="Followers 143.1K as of 2026-11-11">Download PNG card</button>
-    </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Pat Walls is not affiliated with it and has not reviewed or endorsed it.</p>
-  </article>
-<article class="card" data-builder="mathias biilmann @biilmann ceo and co-founder of netlify, posting as matt biilmann. the bio calls him a builder of things and a coiner of terms. profile link is netlify.com. based in san francisco. mathias is still ceo and co-founder of netlify. in august 2026 he was part of the public build with netlify presence at renderatl in atlanta. san francisco netlify dev-advocate saas verified" id="biilmann">
-    <header>
-      <h2>Mathias Biilmann <span>@biilmann</span></h2>
-      <p class="flag">Curated playbook</p>
-    </header>
-    <p class="meta">13.8K on X · 2026-11-11 · San Francisco</p>
-    <p>CEO and co-founder of Netlify, posting as Matt Biilmann. The bio calls him a builder of things and a coiner of terms. Profile link is netlify.com. Based in San Francisco.</p>
-    <p class="focus">Mathias is still CEO and co-founder of Netlify. In August 2026 he was part of the public Build with Netlify presence at RenderATL in Atlanta.</p>
-    <ul><li><strong>Let the bio be the job</strong> — The bio is one line: CEO and co-founder of Netlify. The profile link is the company. There is no personal product competing with it.</li><li><strong>Appear with the team, by name</strong> — Netlify's August 2026 Atlanta recap names him alongside the people who ran the workshop. A CEO post from the room is different from a keynote clip.</li><li><strong>Coin a term only if you keep using it</strong> — The bio says he coins terms. A coined term is a play only if later posts and the product still use it. Otherwise it is a souvenir.</li></ul>
-    <p class="links"><a href="https://www.netlify.com">Netlify</a></p>
-    <p class="links">
-      <a href="/mentors/biilmann">Playbook page</a>
-      <a href="https://x.com/biilmann">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Mathias%20Biilmann&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Let%20the%20bio%20be%20the%20job.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fbiilmann">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Mathias Biilmann" data-handle="@biilmann" data-place="San Francisco" data-play="Let the bio be the job" data-asof="Followers 13.8K as of 2026-11-11">Download PNG card</button>
-    </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Mathias Biilmann is not affiliated with it and has not reviewed or endorsed it.</p>
-  </article>
-<article class="card" data-builder="nous research @nousresearch research group shipping hermes agent. the x profile link is hermes-agent.nousresearch.com. the bio points at their discord. the account is verified. nous research is shipping hermes agent. the latest stable release is v0.23.6, published december 2, 2026 (et). the profile link is the hermes site.  ai-agents ai-shipper verified" id="nousresearch">
-    <header>
-      <h2>Nous Research <span>@NousResearch</span></h2>
-      <p class="flag">Curated playbook</p>
-    </header>
-    <p class="meta">300.4K on X · 2026-11-11</p>
-    <p>Research group shipping Hermes Agent. The X profile link is hermes-agent.nousresearch.com. The bio points at their Discord. The account is verified.</p>
-    <p class="focus">Nous Research is shipping Hermes Agent. The latest stable release is v0.23.6, published December 2, 2026 (ET). The profile link is the Hermes site.</p>
-    <ul><li><strong>Write the release like a letter</strong> — Hermes Agent v0.23.0, tagged November 5, 2026, explains the browser desktop, the single gateway, and the plugin catalog with issue numbers. v0.23.1 on November 9 fixes a catalog size bug in plain language.</li><li><strong>Point the profile at the product</strong> — The X website field is hermes-agent.nousresearch.com, not the corporate homepage. Followers land in the product.</li><li><strong>Let the repo be the receipt</strong> — The release notes include commit counts, PR counts, and contributor counts. Those are checkable. A hype post is not.</li></ul>
-    <p class="links"><a href="https://hermes-agent.nousresearch.com">Hermes Agent</a><a href="https://github.com/NousResearch/hermes-agent">GitHub</a><a href="https://discord.gg/nousresearch">Discord</a><a href="https://nousresearch.com">Nous Research</a></p>
-    <p class="links">
-      <a href="/mentors/nousresearch">Playbook page</a>
-      <a href="https://x.com/NousResearch">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Nous%20Research&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Write%20the%20release%20like%20a%20letter.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fnousresearch">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Nous Research" data-handle="@NousResearch" data-place="Place not listed" data-play="Write the release like a letter" data-asof="Followers 300.4K as of 2026-11-11">Download PNG card</button>
-    </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Nous Research is not affiliated with it and has not reviewed or endorsed it.</p>
-  </article>
-<article class="card" data-builder="teknium @teknium cofounder and lead engineer of hermes agent at nous research. previously stability ai. the bio links github (teknium1) and hugging face. the profile link is a github sponsors page. teknium is cofounder and lead engineer on hermes agent. he published the hermes v0.23.0 release notes on november 5, 2026.  ai-agents ai-shipper verified" id="teknium">
-    <header>
-      <h2>Teknium <span>@Teknium</span></h2>
-      <p class="flag">Curated playbook</p>
-    </header>
-    <p class="meta">136.5K on X · 2026-11-11</p>
-    <p>Cofounder and lead engineer of Hermes Agent at Nous Research. Previously Stability AI. The bio links GitHub (teknium1) and Hugging Face. The profile link is a GitHub sponsors page.</p>
-    <p class="focus">Teknium is cofounder and lead engineer on Hermes Agent. He published the Hermes v0.23.0 release notes on November 5, 2026.</p>
-    <ul><li><strong>Put the role and the previous lab in the bio</strong> — The bio says cofounder and lead engineer of Hermes Agent at Nous, previously Stability. Three facts, no paragraph.</li><li><strong>Sign the release</strong> — GitHub shows teknium1 as the author of the Hermes v0.23.0 release on November 5, 2026. The personal account and the lab account should not tell different stories.</li><li><strong>Link the code, not a recap</strong> — The bio links GitHub and Hugging Face. People who want weights or the repo should not have to ask.</li></ul>
-    <p class="links"><a href="https://hermes-agent.nousresearch.com">Hermes Agent</a><a href="https://github.com/teknium1">GitHub</a><a href="https://huggingface.co/teknium">Hugging Face</a><a href="https://github.com/sponsors/teknium1">Sponsors</a></p>
-    <p class="links">
-      <a href="/mentors/teknium">Playbook page</a>
-      <a href="https://x.com/Teknium">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Teknium&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Put%20the%20role%20and%20the%20previous%20lab%20in%20the%20bio.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fteknium">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Teknium" data-handle="@Teknium" data-place="Place not listed" data-play="Put the role and the previous lab in the bio" data-asof="Followers 136.5K as of 2026-11-11">Download PNG card</button>
-    </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Teknium is not affiliated with it and has not reviewed or endorsed it.</p>
-  </article>
-<article class="card" data-builder="demis hassabis @demishassabis nobel laureate. co-founder and chair of google deepmind, chief scientist of alphabet, and founder and ceo of isomorphic labs. profile link is deepmind.com. demis is chair of google deepmind, chief scientist of alphabet, and ceo of isomorphic labs. the x bio states the nobel and those three roles. no newer title was found on the profile.  ai-agents verified" id="demishassabis">
-    <header>
-      <h2>Demis Hassabis <span>@demishassabis</span></h2>
-      <p class="flag">Curated playbook</p>
-    </header>
-    <p class="meta">1.96M on X · 2026-11-11</p>
-    <p>Nobel laureate. Co-founder and chair of Google DeepMind, chief scientist of Alphabet, and founder and CEO of Isomorphic Labs. Profile link is deepmind.com.</p>
-    <p class="focus">Demis is chair of Google DeepMind, chief scientist of Alphabet, and CEO of Isomorphic Labs. The X bio states the Nobel and those three roles. No newer title was found on the profile.</p>
-    <ul><li><strong>List every current job</strong> — The bio holds the Nobel and three jobs: chair of DeepMind, chief scientist of Alphabet, CEO of Isomorphic. Leaving one off would misstate the work.</li><li><strong>Send people to the lab</strong> — The profile link is deepmind.com. Personal color is not the product. The research is.</li><li><strong>Post rarely, and make it the result</strong> — The account has 3,296 posts against 1.96 million followers. The ratio is the strategy: a result is worth more than a cadence.</li></ul>
-    <p class="links"><a href="https://deepmind.google">Google DeepMind</a><a href="https://www.isomorphiclabs.com">Isomorphic Labs</a></p>
-    <p class="links">
-      <a href="/mentors/demishassabis">Playbook page</a>
-      <a href="https://x.com/demishassabis">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Demis%20Hassabis&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20List%20every%20current%20job.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fdemishassabis">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Demis Hassabis" data-handle="@demishassabis" data-place="Place not listed" data-play="List every current job" data-asof="Followers 1.96M as of 2026-11-11">Download PNG card</button>
-    </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Demis Hassabis is not affiliated with it and has not reviewed or endorsed it.</p>
-  </article>
-<article class="card" data-builder="andrej karpathy @karpathy the x bio is empty. in a may 19, 2026 x post he said he had joined anthropic to get back to r&amp;d and plans to resume his education work in time. public repos include nanochat and the archived llm101n course. karpathy&#39;s x bio is empty. on may 19, 2026 he posted that he had joined anthropic and that he plans to resume education work in time. nanochat and the archived llm101n repo are still the public teaching artifacts.  ai-shipper verified" id="karpathy">
-    <header>
-      <h2>Andrej Karpathy <span>@karpathy</span></h2>
-      <p class="flag">Curated playbook</p>
-    </header>
-    <p class="meta">4.44M on X · 2026-11-11</p>
-    <p>The X bio is empty. In a May 19, 2026 X post he said he had joined Anthropic to get back to R&amp;D and plans to resume his education work in time. Public repos include nanochat and the archived LLM101n course.</p>
-    <p class="focus">Karpathy's X bio is empty. On May 19, 2026 he posted that he had joined Anthropic and that he plans to resume education work in time. nanochat and the archived LLM101n repo are still the public teaching artifacts.</p>
-    <ul><li><strong>Publish the smallest thing that runs</strong> — nanochat is a public repo for a from-scratch ChatGPT-style training stack. The teaching is the code, with a scope a reader can finish.</li><li><strong>Archive the course that is not ready</strong> — The LLM101n README says the course does not yet exist and that the repo is archived until it does. That sentence is more useful than a curriculum graphic.</li><li><strong>Quote the person, then the headline</strong> — On May 19, 2026 he posted that he had joined Anthropic to get back to R&amp;D. The X bio is empty, so the role should be dated and linked to that post, not treated as a bio line.</li></ul>
-    <p class="links"><a href="https://github.com/karpathy/nanochat">nanochat</a><a href="https://github.com/karpathy/LLM101n">LLM101n</a><a href="https://x.com/karpathy">X</a></p>
-    <p class="links">
-      <a href="/mentors/karpathy">Playbook page</a>
-      <a href="https://x.com/karpathy">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Andrej%20Karpathy&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Publish%20the%20smallest%20thing%20that%20runs.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fkarpathy">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Andrej Karpathy" data-handle="@karpathy" data-place="Place not listed" data-play="Publish the smallest thing that runs" data-asof="Followers 4.44M as of 2026-11-11">Download PNG card</button>
-    </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Andrej Karpathy is not affiliated with it and has not reviewed or endorsed it.</p>
-  </article>
-<article class="card" data-builder="stability ai @stabilityai multimodal media generation for production. the bio says they will help you make it, and offers self-serve or a partner. profile link is stability.ai. stability ai is selling image, audio, video, and 3d tools for production. the site&#39;s core-model list was last updated may 20, 2026 and features stable diffusion 3.5, stable audio, and stable video, plus an api and a self-host license.  ai-shipper creative verified" id="stabilityai">
-    <header>
-      <h2>Stability AI <span>@StabilityAI</span></h2>
-      <p class="flag">Curated playbook</p>
-    </header>
-    <p class="meta">264.6K on X · 2026-11-11</p>
-    <p>Multimodal media generation for production. The bio says they will help you make it, and offers self-serve or a partner. Profile link is stability.ai.</p>
-    <p class="focus">Stability AI is selling image, audio, video, and 3D tools for production. The site's core-model list was last updated May 20, 2026 and features Stable Diffusion 3.5, Stable Audio, and Stable Video, plus an API and a self-host license.</p>
-    <ul><li><strong>Date the model list</strong> — stability.ai/core-models says last updated May 20, 2026 and names Stable Diffusion 3.5, Stable Video Diffusion, and Stable Audio. A model company should sound like that page.</li><li><strong>Offer three ways to use it</strong> — The image page offers a self-hosted license, the API, cloud partners, and Stable Assistant. The bio's 'self-deploy or need a partner' line matches.</li><li><strong>Announce the modality you just shipped</strong> — The homepage has a May 20, 2026 note that Stable Audio 3.0 is a licensed-data model family. Audio is part of the current story, not a footnote under Stable Diffusion.</li></ul>
-    <p class="links"><a href="https://stability.ai">Stability AI</a><a href="https://stability.ai/stable-image">Stable Image</a><a href="https://stability.ai/core-models">Core models</a><a href="https://docs.stability.ai/pricing">API pricing</a></p>
-    <p class="links">
-      <a href="/mentors/stabilityai">Playbook page</a>
-      <a href="https://x.com/StabilityAI">X profile</a>
-      <a href="https://x.com/intent/post?text=Notes%20on%20Stability%20AI&#39;s%20public%20work%2C%20compiled%20independently%20by%20CreatorPlaybooks%3A%20Date%20the%20model%20list.&amp;url=https%3A%2F%2Fcreatorplaybooks.netlify.app%2Fmentors%2Fstabilityai">Post a note about this page</a>
-      <button type="button" class="card-dl" data-name="Stability AI" data-handle="@StabilityAI" data-place="Place not listed" data-play="Date the model list" data-asof="Followers 264.6K as of 2026-11-11">Download PNG card</button>
-    </p>
-    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. Stability AI is not affiliated with it and has not reviewed or endorsed it.</p>
+    <p class="notice">CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. Sun Tzu is not affiliated with it and has not reviewed or endorsed it.</p>
   </article>
   </main>
   <script>
@@ -689,54 +505,6 @@
         var query = input.value.trim().toLowerCase();
         cards.forEach(function (card) {
           card.hidden = query.length > 0 && card.getAttribute('data-builder').indexOf(query) === -1;
-        });
-      });
-      function line(ctx, text, x, y, max) {
-        var words = String(text || '').split(' ');
-        var row = '';
-        var yy = y;
-        words.forEach(function (word) {
-          var next = row ? row + ' ' + word : word;
-          if (ctx.measureText(next).width > max && row) {
-            ctx.fillText(row, x, yy);
-            row = word;
-            yy += 42;
-          } else {
-            row = next;
-          }
-        });
-        if (row) ctx.fillText(row, x, yy);
-      }
-      document.querySelectorAll('.card-dl').forEach(function (button) {
-        button.addEventListener('click', function () {
-          var canvas = document.createElement('canvas');
-          canvas.width = 1200;
-          canvas.height = 630;
-          var ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#101018';
-          ctx.fillRect(0, 0, 1200, 630);
-          ctx.fillStyle = '#f0d7a4';
-          ctx.font = '28px sans-serif';
-          ctx.fillText('CreatorPlaybooks', 72, 88);
-          ctx.fillStyle = '#c9c4d4';
-          ctx.font = '22px sans-serif';
-          ctx.fillText('Independent notes · not an endorsement', 72, 132);
-          ctx.fillStyle = '#f4f1ea';
-          ctx.font = '64px sans-serif';
-          line(ctx, button.getAttribute('data-name'), 72, 280, 1040);
-          ctx.fillStyle = '#c9c4d4';
-          ctx.font = '28px sans-serif';
-          ctx.fillText(button.getAttribute('data-handle') + ' · ' + button.getAttribute('data-place'), 72, 360);
-          ctx.fillStyle = '#f4f1ea';
-          ctx.font = '32px sans-serif';
-          line(ctx, button.getAttribute('data-play'), 72, 450, 1040);
-          ctx.fillStyle = '#9b9bb0';
-          ctx.font = '22px sans-serif';
-          ctx.fillText(button.getAttribute('data-asof'), 72, 560);
-          var link = document.createElement('a');
-          link.href = canvas.toDataURL('image/png');
-          link.download = (button.getAttribute('data-handle') || 'builder').replace('@', '') + '-notes.png';
-          link.click();
         });
       });
     })();

@@ -1,9 +1,9 @@
 {
   "origin": "https://creatorplaybooks.netlify.app",
   "name": "CreatorPlaybooks",
+  "version": "2.0.0",
+  "tagline": "Timeless Innovator Playbooks & Pipeable AI Agent Packs",
   "publisher": "Neal Frazier Tech",
   "publisherUrl": "https://nealfrazier.tech",
-  "publisherHandle": "@NealFrazierTech",
-  "inspiredByHandle": "@buildwithmaya",
-  "inspiredByUrl": "https://x.com/buildwithmaya"
+  "publisherGithub": "https://github.com/1nc0gn30/creatorplaybooks"
 }

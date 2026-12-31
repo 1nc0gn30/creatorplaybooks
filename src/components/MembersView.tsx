@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Edit3, Save, ExternalLink, ThumbsUp, ThumbsDown, Plus, X, CheckCircle, Globe, Github, Sparkles, Download } from 'lucide-react';
+import { Edit3, Save, ThumbsUp, ThumbsDown, Plus, X, CheckCircle, Globe, Github, Sparkles, Download } from 'lucide-react';
 import { useAuth } from '../lib/auth-context';
 import type { MemberProfile } from '../lib/member-types';
 import { fetchVotes } from '../lib/member-api';
@@ -35,8 +35,8 @@ function defaultLocalProfile(): MemberProfile {
     website: '',
     xHandle: '',
     github: '',
-    likedPlaybooks: ['maya', 'kp'],
-    admiredCreators: ['maya', 'karpathy'],
+    likedPlaybooks: ['einstein', 'jobs'],
+    admiredCreators: ['walter-obrien', 'feynman'],
     votes: {},
     role: 'member',
     createdAt: new Date().toISOString(),
@@ -204,7 +204,7 @@ export function MembersView() {
           Local-First Builder Hub · Zero Login Wall
         </div>
         <h2 className="page-title">Builder community workspace</h2>
-        <p className="page-subtitle">Manage your local builder card, vote on all 35 playbooks, nominate new builders, and export your state as JSON — 100% offline in your browser.</p>
+        <p className="page-subtitle">Manage your local builder card, vote on all {CREATORS.length} playbooks, nominate new innovators, and export your state as JSON — 100% offline in your browser.</p>
       </div>
 
       <section className="member-hero">
@@ -253,8 +253,8 @@ export function MembersView() {
               <input id="member-website" value={form.website || ''} onChange={(e) => setForm({ ...form, website: e.target.value })} placeholder="https://" />
             </div>
             <div className="field-group">
-              <label htmlFor="member-xhandle">X handle</label>
-              <input id="member-xhandle" value={form.xHandle || ''} onChange={(e) => setForm({ ...form, xHandle: e.target.value })} placeholder="@you" />
+              <label htmlFor="member-github">GitHub URL</label>
+              <input id="member-github" value={form.github || ''} onChange={(e) => setForm({ ...form, github: e.target.value })} placeholder="https://github.com/you" />
             </div>
           </div>
           <div className="field-actions">
@@ -273,7 +273,6 @@ export function MembersView() {
           )}
           <div className="member-links">
             {form.website && <a href={form.website} target="_blank" rel="noreferrer"><Globe size={14} /> Website</a>}
-            {form.xHandle && <a href={`https://x.com/${form.xHandle.replace('@', '')}`} target="_blank" rel="noreferrer"><ExternalLink size={14} /> X / Twitter</a>}
             {form.github && <a href={form.github} target="_blank" rel="noreferrer"><Github size={14} /> GitHub</a>}
           </div>
         </section>
@@ -351,21 +350,21 @@ export function MembersView() {
               <>
                 <div className="field-row">
                   <div className="field-group">
-                    <label htmlFor="nom-handle">X handle</label>
-                    <input id="nom-handle" name="handle" placeholder="@creator" required />
+                    <label htmlFor="nom-handle">Slug / Reference URL</label>
+                    <input id="nom-handle" name="handle" placeholder="e.g. buckminster-fuller" required />
                   </div>
                   <div className="field-group">
                     <label htmlFor="nom-name">Name</label>
-                    <input id="nom-name" name="name" placeholder="Creator name" required />
+                    <input id="nom-name" name="name" placeholder="Innovator name" required />
                   </div>
                   <div className="field-group">
-                    <label htmlFor="nom-category">Category</label>
+                    <label htmlFor="nom-category">Discipline</label>
                     <select id="nom-category" name="category" required>
                       <option value="">Pick one...</option>
-                      <option value="indie-hackers">Indie hackers</option>
-                      <option value="netlify-shippers">Netlify</option>
-                      <option value="builders">Builders</option>
-                      <option value="big-players">Larger accounts</option>
+                      <option value="first-principles">Science &amp; First Principles</option>
+                      <option value="systems-engineering">Computing, Security &amp; Systems</option>
+                      <option value="product-design">Product Vision &amp; Craft</option>
+                      <option value="growth-distribution">Strategy, Writing &amp; Growth</option>
                     </select>
                   </div>
                 </div>

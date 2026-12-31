@@ -1,8 +1,11 @@
 export interface CreatorProfile {
   id: string;
   handle: string;
-  xHandle: string;
+  xHandle?: string;
   name: string;
+  era?: string;
+  domain?: string;
+  place?: string;
   status: 'verified' | 'active' | 'draft';
   emoji: string;
   avatar: string;
@@ -10,7 +13,7 @@ export interface CreatorProfile {
   followers: number;
   followersStr: string;
   bio: string;
-  category: 'netlify-shippers' | 'builders' | 'indie-hackers' | 'big-players';
+  category: 'first-principles' | 'systems-engineering' | 'product-design' | 'growth-distribution';
   /** True only for the person who publishes this site. */
   siteOwner?: boolean;
   products: { name: string; url: string; description: string }[];
@@ -26,14 +29,19 @@ export interface CreatorProfile {
     surface2?: string;
   };
   plays: GrowthPlay[];
+  mentalModels?: string[];
+  decisionHeuristics?: string[];
+  critiqueChecklist?: string[];
+  antiPatterns?: string[];
+  agentPrompt?: string;
   hooks: string[];
   angles: string[];
   tags: string[];
-  /** What they are doing now, written for a short video. */
+  /** Enduring signal or synthesis summary. */
   currentFocus?: string;
-  /** ISO date the follower count was checked. */
+  /** Optional verification date. */
   followersAsOf?: string;
-  /** ISO date these notes were revised. Editorial, not a claim about the person. */
+  /** ISO date these notes were revised. */
   notesRevised?: string;
   sources?: MentorSource[];
 }
@@ -64,7 +72,7 @@ export interface GrowthPlay {
   description: string;
   action: string;
   frequency: string;
-  /** Observable example this play is based on. Original summary, not a copied post. */
+  /** Observable example this play is based on. */
   example?: string;
   sourceUrl?: string;
 }
@@ -78,7 +86,7 @@ export interface MentorSource {
 
 export interface ContentIdea {
   id: string;
-  format: 'post' | 'thread' | 'reply' | 'quote';
+  format: 'post' | 'thread' | 'reply' | 'quote' | 'essay' | 'critique' | 'brief' | 'framework' | 'checklist';
   hook: string;
   angle: string;
   tags: string[];

@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="1.2.0"
+VERSION="2.0.0"
 PORT="${CREATORPLAYBOOKS_PORT:-5185}"
 HOST="${CREATORPLAYBOOKS_HOST:-127.0.0.1}"
+AUTOBOT_URL="${ZOTH_AUTOBOT_URL:-http://127.0.0.1:8192}"
 
 resolve_repo_root() {
   local script_path script_dir candidate
@@ -36,9 +37,16 @@ redact_path() {
 
 print_help() {
   cat <<EOF
-CreatorPlaybooks v${VERSION} — Local Playbook Workstation & JSON API (:${PORT})
+CreatorPlaybooks v${VERSION} — Timeless Innovator Playbooks & AI Agent Pipe CLI (:${PORT})
 
 Usage:
+  creatorplaybooks list [--category <cat>] [--json]
+                                List all 28 innovators, slugs, eras, and disciplines
+  creatorplaybooks pipe <slug> [--format prompt|skill|md|autobot|json]
+                                Print operational framework to stdout for piping into any AI agent
+                                Example: creatorplaybooks pipe einstein | claude -p "Review my spec"
+  creatorplaybooks forge <slug> [--dry-run] [--autobot-url <url>]
+                                Forge "<Name> Advisor" specialist bot into Zoth AutoBot (:8192 -> Bot OS :8190)
   creatorplaybooks serve        Start hardened loopback server on http://${HOST}:${PORT}
   creatorplaybooks desktop      Ensure :${PORT} server is running and open in browser
   creatorplaybooks --status     Print human-readable status and dataset counts
@@ -87,9 +95,135 @@ show_status_json() {
       healthUrl: `http://${host}:${port}/health`,
       installRoot: displayRoot,
       dataset: stats,
+      capabilities: ["list", "pipe", "forge", "serve", "desktop"],
       tuiCommand: "creatorplaybooks-tui",
     }, null, 2));
   ' "$VERSION" "$HOST" "$PORT" "$online" "${root_dir:-}" "$display_root"
+}
+
+run_list() {
+  local root_dir category="" as_json="false"
+  root_dir="$(resolve_repo_root)" || { echo "Error: CreatorPlaybooks runtime not found." >&2; exit 1; }
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --category|-c) category="${2:-}"; shift 2 ;;
+      --json) as_json="true"; shift ;;
+      *) shift ;;
+    esac
+  done
+  node --input-type=module -e '
+    import fs from "node:fs";
+    import path from "node:path";
+    const [rootDir, category, asJson] = process.argv.slice(1);
+    const ds = JSON.parse(fs.readFileSync(path.join(rootDir, "shared", "creators.json"), "utf8"));
+    let list = ds.creators || [];
+    if (category) list = list.filter((c) => (c.category || "").toLowerCase() === category.toLowerCase());
+    if (asJson === "true") {
+      console.log(JSON.stringify({
+        version: ds.version,
+        count: list.length,
+        creators: list.map((c) => ({
+          id: c.id,
+          name: c.name,
+          era: c.era || "",
+          domain: c.domain || "",
+          category: c.category,
+          place: c.place || "",
+          plays: (c.plays || []).length,
+        })),
+      }, null, 2));
+    } else {
+      console.log(`CreatorPlaybooks v${ds.version} — ${list.length} Innovators`);
+      for (const c of list) {
+        console.log(`  ${c.id.padEnd(18)} ${(c.name || "").padEnd(30)} [${(c.category || "").padEnd(19)}] ${c.era || ""} · ${c.domain || ""}`);
+      }
+    }
+  ' "$root_dir" "$category" "$as_json"
+}
+
+run_pipe() {
+  local root_dir slug="" format="prompt"
+  root_dir="$(resolve_repo_root)" || { echo "Error: CreatorPlaybooks runtime not found." >&2; exit 1; }
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --format|-f) format="${2:-prompt}"; shift 2 ;;
+      -h|--help) print_help; exit 0 ;;
+      *)
+        if [ -z "$slug" ]; then slug="$1"; fi
+        shift ;;
+    esac
+  done
+  if [ -z "$slug" ]; then
+    echo "Error: missing creator slug. Run 'creatorplaybooks list' to see all 28 slugs." >&2
+    exit 2
+  fi
+  node --input-type=module -e '
+    import fs from "node:fs";
+    import path from "node:path";
+    import { pathToFileURL } from "node:url";
+    const [rootDir, slug, format] = process.argv.slice(1);
+    const ds = JSON.parse(fs.readFileSync(path.join(rootDir, "shared", "creators.json"), "utf8"));
+    const site = JSON.parse(fs.readFileSync(path.join(rootDir, "site.json"), "utf8"));
+    const mod = await import(pathToFileURL(path.join(rootDir, "shared", "agentPack.mjs")).href);
+    const creator = (ds.creators || []).find((c) => c.id.toLowerCase() === slug.toLowerCase());
+    if (!creator) {
+      console.error(`Error: unknown creator "${slug}". Run: creatorplaybooks list`);
+      process.exit(1);
+    }
+    const fmt = format.toLowerCase();
+    const origin = (site.origin || "https://creatorplaybooks.netlify.app").replace(/\/$/, "");
+    if (fmt === "prompt" || fmt === "txt") {
+      process.stdout.write(mod.buildPipePrompt(creator, origin));
+    } else if (fmt === "skill" || fmt === "md" || fmt === "markdown") {
+      process.stdout.write(mod.buildSkillMarkdown(creator, origin));
+    } else if (fmt === "autobot") {
+      process.stdout.write(JSON.stringify(mod.buildAutoBotBlueprint(creator, origin), null, 2) + "\n");
+    } else if (fmt === "json") {
+      process.stdout.write(JSON.stringify(mod.buildAgentKitJson(creator, origin, ds.places), null, 2) + "\n");
+    } else {
+      console.error(`Error: unsupported format "${format}". Use prompt|skill|md|autobot|json.`);
+      process.exit(2);
+    }
+  ' "$root_dir" "$slug" "$format"
+}
+
+run_forge() {
+  local root_dir slug="" dry_run="false" target_url="$AUTOBOT_URL"
+  root_dir="$(resolve_repo_root)" || { echo "Error: CreatorPlaybooks runtime not found." >&2; exit 1; }
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --dry-run|--json) dry_run="true"; shift ;;
+      --autobot-url) target_url="${2:-$AUTOBOT_URL}"; shift 2 ;;
+      -h|--help) print_help; exit 0 ;;
+      *)
+        if [ -z "$slug" ]; then slug="$1"; fi
+        shift ;;
+    esac
+  done
+  if [ -z "$slug" ]; then
+    echo "Error: missing creator slug. Example: creatorplaybooks forge einstein" >&2
+    exit 2
+  fi
+  local payload
+  payload="$(run_pipe "$slug" --format autobot)"
+  if [ "$dry_run" = "true" ]; then
+    printf '%s\n' "$payload"
+    exit 0
+  fi
+  local resp http_code
+  resp="$(curl -sS --max-time 6 -w '\n%{http_code}' -X POST "${target_url%/}/api/forge" \
+    -H 'Content-Type: application/json' \
+    -d "$payload" 2>/dev/null || printf '\n000')"
+  http_code="$(printf '%s' "$resp" | tail -n 1)"
+  body="$(printf '%s' "$resp" | sed '$d')"
+  if [ "$http_code" = "200" ] || [ "$http_code" = "201" ]; then
+    printf 'Forged advisor-%s into Zoth AutoBot (%s/api/forge, HTTP %s)\n' "$slug" "${target_url%/}" "$http_code"
+    printf '%s\n' "$body"
+    exit 0
+  fi
+  echo "Zoth AutoBot (${target_url%/}/api/forge) unavailable (HTTP ${http_code}). Emitting ready-to-forge blueprint JSON:" >&2
+  printf '%s\n' "$payload"
+  exit 0
 }
 
 CMD="${1:-serve}"
@@ -115,6 +249,21 @@ case "$CMD" in
       printf 'CreatorPlaybooks v%s: IDLE (start with: creatorplaybooks serve)\n' "$VERSION"
     fi
     printf 'Install root: %s\n' "$(redact_path "${root_dir:-unavailable}")"
+    exit 0
+    ;;
+  list)
+    shift || true
+    run_list "$@"
+    exit 0
+    ;;
+  pipe)
+    shift || true
+    run_pipe "$@"
+    exit 0
+    ;;
+  forge)
+    shift || true
+    run_forge "$@"
     exit 0
     ;;
   serve)

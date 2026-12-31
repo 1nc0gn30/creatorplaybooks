@@ -1,63 +1,45 @@
 import { X, ArrowRight } from 'lucide-react';
 
 export function OriginStoryModal({ close }: { close: () => void }) {
-  const particles = Array.from({ length: 12 }, (_, i) => i);
-
   return (
     <div className="origin-backdrop" onClick={close}>
       <div className="origin-modal" onClick={(e) => e.stopPropagation()}>
-        {/* Rotating border gradient highlight */}
-        <div className="origin-shine" />
-        
-        {/* Floating particles background */}
-        <div className="origin-particles">
-          {particles.map((i) => (
-            <div 
-              key={i} 
-              className="origin-particle" 
-              style={{ '--i': i } as React.CSSProperties} 
-            />
-          ))}
-        </div>
+        <button type="button" className="modal-close" onClick={close} title="Close" aria-label="Close modal">
+          <X size={20} />
+        </button>
 
-        <button className="modal-close" onClick={close} title="Close story"><X size={20} /></button>
-        
-        {/* Banner Section */}
         <div className="origin-banner">
           <div className="origin-logo-ring">
             <img src="/brand-mark.webp" alt="CreatorPlaybooks emblem" width={48} height={48} className="origin-brand-img" />
           </div>
           <div className="origin-title-block">
-            <span className="origin-kicker">Origin Story</span>
-            <h2 className="origin-title">A reading list, not a course.</h2>
+            <span className="origin-kicker">CreatorPlaybooks v2.0.0</span>
+            <h2 className="origin-title">Timeless thinkers over platform noise.</h2>
             <div className="origin-credits">
-              Published by <a href="https://x.com/NealFrazierTech" target="_blank" rel="noreferrer">Neal Frazier Tech</a>
-              <span className="origin-inspired"> · inspired by <a href="https://x.com/buildwithmaya" target="_blank" rel="noreferrer">@buildwithmaya</a></span>
+              Engineered by <a href="https://nealfrazier.tech" target="_blank" rel="noreferrer">Neal Frazier Tech</a>
+              <span className="origin-inspired"> · <a href="https://nullai.tech" target="_blank" rel="noreferrer">NullAI Platform</a></span>
             </div>
           </div>
         </div>
 
-        {/* Body Section */}
         <div className="origin-body">
-          <p className="lead" style={{ marginBottom: '20px' }}>
-            The pages collect what public builders are doing, in the places they actually name.
+          <p className="lead" style={{ marginBottom: '18px' }}>
+            CreatorPlaybooks v2.0 removes every social-media scraping dependency and focuses strictly on minds whose work actually shaped science, engineering, design, and strategy.
           </p>
-          <p style={{ fontSize: '1.05rem', lineHeight: 1.8, marginBottom: '16px' }}>
-            Neal Frazier Tech publishes the site. The idea of studying one person’s posting habits came from @buildwithmaya. The facts were checked on 11 Nov 2026.
+          <p style={{ fontSize: '1.02rem', lineHeight: 1.75, marginBottom: '14px' }}>
+            Instead of chasing engagement hacks or platform algorithms, each profile distills documented primary-source frameworks from 28 innovators — including Albert Einstein, Steve Jobs, Walter O’Brien, Richard Feynman, Nikola Tesla, Alan Turing, John Carmack, and Charlie Munger.
           </p>
-          <p style={{ fontSize: '1.05rem', lineHeight: 1.8, marginBottom: '16px' }}>
-            Read a page, take one play, and write your own version. The JSON is the same text, for a script.
+          <p style={{ fontSize: '1.02rem', lineHeight: 1.75, marginBottom: '14px' }}>
+            Every playbook compiles automatically into a raw pipeable prompt (<code>/packs/&lt;slug&gt;.txt</code>), a portable <code>SKILL.md</code>, and a native <strong>Zoth AutoBot</strong> forge blueprint — so any AI agent can apply their mental models and critique checklists directly to your work without theatrical cosplay.
           </p>
-          <div className="highlight-box" style={{ marginTop: '24px', marginBottom: '8px' }}>
-            Pick one person. Read the sources. Write the post yourself.
+          <div className="highlight-box" style={{ marginTop: '20px', marginBottom: '8px' }}>
+            Run <code>creatorplaybooks pipe einstein</code> or <code>creatorplaybooks forge walter-obrien</code> to equip your agent in one command.
           </div>
         </div>
 
-        {/* Action Button Section */}
         <div className="origin-actions">
-          <button className="btn btn-hot btn-lg origin-cta" onClick={close}>
-            <span className="origin-cta-shine" />
-            <ArrowRight size={18} /> Go to the directory
+          <button type="button" className="btn btn-hot btn-lg origin-cta" onClick={close}>
+            <ArrowRight size={18} /> Explore 28 Innovators
           </button>
         </div>
       </div>

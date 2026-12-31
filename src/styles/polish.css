@@ -41,15 +41,24 @@
 
 .home-hero {
   min-height: auto;
-  padding: 128px 28px 48px;
+  padding: 112px 24px 44px;
+}
+
+.home-hero-content {
+  width: 100%;
+  min-width: 0;
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .home-headline {
   font-family: "Iowan Old Style", Palatino, Georgia, serif;
   font-weight: 500;
-  font-size: clamp(2.7rem, 6vw, 4.6rem);
+  font-size: clamp(2.15rem, 5.4vw, 4.35rem);
   letter-spacing: -0.03em;
-  line-height: 1.02;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
 .home-headline-line,
@@ -76,6 +85,10 @@
   color: var(--ink-muted);
   background: transparent;
   border-color: rgba(255, 255, 255, 0.12);
+  white-space: normal;
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.4;
 }
 
 .place-sr {
@@ -558,11 +571,13 @@ a.mentor-tile {
     padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
   .place-list {
+    display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
     overflow-x: auto;
+    width: 100%;
     max-width: 100%;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     padding-bottom: 8px;
     scroll-snap-type: x mandatory;
   }

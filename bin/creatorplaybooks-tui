@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-CreatorPlaybooks v1.2.0 — Unicode U+2800 2x4 Sub-Pixel Braille Terminal TUI
+CreatorPlaybooks v2.0.0 — Unicode U+2800 2x4 Sub-Pixel Braille Terminal TUI
 
-Reads canonical shared/creators.json (35 creators, 115 plays, 20 places) and
-optionally probes http://127.0.0.1:5185/health without leaking host home paths.
+Reads canonical shared/creators.json (28 timeless innovators, 112 plays, 27 places)
+and optionally probes http://127.0.0.1:5185/health without leaking host home paths.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-VERSION = "1.2.0"
+VERSION = "2.0.0"
 DEFAULT_PORT = int(os.environ.get("CREATORPLAYBOOKS_PORT", "5185"))
 DEFAULT_HOST = os.environ.get("CREATORPLAYBOOKS_HOST", "127.0.0.1")
 
@@ -128,7 +128,7 @@ def render_once(dataset: dict, daemon: dict, query: str, category: str) -> str:
         "┌────────────────────────────────────────────────────────────────────────────┐",
         f"│ CREATORPLAYBOOKS v{VERSION} · UNICODE U+2800 BRAILLE PLAYBOOK TUI             │",
         f"│ Daemon : {status_str:<65} │",
-        f"│ Corpus : {stats.get('creators', len(creators))} mentors · {stats.get('plays', 0)} plays · {stats.get('places', 0)} cities · Checked {dataset.get('checkedDate', '2026-11-11')}       │",
+        f"│ Corpus : {stats.get('creators', len(creators))} innovators · {stats.get('plays', 0)} plays · {stats.get('places', 0)} places · Updated {dataset.get('checkedDate', '2026-12-31')}    │",
         "├────────────────────────────────────────────────────────────────────────────┤",
     ]
     for w in wave:
@@ -261,7 +261,7 @@ def run_interactive(dataset: dict, daemon: dict, initial_query: str = "", initia
 def main() -> int:
     parser = argparse.ArgumentParser(
         prog="creatorplaybooks-tui",
-        description="CreatorPlaybooks Unicode U+2800 Braille terminal TUI (35 creators, 115 plays, 20 places).",
+        description="CreatorPlaybooks Unicode U+2800 Braille terminal TUI (28 innovators, 112 plays, 27 places).",
     )
     parser.add_argument("--once", action="store_true", help="Render a single non-interactive Braille snapshot and exit")
     parser.add_argument("--json", action="store_true", help="Print JSON summary of dataset and live :5185 status")

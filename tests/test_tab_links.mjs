@@ -38,9 +38,9 @@ test('no new raw location.search parsing outside the allowlisted helper', () => 
   assert.ok(APP.includes('resolveInitialTab(window.location.search)'));
 });
 
-test('release version pinned to 1.2.0', () => {
+test('release version pinned to 2.0.0', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '1.2.0');
-  assert.ok(NAVBAR.includes('v1.2.0'));
-  assert.ok(!NAVBAR.includes('v1.1.0'));
+  assert.equal(pkg.version, '2.0.0');
+  assert.ok(NAVBAR.includes('v2.0.0'));
+  assert.ok(!NAVBAR.includes('v1.2.0'));
 });

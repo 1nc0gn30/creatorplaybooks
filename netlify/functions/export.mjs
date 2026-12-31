@@ -1,40 +1,16 @@
 import { getStore } from '@netlify/blobs';
 import dataset from '../../shared/creators.json' with { type: 'json' };
 import site from '../../site.json' with { type: 'json' };
-import { EXPORT_FORMATS, personNotice, playsToCsv, resolveCreatorId, unsupportedFormat, zipStore } from '../../shared/copy.mjs';
+import { EXPORT_FORMATS, playsToCsv, resolveCreatorId, unsupportedFormat, zipStore } from '../../shared/copy.mjs';
+import {
+  buildAgentKitJson,
+  buildAutoBotBlueprint,
+  buildPipePrompt,
+  buildSkillMarkdown,
+} from '../../shared/agentPack.mjs';
 import { buildCorsHeaders, isUntrustedOrigin, jsonResponse } from './_security.mjs';
 
 const METHODS = 'GET, OPTIONS';
-
-function buildPlaybookMarkdown(creator) {
-  return [
-    `# ${creator.name} (${creator.handle}) — Growth Playbook`,
-    '',
-    `> Source: ${site.origin}/api/creator?id=${creator.id}&expand=all`,
-    `> Category: ${creator.category} · Followers: ${creator.followersStr}`,
-    `> ${personNotice(creator.name)}`,
-    '',
-    '## Bio',
-    creator.bio,
-    '',
-    '## Repeatable Plays',
-    ...(creator.plays || []).flatMap((p) => [
-      `### ${p.emoji || '•'} ${p.title} (${p.frequency})`,
-      p.description,
-      '',
-      `**Action:** ${p.action}`,
-      '',
-    ]),
-    '## Hooks',
-    ...(creator.hooks || []).map((h) => `- ${h}`),
-    '',
-    '## Angles',
-    ...(creator.angles || []).map((a) => `- ${a}`),
-    '',
-    '---',
-    'Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform',
-  ].join('\n');
-}
 
 export default async (req, context) => {
   if (isUntrustedOrigin(req)) {
@@ -50,8 +26,8 @@ export default async (req, context) => {
   const url = new URL(req.url);
   const resolved = resolveCreatorId(url.searchParams);
   const format = (url.searchParams.get('format') || 'json').trim().toLowerCase();
+  const origin = site.origin.replace(/\/$/, '');
 
-  // Public creator export. `creator` and `id` are aliases. Missing id is 400, not Maya.
   const hasCreatorParam = url.searchParams.has('creator') || url.searchParams.has('id');
   if (hasCreatorParam || !context?.user?.sub) {
     if (!resolved.ok) return jsonResponse(req, resolved.body, resolved.status, METHODS);
@@ -62,15 +38,33 @@ export default async (req, context) => {
     if (!creator) {
       return jsonResponse(req, { error: 'Creator not found', creator: resolved.id }, 404, METHODS);
     }
-    const md = buildPlaybookMarkdown(creator);
-    if (format === 'md' || format === 'markdown') {
-      return new Response(md, {
+    const skillMd = buildSkillMarkdown(creator, origin);
+    const pipeTxt = buildPipePrompt(creator, origin);
+    const autobot = buildAutoBotBlueprint(creator, origin);
+
+    if (format === 'prompt' || format === 'txt') {
+      return new Response(pipeTxt, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Content-Disposition': `attachment; filename="${creator.id}-prompt.txt"`,
+          ...buildCorsHeaders(req, METHODS),
+        },
+      });
+    }
+    if (format === 'md' || format === 'markdown' || format === 'skill') {
+      return new Response(skillMd, {
         status: 200,
         headers: {
           'Content-Type': 'text/markdown; charset=utf-8',
-          'Content-Disposition': `attachment; filename="${creator.id}-playbook.md"`,
+          'Content-Disposition': `attachment; filename="${creator.id}-SKILL.md"`,
           ...buildCorsHeaders(req, METHODS),
         },
+      });
+    }
+    if (format === 'autobot') {
+      return jsonResponse(req, autobot, 200, METHODS, {
+        'Content-Disposition': `attachment; filename="${creator.id}-autobot.json"`,
       });
     }
     if (format === 'csv') {
@@ -84,34 +78,12 @@ export default async (req, context) => {
         },
       });
     }
-    const bundle = {
-      schema: 'creatorplaybooks.agent-kit/v1.1',
-      exportedAt: new Date().toISOString(),
-      source: `${site.origin}/api/creator?id=${creator.id}&expand=all`,
-      creator: {
-        id: creator.id,
-        name: creator.name,
-        handle: creator.handle,
-        category: creator.category,
-        followersStr: creator.followersStr,
-        bio: creator.bio,
-        products: creator.products || [],
-        pillars: creator.pillars || [],
-        plays: creator.plays || [],
-        hooks: creator.hooks || [],
-        angles: creator.angles || [],
-        tags: creator.tags || [],
-        sources: creator.sources || [],
-      },
-      notice: personNotice(creator.name),
-      files: {
-        'playbook.md': md,
-        'README.md': `# ${creator.name} Agent Kit\n\nExported from CreatorPlaybooks (${site.origin}).\n\n${personNotice(creator.name)}\n`,
-      },
-    };
+    const bundle = buildAgentKitJson(creator, origin, dataset.places);
     if (format === 'zip') {
       const zip = zipStore([
-        { name: `${creator.id}-playbook.md`, data: md },
+        { name: `${creator.id}-SKILL.md`, data: skillMd },
+        { name: `${creator.id}-prompt.txt`, data: pipeTxt },
+        { name: `${creator.id}-autobot.json`, data: JSON.stringify(autobot, null, 2) },
         { name: `${creator.id}-agent-kit.json`, data: JSON.stringify(bundle, null, 2) },
       ]);
       return new Response(new Uint8Array(zip), {
@@ -128,7 +100,6 @@ export default async (req, context) => {
     });
   }
 
-  // Optional authenticated personal profile export
   const user = context.user;
   const store = getStore({ name: 'profiles', consistency: 'strong' });
   const data = await store.get(`user:${user.sub}`, { type: 'json' });
@@ -136,6 +107,6 @@ export default async (req, context) => {
   return jsonResponse(req, {
     user: { email: user.email, id: user.sub },
     profile: data || null,
-    publicUrl: handleSlug ? `${site.origin}/?member=${handleSlug}` : `${site.origin}/`,
+    publicUrl: handleSlug ? `${origin}/?member=${handleSlug}` : `${origin}/`,
   }, 200, METHODS);
 };

@@ -263,10 +263,10 @@ export function HoneycombWebGLGrid({ filteredCreators, openCreatorModal, modalCr
       ctx.fillText('CREATOR PLAYBOOK', PADDING + 22, headerY);
 
       const catLabel = (() => {
-        if (cr.category === 'netlify-shippers') return 'Netlify';
-        if (cr.category === 'builders') return 'Builders';
-        if (cr.category === 'indie-hackers') return 'Indie hackers';
-        if (cr.category === 'big-players') return 'Larger accounts';
+        if (cr.category === 'first-principles') return 'First Principles';
+        if (cr.category === 'systems-engineering') return 'Systems & Security';
+        if (cr.category === 'product-design') return 'Product Craft';
+        if (cr.category === 'growth-distribution') return 'Strategy & Growth';
         return cr.category;
       })();
       ctx.font = '600 15px "SF Mono", "Fira Code", ui-monospace, monospace';
@@ -353,12 +353,11 @@ export function HoneycombWebGLGrid({ filteredCreators, openCreatorModal, modalCr
       ctx.font = '500 24px Inter, system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(255,255,255,0.55)';
-      const formattedHandle = cr.handle.startsWith('@') ? cr.handle : `@${cr.handle}`;
-      ctx.fillText(formattedHandle, cx, 428);
+      ctx.fillText(cr.era || cr.handle, cx, 428);
 
       ctx.font = '600 22px Inter, system-ui, sans-serif';
       ctx.fillStyle = `rgba(${accentRgb}, 0.95)`;
-      ctx.fillText(`✦ ${cr.followersStr} followers`, cx, 462);
+      ctx.fillText(`✦ ${cr.domain || cr.followersStr}`, cx, 462);
 
       // === BIO ===
       ctx.font = '500 19px Inter, system-ui, sans-serif';
@@ -369,10 +368,10 @@ export function HoneycombWebGLGrid({ filteredCreators, openCreatorModal, modalCr
       const pillY = 600;
       const pillPadX = 20;
       const pillText = `${cr.emoji || '◆'} ${(() => {
-        if (cr.category === 'netlify-shippers') return 'Netlify';
-        if (cr.category === 'builders') return 'Builder';
-        if (cr.category === 'indie-hackers') return 'Indie hacker';
-        if (cr.category === 'big-players') return 'Larger account';
+        if (cr.category === 'first-principles') return 'First Principles';
+        if (cr.category === 'systems-engineering') return 'Systems & Security';
+        if (cr.category === 'product-design') return 'Product Craft';
+        if (cr.category === 'growth-distribution') return 'Strategy & Growth';
         return cr.category;
       })()}`;
       ctx.font = '700 18px Inter, system-ui, sans-serif';

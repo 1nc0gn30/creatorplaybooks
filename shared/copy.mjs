@@ -1,19 +1,19 @@
 /**
  * Shared copy, lookup, and export helpers for the API, loopback server, and prerender.
- * Wording here is the public study note: builders are not endorsing the site.
+ * Wording here is the public study note: people listed are not endorsing the site.
  */
 
-export const VERSION = '1.2.0';
-export const TEXT_UPDATED = '2026-12-04';
+export const VERSION = '2.0.0';
+export const TEXT_UPDATED = '2026-12-31';
 export const OG_IMAGE = '/og-card.png';
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 
 export const STUDY_NOTICE =
-  'CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. The people listed are not affiliated with it and have not reviewed or endorsed it.';
+  'CreatorPlaybooks is an independent study by Neal Frazier Tech of historical archives, published papers, talks, and primary writings. The people listed are not affiliated with it and have not reviewed or endorsed it.';
 
 export function personNotice(name) {
-  return `CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. ${name} is not affiliated with it and has not reviewed or endorsed it.`;
+  return `CreatorPlaybooks is an independent study by Neal Frazier Tech of published works and primary records. ${name} is not affiliated with it and has not reviewed or endorsed it.`;
 }
 
 const STAMP_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -28,7 +28,7 @@ export function formatStamp(iso) {
 }
 
 export function lastVerified(creator) {
-  const dates = [creator.followersAsOf, ...(creator.sources || []).map((source) => source.checked)]
+  const dates = [creator.notesRevised, creator.followersAsOf, ...(creator.sources || []).map((source) => source.checked)]
     .filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(String(value || '')))
     .sort();
   return dates.length ? dates[dates.length - 1] : null;
@@ -41,7 +41,7 @@ export function playTitle(play, creator) {
 export function playDescription(play, creator) {
   const clean = String(play.description || '').replace(/\s+/g, ' ').trim();
   const clip = clean.length > 160 ? `${clean.slice(0, 157)}...` : clean;
-  return `${clip} Independent notes on a public play associated with ${creator.name}. ${creator.name} has not reviewed or endorsed CreatorPlaybooks.`.replace(/\s+/g, ' ').trim();
+  return `${clip} Operational framework notes based on documented work by ${creator.name}. ${creator.name} has not reviewed or endorsed CreatorPlaybooks.`.replace(/\s+/g, ' ').trim();
 }
 
 export function relatedCreators(creator, creators, places, limit = 4) {
@@ -64,21 +64,21 @@ export function relatedCreators(creator, creators, places, limit = 4) {
 }
 
 export function homeTitle() {
-  return 'CreatorPlaybooks by Neal Frazier Tech';
+  return 'CreatorPlaybooks — Timeless Innovator Playbooks & AI Agent Packs';
 }
 
 export function homeDescription() {
-  return 'CreatorPlaybooks by Neal Frazier Tech. Curated notes and repeatable playbooks from 35 public builders across 20 places. Inspired by @buildwithmaya. Not an endorsement by the people listed.';
+  return 'CreatorPlaybooks by Neal Frazier Tech. Operational playbooks, mental models, decision heuristics, and pipeable AI agent packs from 28 historical and modern innovators (112 structured plays). Pipe into Claude, Hermes, Cursor, or Zoth AutoBot.';
 }
 
-export function mentorTitle(name, handle) {
-  return `${name} (${handle}) — public playbook notes | CreatorPlaybooks`;
+export function mentorTitle(name, domainOrHandle) {
+  return `${name} (${domainOrHandle}) — AI Agent Playbook & Mental Models | CreatorPlaybooks`;
 }
 
 export function mentorDescription(name, text) {
   const clean = String(text || '').replace(/\s+/g, ' ').trim();
   const clip = clean.length > 180 ? `${clean.slice(0, 177)}...` : clean;
-  return `${name} is featured from public sources. ${clip} ${name} has not reviewed or endorsed CreatorPlaybooks.`.replace(/\s+/g, ' ').trim();
+  return `${name} operational playbook and pipeable AI agent pack. ${clip} Independent study by Neal Frazier Tech; not an endorsement.`.replace(/\s+/g, ' ').trim();
 }
 
 export function viewTitle(label) {
@@ -86,18 +86,19 @@ export function viewTitle(label) {
 }
 
 export function viewDescription(label) {
-  return `${label} on CreatorPlaybooks, an independent study of public builders by Neal Frazier Tech. The people listed are not affiliated with this site.`;
+  return `${label} on CreatorPlaybooks, an open-access catalog of timeless creator playbooks and pipeable AI agent frameworks by Neal Frazier Tech.`;
 }
 
 export function placeFor(creator, places) {
+  if (creator && typeof creator.place === 'string' && creator.place.trim()) {
+    return creator.place.trim();
+  }
   for (const place of places || []) {
     const who = String(place.who || '');
     const parts = who.split(/\s+and\s+/i).map((part) => part.trim()).filter(Boolean);
     if (parts.includes(creator.name)) return place.label;
-    if (creator.id === 'dannypostma' && /headshotpro/i.test(who)) return place.label;
-    if (creator.id === 'hacksultan' && /altschool/i.test(who)) return place.label;
   }
-  const milestone = (creator.milestones || []).find((item) => /^(location|base)$/i.test(item.label));
+  const milestone = (creator.milestones || []).find((item) => /^(location|base|primary archive)$/i.test(item.label));
   return milestone ? milestone.value : null;
 }
 
@@ -123,7 +124,7 @@ export function resolveCreatorId(searchParams) {
   return { ok: true, id: value.toLowerCase() };
 }
 
-export const EXPORT_FORMATS = ['json', 'md', 'markdown', 'csv', 'zip'];
+export const EXPORT_FORMATS = ['json', 'md', 'markdown', 'skill', 'prompt', 'txt', 'autobot', 'csv', 'zip'];
 
 export function unsupportedFormat(format) {
   return {
@@ -223,7 +224,7 @@ export function webAppNode(origin) {
     '@type': 'WebApplication',
     name: 'CreatorPlaybooks',
     url: origin,
-    applicationCategory: 'EducationalApplication',
+    applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Web, Linux, macOS, Windows',
     softwareVersion: VERSION,
     description: homeDescription(),
@@ -258,23 +259,23 @@ export function faqNode() {
         name: 'What is CreatorPlaybooks?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'CreatorPlaybooks is an independent reading list by Neal Frazier Tech: 35 public builders, 115 repeatable plays, and 20 places, with local JSON APIs and Markdown, CSV, or JSON export. The people listed are not affiliated with the site and have not endorsed it.',
+          text: 'CreatorPlaybooks is an open-access library by Neal Frazier Tech containing operational playbooks, mental models, decision heuristics, critique checklists, and pipeable AI agent packs distilled from 28 historical and modern innovators (112 structured plays) with zero social-media platform dependencies.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Is CreatorPlaybooks free and open access?',
+        name: 'How do I pipe a Creator Playbook into an AI agent or Zoth AutoBot?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. Every playbook page, the local dashboard, offline member workspace, API endpoints, and exports are free. Optional support is a Stripe coffee link or a Solana tip.',
+          text: 'Every creator has static edge-cached files at /packs/<slug>.txt (raw system prompt), /packs/<slug>.md (universal SKILL.md), and /packs/<slug>.autobot.json (Zoth AutoBot forge blueprint), plus CLI commands `creatorplaybooks pipe <slug>` and `creatorplaybooks forge <slug>` for Claude Code, Hermes, Cursor, Grok, and Zoth AutoBot.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Does CreatorPlaybooks work offline on localhost?',
+        name: 'Is CreatorPlaybooks free and does it work offline?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. Running creatorplaybooks serve or creatorplaybooks desktop starts a zero-dependency loopback server on 127.0.0.1:5185 serving the full UI and JSON API from shared/creators.json with zero external telemetry.',
+          text: 'Yes. All 28 playbooks, static agent packs, API endpoints, exports, and the local loopback server (`creatorplaybooks serve` on 127.0.0.1:5185) are 100% free, unlocked, and run completely offline with zero external trackers.',
         },
       },
     ],
@@ -290,17 +291,22 @@ export function graphLd(nodes) {
 
 export function mentorGraph(creator, origin) {
   const pageUrl = `${origin}/mentors/${creator.id}`;
-  const sameAs = [`https://x.com/${creator.xHandle}`];
+  const sameAs = [];
+  for (const source of creator.sources || []) {
+    if (source.url && /^https?:\/\//.test(source.url) && !sameAs.includes(source.url)) sameAs.push(source.url);
+    if (sameAs.length >= 6) break;
+  }
   for (const product of creator.products || []) {
     if (product.url && /^https?:\/\//.test(product.url) && !sameAs.includes(product.url)) sameAs.push(product.url);
-    if (sameAs.length >= 8) break;
+    if (sameAs.length >= 10) break;
   }
+  const primaryRef = sameAs[0] || pageUrl;
   return graphLd([
     webAppNode(origin),
     {
       '@type': 'ProfilePage',
       url: pageUrl,
-      name: mentorTitle(creator.name, creator.handle),
+      name: mentorTitle(creator.name, creator.domain || creator.handle),
       description: mentorDescription(creator.name, creator.currentFocus || creator.bio),
       dateModified: TEXT_UPDATED,
       mainEntity: { '@id': `${pageUrl}#person` },
@@ -311,12 +317,12 @@ export function mentorGraph(creator, origin) {
       name: creator.name,
       alternateName: creator.handle,
       description: creator.bio,
-      url: `https://x.com/${creator.xHandle}`,
+      url: primaryRef,
       sameAs,
     },
     {
       '@type': 'Article',
-      headline: `${creator.name} public playbook notes`,
+      headline: `${creator.name} — Operational Playbook & AI Agent Framework`,
       description: mentorDescription(creator.name, creator.currentFocus || creator.bio),
       dateModified: TEXT_UPDATED,
       url: pageUrl,

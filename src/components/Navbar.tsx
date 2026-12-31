@@ -11,7 +11,7 @@ export { resolveInitialTab } from '../lib/tabLinks';
 export type { NavTab } from '../lib/tabLinks';
 
 const ITEMS: { id: Tab | 'members' | 'flow'; label: string; icon: React.ReactNode; tooltip: string; href: string }[] = [
-  { id: 'creators', label: 'Builders', icon: <Sparkles size={14} />, tooltip: 'Browse public builder notes', href: '/' },
+  { id: 'creators', label: 'Innovators', icon: <Sparkles size={14} />, tooltip: 'Browse 28 timeless creator playbooks', href: '/' },
   { id: 'flow', label: 'Flow', icon: <Workflow size={14} />, tooltip: 'See how the public notes connect', href: '/flow' },
   { id: 'dashboard', label: 'Dashboard', icon: <TrendingUp size={14} />, tooltip: 'Track consistency & XP', href: '/dashboard' },
   { id: 'members', label: 'Members', icon: <Users size={14} />, tooltip: 'Local builder profile, votes & nominations', href: '/members' },
@@ -91,7 +91,7 @@ export function Navbar({
           </div>
           <span className="brand-text">
             <span className="brand-name">CreatorPlaybooks</span>
-            <span className="brand-tag">v1.2.0 · Neal Frazier Tech</span>
+            <span className="brand-tag">v2.0.0 · Neal Frazier Tech</span>
           </span>
         </a>
 
@@ -163,7 +163,7 @@ export function Navbar({
           </div>
           <span className="brand-text">
             <span className="brand-name">CreatorPlaybooks</span>
-            <span className="brand-tag">v1.2.0 · Neal Frazier Tech</span>
+            <span className="brand-tag">v2.0.0 · Neal Frazier Tech</span>
           </span>
         </a>
 

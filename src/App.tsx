@@ -18,6 +18,7 @@ import { readDirectoryQuery, writeDirectoryQuery } from './lib/directoryQuery';
 import { creatorFromRoute, subscribeRoute } from './lib/routes';
 import { placeFor } from './lib/study';
 import { MENTOR_PLACES } from './lib/places';
+import { buildPipePrompt, buildSkillMarkdown } from '../shared/agentPack.mjs';
 import { resolveInitialTab } from './lib/tabLinks';
 import { isNavTab, type NavTab } from './lib/tabLinks';
 
@@ -404,13 +405,11 @@ function App() {
   };
 
   const copyPlaybookForCreator = (creator: CreatorProfile) => {
-    const text = [`# ${creator.name} Growth Playbook`, '', ...creator.plays.map((p) => [`## ${p.emoji} ${p.title}`, p.description, `Action: ${p.action}`, `Frequency: ${p.frequency}`, ''].flat())].join('\n');
-    navigator.clipboard.writeText(text);
+    navigator.clipboard.writeText(buildSkillMarkdown(creator, site.origin));
   };
 
   const copyAgentPrompt = (creator: CreatorProfile) => {
-    const prompt = `You are a writing assistant using public notes about ${creator.name} (${creator.handle}). CreatorPlaybooks is an independent study by Neal Frazier Tech. ${creator.name} is not affiliated with it and has not reviewed these notes.\n\nBio: ${creator.bio}\nPillars:\n${creator.pillars.map((p) => `- ${p}`).join('\n')}\n\nProducts:\n${creator.products.map((p) => `- ${p.name}: ${p.description} (${p.url})`).join('\n')}\n\nRepeatable plays:\n${creator.plays.map((p) => `${p.emoji} ${p.title}\n- ${p.description}\n- Action: ${p.action}\n- Frequency: ${p.frequency}`).join('\n\n')}\n\nHooks:\n${creator.hooks.join('\n')}\n\nAngles:\n${creator.angles.join('\n')}\n\nTags:\n${creator.tags.join(', ')}\n\nYour job: suggest content ideas, a schedule, and critiques of drafts inspired by the public strategies of ${creator.name}. Do not claim to write in their voice or to speak for them.`;
-    navigator.clipboard.writeText(prompt);
+    navigator.clipboard.writeText(buildPipePrompt(creator, site.origin));
   };
 
   const installAgentFolder = async (creator: CreatorProfile) => {
@@ -479,7 +478,7 @@ function App() {
         {showOnboarding && <OnboardingModal step={onboardingStep} setStep={setOnboardingStep} close={() => setShowOnboarding(false)} setTab={navigateTab} />}
         {modalCreator && (
           <Suspense fallback={<p className="goal-empty">Loading the page.</p>}>
-            <CreatorModal creator={modalCreator} initialPlayId={activePlayId} onOpenPlay={(playId) => openCreatorModal(modalCreator, playId)} onClose={closeCreatorModal} onCopyPlaybook={() => copyPlaybookForCreator(modalCreator)} onCopyAgent={() => copyAgentPrompt(modalCreator)} onInstallAgent={() => installAgentFolder(modalCreator)} />
+            <CreatorModal key={modalCreator.id} creator={modalCreator} initialPlayId={activePlayId} onOpenPlay={(playId) => openCreatorModal(modalCreator, playId)} onClose={closeCreatorModal} onCopyPlaybook={() => copyPlaybookForCreator(modalCreator)} onCopyAgent={() => copyAgentPrompt(modalCreator)} onInstallAgent={() => installAgentFolder(modalCreator)} />
           </Suspense>
         )}
       </main>
@@ -493,22 +492,23 @@ function App() {
               </div>
               <span className="footer-brand-name">CreatorPlaybooks</span>
             </a>
-            <p className="footer-desc">Playbooks from 35 builders who publish in public, from 20 places. Inspired by @buildwithmaya.</p>
-            <p className="footer-desc">CreatorPlaybooks is an independent study by Neal Frazier Tech of public posts and sites. The people listed are not affiliated with it and have not reviewed or endorsed it.</p>
+            <p className="footer-desc">Operational playbooks, mental models, and pipeable AI agent packs from {CREATORS.length} historical and modern innovators. Zero social-media dependencies.</p>
+            <p className="footer-desc">CreatorPlaybooks is an independent study by Neal Frazier Tech of primary writings and published works. The people listed are not affiliated with it and have not endorsed it.</p>
             <div className="footer-social">
               <a href="https://github.com/1nc0gn30/creatorplaybooks" target="_blank" rel="noreferrer">GitHub Repo</a>
               <a href="https://nullai.tech" target="_blank" rel="noreferrer">NullAI Platform</a>
               <a href="https://nealfrazier.tech" target="_blank" rel="noreferrer">Neal Frazier Tech</a>
-              <button type="button" className="footer-social-btn" onClick={() => setShowOriginStory(true)}>Origin story</button>
+              <button type="button" className="footer-social-btn" onClick={() => setShowOriginStory(true)}>Why v2.0</button>
             </div>
           </div>
           <div className="footer-api-col">
-            <strong>Agent-ready API</strong>
-            <p className="footer-hint">Pull any creator playbook as JSON or Markdown. Use it in Hermes, scripts, or local workflows.</p>
+            <strong>Agent-ready API &amp; Packs</strong>
+            <p className="footer-hint">Pipe any creator framework into Claude, Hermes, Cursor, Grok, or Zoth AutoBot via static packs or local CLI.</p>
             <div className="footer-api-links">
-              <a href={`${apiOrigin}/api/creators`} target="_blank" rel="noreferrer">All builders</a>
-              <a href={`${apiOrigin}/api/creator?id=${activeCreator.id}&expand=all`} target="_blank" rel="noreferrer">{activeCreator.name}</a>
-              <a href={`${apiOrigin}/api/export?creator=${activeCreator.id}`} target="_blank" rel="noreferrer">Export JSON</a>
+              <a href={`${apiOrigin}/llms.txt`} target="_blank" rel="noreferrer">llms.txt</a>
+              <a href={`${apiOrigin}/api/pipe?creator=${activeCreator.id}`} target="_blank" rel="noreferrer">Pipe {activeCreator.name}</a>
+              <a href={`${apiOrigin}/packs/${activeCreator.id}.autobot.json`} target="_blank" rel="noreferrer">AutoBot JSON</a>
+              <a href={`${apiOrigin}/api/creators`} target="_blank" rel="noreferrer">All {CREATORS.length} JSON</a>
             </div>
           </div>
           <div className="footer-built">
