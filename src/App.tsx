@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Sparkles, Zap, Wand2, Highlighter, Underline, Italic, Bold } from 'lucide-react';
 import type { BuilderProfile, ContentIdea, CreatorProfile, ScheduledPost, UserProgress, Tab } from './types';
 import { defaultBuilder, defaultProgress, levelFromXp, scoreProgress } from './lib/maya';
@@ -11,6 +12,7 @@ import { OriginStoryModal } from './components/OriginStoryModal';
 import { OnboardingModal } from './components/OnboardingModal';
 import './styles/navbar.css';
 import './styles/theme.css';
+import './styles/studio.css';
 import { fetchMemberMe, saveMemberMe } from './lib/member-api';
 import { site } from './lib/site';
 import { applyDocumentMeta } from './lib/documentMeta';
@@ -33,6 +35,9 @@ const YEAR = new Date().getFullYear();
 const THEME_STORAGE_KEY = 'creatorplaybooks_theme';
 const PROGRESS_STORAGE_KEY = 'creatorplaybooks_progress_v1';
 const SCHEDULE_STORAGE_KEY = 'creatorplaybooks_schedule_v1';
+const PORTRAIT_MODE_KEY = 'creatorplaybooks_portrait_mode_v2';
+const COUNCIL_STORAGE_KEY = 'creatorplaybooks_council_v2';
+const DEFAULT_COUNCIL = ['einstein', 'jobs', 'walter-obrien'];
 
 type ThemeMode = 'light' | 'dark';
 
@@ -171,6 +176,48 @@ function App() {
   const [selectedCadence, setSelectedCadence] = useState<string | null>(initialDirectory.cadence);
   const [activePlayId, setActivePlayId] = useState<string | null>(readPlay);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [portraitMode, setPortraitModeState] = useState<'avatar' | 'real'>(() => {
+    try {
+      const saved = localStorage.getItem(PORTRAIT_MODE_KEY);
+      if (saved === 'real' || saved === 'avatar') return saved;
+    } catch {
+      /* ignore */
+    }
+    return 'avatar';
+  });
+  const [councilIds, setCouncilIdsState] = useState<string[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(COUNCIL_STORAGE_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length > 0) {
+        return saved.filter((id: unknown) => typeof id === 'string' && CREATORS.some((c) => c.id === id));
+      }
+    } catch {
+      /* ignore */
+    }
+    return DEFAULT_COUNCIL;
+  });
+
+  const setPortraitMode = (next: 'avatar' | 'real') => {
+    setPortraitModeState(next);
+    try {
+      localStorage.setItem(PORTRAIT_MODE_KEY, next);
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const setCouncilIds = (next: string[]) => {
+    setCouncilIdsState(next);
+    try {
+      localStorage.setItem(COUNCIL_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const toggleCouncil = (id: string) => {
+    setCouncilIds(councilIds.includes(id) ? councilIds.filter((x) => x !== id) : [...councilIds, id]);
+  };
 
   const apiOrigin = useMemo(() => resolveApiOrigin(), []);
 
@@ -422,6 +469,7 @@ function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className={`app-shell ${showRemix ? 'remix-visible' : ''}`}>
       <Navbar
         tab={tab}
@@ -459,6 +507,14 @@ function App() {
             modalCreatorId={modalCreator?.id || null}
             creatorCount={CREATORS.length}
             onOpenOriginStory={() => setShowOriginStory(true)}
+            theme={theme}
+            portraitMode={portraitMode}
+            setPortraitMode={setPortraitMode}
+            councilIds={councilIds}
+            onToggleCouncil={toggleCouncil}
+            onReorderCouncil={setCouncilIds}
+            onRemoveCouncil={(id) => setCouncilIds(councilIds.filter((x) => x !== id))}
+            onResetCouncil={() => setCouncilIds(DEFAULT_COUNCIL)}
           />
         )}
         {tab !== 'creators' && (
@@ -478,7 +534,7 @@ function App() {
         {showOnboarding && <OnboardingModal step={onboardingStep} setStep={setOnboardingStep} close={() => setShowOnboarding(false)} setTab={navigateTab} />}
         {modalCreator && (
           <Suspense fallback={<p className="goal-empty">Loading the page.</p>}>
-            <CreatorModal key={modalCreator.id} creator={modalCreator} initialPlayId={activePlayId} onOpenPlay={(playId) => openCreatorModal(modalCreator, playId)} onClose={closeCreatorModal} onCopyPlaybook={() => copyPlaybookForCreator(modalCreator)} onCopyAgent={() => copyAgentPrompt(modalCreator)} onInstallAgent={() => installAgentFolder(modalCreator)} />
+            <CreatorModal key={modalCreator.id} creator={modalCreator} initialPlayId={activePlayId} initialPortraitMode={portraitMode} inCouncil={councilIds.includes(modalCreator.id)} onToggleCouncil={toggleCouncil} onOpenPlay={(playId) => openCreatorModal(modalCreator, playId)} onClose={closeCreatorModal} onCopyPlaybook={() => copyPlaybookForCreator(modalCreator)} onCopyAgent={() => copyAgentPrompt(modalCreator)} onInstallAgent={() => installAgentFolder(modalCreator)} />
           </Suspense>
         )}
       </main>
@@ -539,6 +595,7 @@ function App() {
       </div>
       <button type="button" className={`remix-toggle ${showRemix ? 'active' : ''}`} onClick={() => setShowRemix(!showRemix)} title={showRemix ? 'Hide remix bar' : 'Show remix bar'} aria-label={showRemix ? 'Hide reading remix controls' : 'Open reading remix controls'}><Wand2 size={18} /></button>
     </div>
+    </MotionConfig>
   );
 }
 

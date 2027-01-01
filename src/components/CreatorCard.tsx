@@ -35,7 +35,7 @@ export function CreatorCard({
   const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
-  const avatarSrc = `/creators/thumbs/${creator.id}.svg`;
+  const avatarSrc = creator.avatar || `/creators/avatars/${creator.id}.webp`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = cardRef.current;

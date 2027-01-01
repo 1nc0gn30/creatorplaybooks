@@ -95,6 +95,8 @@ test('static agent packs, portraits, and llms.txt are generated for every innova
   assert.ok(!llmsTxt.includes('x.com'));
 
   for (const c of ds.creators) {
+    assert.ok(fs.existsSync(path.join(ROOT, 'dist', 'creators', 'avatars', `${c.id}.webp`)), `Missing Nano Banana avatar for ${c.id}`);
+    assert.ok(fs.existsSync(path.join(ROOT, 'dist', 'creators', 'real', `${c.id}.webp`)), `Missing real portrait for ${c.id}`);
     assert.ok(fs.existsSync(path.join(ROOT, 'dist', 'creators', 'thumbs', `${c.id}.svg`)), `Missing svg portrait for ${c.id}`);
     assert.ok(fs.existsSync(path.join(ROOT, 'dist', 'packs', `${c.id}.md`)), `Missing SKILL.md pack for ${c.id}`);
     assert.ok(fs.existsSync(path.join(ROOT, 'dist', 'packs', `${c.id}.txt`)), `Missing pipe prompt pack for ${c.id}`);

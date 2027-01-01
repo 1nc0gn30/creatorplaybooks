@@ -1,13 +1,30 @@
+import { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
+import NumberFlow, { NumberFlowGroup } from '@number-flow/react';
+import LiquidGlass from 'liquid-glass-react';
+import {
+  Camera,
+  Check,
+  Copy,
+  Search,
+  Sparkles,
+  Tag,
+  Terminal,
+  X,
+} from 'lucide-react';
 import type { CreatorProfile } from '../types';
-import { Check, Copy, Search, SlidersHorizontal, Tag, Terminal, X } from 'lucide-react';
 import { CATEGORIES, CREATORS } from '../lib/creators';
 import { MENTOR_PLACES } from '../lib/places';
 import { site } from '../lib/site';
 import { MentorDirectory } from './MentorDirectory';
 import { HologramDirectory } from './HologramDirectory';
-import { useMemo, useState } from 'react';
+import { HeroDitherField } from './HeroDitherField';
+import { CouncilBuilder } from './CouncilBuilder';
 
 const QUICK_PIPE_IDS = ['einstein', 'jobs', 'walter-obrien', 'feynman', 'carmack', 'munger'];
+const HERO_FEATURED_IDS = ['einstein', 'jobs', 'walter-obrien', 'feynman'];
+const SPRING_LAYOUT = { type: 'spring' as const, stiffness: 320, damping: 34, mass: 0.8 };
+const EASE_QUINT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function HomePage({
   filteredCreators,
@@ -29,6 +46,14 @@ export function HomePage({
   modalCreatorId,
   creatorCount,
   onOpenOriginStory,
+  theme = 'dark',
+  portraitMode = 'avatar',
+  setPortraitMode,
+  councilIds = [],
+  onToggleCouncil,
+  onReorderCouncil,
+  onRemoveCouncil,
+  onResetCouncil,
 }: {
   filteredCreators: CreatorProfile[];
   searchQuery: string;
@@ -49,6 +74,14 @@ export function HomePage({
   modalCreatorId: string | null;
   creatorCount: number;
   onOpenOriginStory?: () => void;
+  theme?: 'light' | 'dark';
+  portraitMode?: 'avatar' | 'real';
+  setPortraitMode?: (m: 'avatar' | 'real') => void;
+  councilIds?: string[];
+  onToggleCouncil?: (id: string) => void;
+  onReorderCouncil?: (nextIds: string[]) => void;
+  onRemoveCouncil?: (id: string) => void;
+  onResetCouncil?: () => void;
 }) {
   const [savedOnly, setSavedOnly] = useState(false);
   const [pipePreviewId, setPipePreviewId] = useState<string>('einstein');
@@ -72,6 +105,17 @@ export function HomePage({
   const displayedCreators = useMemo(
     () => (savedOnly ? filteredCreators.filter((c) => savedIds.includes(c.id)) : filteredCreators),
     [filteredCreators, savedOnly, savedIds],
+  );
+
+  const displayedPlaysCount = useMemo(
+    () => displayedCreators.reduce((sum, c) => sum + c.plays.length, 0),
+    [displayedCreators],
+  );
+
+  const heroFeatured = useMemo(
+    () =>
+      HERO_FEATURED_IDS.map((id) => CREATORS.find((c) => c.id === id)).filter((c): c is CreatorProfile => Boolean(c)),
+    [],
   );
 
   const categoryCounts = useMemo(() => {
@@ -106,127 +150,248 @@ export function HomePage({
     setTimeout(() => setCopiedCmd(false), 1800);
   };
 
-  const placeLine = MENTOR_PLACES.map((p) => p.label).join(', ');
-
   return (
     <div className="home-page">
-      <section className="home-hero">
-        <div className="home-hero-content">
-          <p className="home-kicker">
-            v2.0.0 · {creatorCount} innovators · {totalPlays} plays · zero social-media dependencies
-          </p>
-          <h1 className="home-headline">
-            <span className="home-headline-line">Operational playbooks from history’s sharpest minds — </span>
-            <em>pipeable into any AI agent.</em>
-          </h1>
-          <p className="home-subhead">
-            Mental models, decision heuristics, critique checklists, and primary-source methods distilled from Albert
-            Einstein, Steve Jobs, Walter O’Brien, Richard Feynman, Nikola Tesla, Alan Turing, John Carmack, and 21 more.
-            Pipe any creator pack directly into Claude Code, Hermes, Cursor, Grok, or Zoth AutoBot.
-          </p>
-          <div className="home-hero-actions">
-            <button
-              type="button"
-              className="home-btn home-btn-primary"
-              onClick={() => document.getElementById('directory')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Browse {creatorCount} Innovators
-            </button>
-            <button
-              type="button"
-              className="home-btn home-btn-secondary"
-              onClick={() => document.getElementById('api-section')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Pipe into AI Agent
-            </button>
-            <button
-              type="button"
-              className="home-btn home-btn-secondary"
-              onClick={() => {
-                if (!filteredCreators.length) return;
-                const pick = filteredCreators[Math.floor(Math.random() * filteredCreators.length)];
-                openCreatorModal(pick);
-              }}
-            >
-              Random Mind
-            </button>
-            {onOpenOriginStory && (
-              <button type="button" className="home-btn home-btn-secondary" onClick={onOpenOriginStory}>
-                Why v2.0
+      {/* ── Architectural Hero Stage with Uncommon-Web Ordered Bayer 4x4 Dither + Featured Nano Banana Quad ── */}
+      <section className="studio-hero">
+        <HeroDitherField theme={theme} />
+        <div className="studio-hero-inner">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0, transitionEnd: { transform: 'none' } }}
+            transition={{ duration: 0.34, ease: EASE_QUINT }}
+          >
+            <p className="studio-eyebrow">
+              <span className="studio-eyebrow-rule" aria-hidden="true" />
+              v2.0.0 · {creatorCount} innovators · {totalPlays} plays · zero platform lock-in
+            </p>
+            <h1 className="studio-headline">
+              Operational playbooks from history’s sharpest minds — <em>pipeable into any AI agent.</em>
+            </h1>
+            <p className="studio-subhead">
+              Mental models, decision heuristics, critique checklists, and primary-source methods distilled from Albert
+              Einstein, Steve Jobs, Walter O’Brien, Richard Feynman, Nikola Tesla, Alan Turing, John Carmack, and 21
+              more. Toggle between bespoke studio avatars and real documentary portraits — or drag minds into a
+              sequential AI Agent Council.
+            </p>
+            <div className="studio-cta-row">
+              <motion.button
+                type="button"
+                className="studio-btn-primary"
+                whileTap={{ scale: 0.98 }}
+                onClick={() => document.getElementById('directory')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Explore {creatorCount} Innovators
+              </motion.button>
+
+              {/* Single intentional Liquid Glass set-piece mounted outside overflow:hidden */}
+              <div className="studio-glass-slot">
+                <LiquidGlass
+                  displacementScale={48}
+                  blurAmount={0.09}
+                  saturation={130}
+                  aberrationIntensity={1.5}
+                  elasticity={0.22}
+                  cornerRadius={10}
+                  padding="11px 18px"
+                  mode="standard"
+                  overLight={theme === 'light'}
+                  style={{ position: 'absolute', top: '50%', left: '50%' }}
+                  onClick={() => document.getElementById('api-section')?.scrollIntoView({ behavior: 'smooth' })}
+                >
+                  <span className="studio-glass-cta">
+                    <Terminal size={14} /> Pipe to AI Agent
+                  </span>
+                </LiquidGlass>
+              </div>
+
+              {onOpenOriginStory && (
+                <button type="button" className="studio-btn-ghost" onClick={onOpenOriginStory}>
+                  Why v2.0
+                </button>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Featured 2x2 Nano Banana / Real Portrait Mosaic */}
+          <motion.div
+            className="studio-hero-mosaic"
+            initial={{ opacity: 0, y: 14, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1, transitionEnd: { transform: 'none' } }}
+            transition={{ duration: 0.38, delay: 0.08, ease: EASE_QUINT }}
+          >
+            {heroFeatured.map((c) => {
+              const imgSrc =
+                portraitMode === 'real'
+                  ? c.realPhoto || `/creators/real/${c.id}.webp`
+                  : c.avatar || `/creators/avatars/${c.id}.webp`;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  className="studio-mosaic-cell"
+                  onClick={() => openCreatorModal(c)}
+                  aria-label={`Open ${c.name} operational playbook`}
+                >
+                  <img
+                    src={imgSrc}
+                    alt={`${c.name} ${portraitMode === 'real' ? 'archival photograph' : 'editorial studio avatar'}`}
+                    width={512}
+                    height={512}
+                    decoding="async"
+                  />
+                  <span className="studio-mosaic-scrim">
+                    <span className="studio-mosaic-name">{c.name}</span>
+                    <span className="studio-mosaic-role">{c.domain || c.era}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Architectural 1px Hairline Telemetry Matrix (NumberFlow) ── */}
+      <NumberFlowGroup>
+        <section className="studio-telemetry-strip" aria-label="Catalog metrics">
+          <div className="studio-telemetry-cell">
+            <span className="studio-telemetry-val" aria-label={`${displayedCreators.length} innovators shown`}>
+              <NumberFlow
+                value={displayedCreators.length}
+                transformTiming={{ duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+                spinTiming={{ duration: 600 }}
+                opacityTiming={{ duration: 300, easing: 'ease-out' }}
+              />
+            </span>
+            <span className="studio-telemetry-label">
+              {activeFilterCount > 0 || savedOnly ? `Matching of ${creatorCount} Minds` : 'Timeless Innovators'}
+            </span>
+          </div>
+          <div className="studio-telemetry-cell">
+            <span className="studio-telemetry-val" aria-label={`${displayedPlaysCount} structured plays`}>
+              <NumberFlow
+                value={displayedPlaysCount}
+                transformTiming={{ duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+                spinTiming={{ duration: 600 }}
+                opacityTiming={{ duration: 300, easing: 'ease-out' }}
+              />
+            </span>
+            <span className="studio-telemetry-label">Structured Plays</span>
+          </div>
+          <div className="studio-telemetry-cell">
+            <span className="studio-telemetry-val" aria-label={`${MENTOR_PLACES.length} historical places`}>
+              <NumberFlow
+                value={MENTOR_PLACES.length}
+                transformTiming={{ duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+                spinTiming={{ duration: 600 }}
+                opacityTiming={{ duration: 300, easing: 'ease-out' }}
+              />
+            </span>
+            <span className="studio-telemetry-label">Historical Places</span>
+          </div>
+          <div className="studio-telemetry-cell">
+            <span className="studio-telemetry-val" aria-label={`${councilIds.length} active council minds`}>
+              <NumberFlow
+                value={councilIds.length}
+                transformTiming={{ duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+                spinTiming={{ duration: 600 }}
+                opacityTiming={{ duration: 300, easing: 'ease-out' }}
+              />
+            </span>
+            <span className="studio-telemetry-label">Agent Council Stack</span>
+          </div>
+        </section>
+      </NumberFlowGroup>
+
+      {/* ── Drag-and-Drop Multi-Mind AI Agent Council Builder (dnd-kit) ── */}
+      {onReorderCouncil && onRemoveCouncil && onResetCouncil && (
+        <CouncilBuilder
+          councilIds={councilIds}
+          allCreators={CREATORS}
+          portraitMode={portraitMode}
+          onReorder={onReorderCouncil}
+          onRemove={onRemoveCouncil}
+          onReset={onResetCouncil}
+          onOpenCreator={openCreatorModal}
+        />
+      )}
+
+      {/* ── Innovator Portrait Directory ── */}
+      <section className="studio-directory" id="directory">
+        <div className="studio-dir-head">
+          <div>
+            <p className="studio-eyebrow" style={{ marginBottom: 6 }}>
+              <span className="studio-eyebrow-rule" aria-hidden="true" />
+              Dual-Portrait Archive · Nano Banana Studio &amp; Primary Photographs
+            </p>
+            <h2 className="home-section-title" style={{ textAlign: 'left', margin: 0 }}>
+              The Innovator Directory
+            </h2>
+          </div>
+
+          {setPortraitMode && (
+            <div className="studio-portrait-switch" role="group" aria-label="Portrait display style">
+              <button
+                type="button"
+                className={`studio-portrait-btn ${portraitMode === 'avatar' ? 'is-active' : ''}`}
+                onClick={() => setPortraitMode('avatar')}
+                aria-pressed={portraitMode === 'avatar'}
+              >
+                {portraitMode === 'avatar' && (
+                  <motion.span layoutId="portrait-mode-pill" className="studio-portrait-pill" transition={SPRING_LAYOUT} />
+                )}
+                <Sparkles size={13} /> Studio Avatars
               </button>
+              <button
+                type="button"
+                className={`studio-portrait-btn ${portraitMode === 'real' ? 'is-active' : ''}`}
+                onClick={() => setPortraitMode('real')}
+                aria-pressed={portraitMode === 'real'}
+              >
+                {portraitMode === 'real' && (
+                  <motion.span layoutId="portrait-mode-pill" className="studio-portrait-pill" transition={SPRING_LAYOUT} />
+                )}
+                <Camera size={13} /> Real Photos
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Shared-Element Discipline Tabs (Motion layoutId) */}
+        <div className="studio-discipline-bar" role="tablist" aria-label="Filter by discipline">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!selectedCategory}
+            className={`studio-discipline-tab ${!selectedCategory ? 'is-active' : ''}`}
+            onClick={() => setSelectedCategory(null)}
+          >
+            {!selectedCategory && (
+              <motion.span layoutId="discipline-tab" className="studio-discipline-indicator" transition={SPRING_LAYOUT} />
             )}
-          </div>
-          <div className="home-stats-bar">
-            <div className="home-stat">
-              <span className="home-stat-num">{creatorCount}</span>
-              <span className="home-stat-label">innovators</span>
-            </div>
-            <div className="home-stat-sep" />
-            <div className="home-stat">
-              <span className="home-stat-num">{totalPlays}</span>
-              <span className="home-stat-label">structured plays</span>
-            </div>
-            <div className="home-stat-sep" />
-            <div className="home-stat">
-              <span className="home-stat-num">4</span>
-              <span className="home-stat-label">agent formats</span>
-            </div>
-          </div>
-          <p className="place-sr">{placeLine}</p>
-          <ul className="place-list" aria-hidden="true">
-            {MENTOR_PLACES.slice(0, 8).map((place) => (
-              <li key={place.label}>
-                <strong>{place.label}</strong>
-                <span>{place.who}</span>
-              </li>
-            ))}
-          </ul>
+            All Disciplines <span className="studio-discipline-count">{creatorCount}</span>
+          </button>
+          {CATEGORIES.map((cat) => {
+            const isActive = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`studio-discipline-tab ${isActive ? 'is-active' : ''}`}
+                onClick={() => setSelectedCategory(isActive ? null : cat.id)}
+              >
+                {isActive && (
+                  <motion.span layoutId="discipline-tab" className="studio-discipline-indicator" transition={SPRING_LAYOUT} />
+                )}
+                {cat.label}
+                <span className="studio-discipline-count">{categoryCounts.get(cat.id) ?? 0}</span>
+              </button>
+            );
+          })}
         </div>
-      </section>
 
-      <section className="home-section home-how">
-        <div className="home-section-header">
-          <h2 className="home-section-title">Operational frameworks, not theatrical cosplay.</h2>
-        </div>
-        <div className="home-steps">
-          <div className="home-step">
-            <h3>1. Pick an enduring mind</h3>
-            <p>
-              Filter across First-Principles Science, Computing &amp; Security Systems, Product Craft, and Strategy &amp;
-              Growth. Every entry links back to primary papers, books, or archives.
-            </p>
-          </div>
-          <div className="home-step">
-            <h3>2. Inspect the invariants</h3>
-            <p>
-              Read their documented mental models, decision heuristics, critique checklist, and anti-patterns — distilled
-              so you can stress-test real code, architecture, or copy.
-            </p>
-          </div>
-          <div className="home-step">
-            <h3>3. Pipe into any AI agent</h3>
-            <p>
-              Fetch <code>/packs/&lt;slug&gt;.txt</code> or <code>SKILL.md</code> into Claude, Hermes, Cursor, or Grok —
-              or run <code>creatorplaybooks forge &lt;slug&gt;</code> to register a dedicated advisor in Zoth AutoBot.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="home-credit">
-        <p>
-          Published by <a href="https://nealfrazier.tech">Neal Frazier Tech</a> · Open-access developer &amp; thinking
-          infrastructure on <a href="https://nullai.tech">NullAI Platform</a>. Independent operational study of primary
-          records and published work — zero X/Twitter API scraping, zero paywalls, and not an endorsement by the people
-          studied.
-        </p>
-      </section>
-
-      {/* Directory */}
-      <section className="home-section home-directory" id="directory">
-        <div className="home-section-header">
-          <h2 className="home-section-title">The directory</h2>
-        </div>
         <HologramDirectory creators={filteredCreators} onOpen={openCreatorModal} activeId={modalCreatorId} />
 
         <div className="home-filter-bar">
@@ -246,24 +411,6 @@ export function HomePage({
             )}
           </div>
           <div className="home-filter-group">
-            <div className="home-dropdown">
-              <button type="button" className={`home-filter-chip ${selectedCategory ? 'active' : ''}`}>
-                <SlidersHorizontal size={14} />
-                Discipline
-                {selectedCategory && <span className="home-filter-badge">1</span>}
-              </button>
-              <div className="home-dropdown-menu">
-                <button type="button" className="home-dropdown-item" onClick={() => setSelectedCategory(null)}>
-                  All disciplines <span className="home-dropdown-count">{creatorCount}</span>
-                </button>
-                {CATEGORIES.map((cat) => (
-                  <button type="button" key={cat.id} className="home-dropdown-item" onClick={() => setSelectedCategory(cat.id)}>
-                    {cat.label}
-                    <span className="home-dropdown-count">{categoryCounts.get(cat.id) ?? 0}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
             <div className="home-dropdown">
               <button type="button" className={`home-filter-chip ${selectedTag ? 'active' : ''}`}>
                 <Tag size={14} />
@@ -318,7 +465,7 @@ export function HomePage({
               className={`home-filter-chip ${savedOnly ? 'active' : ''}`}
               onClick={() => setSavedOnly((v) => !v)}
             >
-              Saved Queue ({savedIds.length})
+              Saved ({savedIds.length})
             </button>
             {activeFilterCount > 0 && (
               <button
@@ -341,7 +488,7 @@ export function HomePage({
         {selectedCategory && (
           <div
             className="home-category-hero"
-            style={{ background: `linear-gradient(135deg, ${activeCreator.theme.primary}15, ${activeCreator.theme.accent}15)` }}
+            style={{ background: `linear-gradient(135deg, ${activeCreator.theme.primary}15, ${activeCreator.theme.accent}10)` }}
           >
             <div className="home-category-hero-text">
               <strong>{CATEGORIES.find((c) => c.id === selectedCategory)?.label}</strong>
@@ -358,12 +505,12 @@ export function HomePage({
             <h3>No innovators match</h3>
             <p>
               {savedOnly
-                ? 'Open any playbook to add it to your reading queue, or toggle Saved Queue off.'
+                ? 'Open any playbook to save it to your reading queue, or toggle Saved off.'
                 : 'Clear the search or filters to restore all 28 playbooks.'}
             </p>
             <button
               type="button"
-              className="home-btn home-btn-secondary"
+              className="studio-btn-ghost"
               onClick={() => {
                 setSearchQuery('');
                 setSelectedCategory(null);
@@ -380,6 +527,9 @@ export function HomePage({
           <MentorDirectory
             creators={displayedCreators}
             activeId={modalCreatorId}
+            portraitMode={portraitMode}
+            councilIds={councilIds}
+            onToggleCouncil={onToggleCouncil}
             onOpen={(c) => {
               if (!savedIds.includes(c.id)) toggleSaved(c.id);
               openCreatorModal(c);
@@ -388,7 +538,7 @@ export function HomePage({
         )}
       </section>
 
-      {/* AI Agent Pipe & Zoth AutoBot Section */}
+      {/* ── AI Agent Pipe & Zoth AutoBot Command Stage ── */}
       <section className="home-section home-api" id="api-section">
         <div className="home-api-card">
           <div className="home-api-left">
@@ -415,14 +565,14 @@ export function HomePage({
               })}
             </div>
             <div className="home-api-actions">
-              <button type="button" className="home-btn home-btn-primary" onClick={copyPipeCommand}>
+              <button type="button" className="studio-btn-primary" onClick={copyPipeCommand}>
                 {copiedCmd ? <Check size={14} /> : <Copy size={14} />}
                 {copiedCmd ? 'Copied Pipe Command' : `Copy ${pipeTarget.name} Pipe`}
               </button>
-              <a href={`/packs/${pipeTarget.id}.md`} target="_blank" rel="noreferrer" className="home-btn home-btn-secondary">
+              <a href={`/packs/${pipeTarget.id}.md`} target="_blank" rel="noreferrer" className="studio-btn-ghost">
                 Open SKILL.md
               </a>
-              <a href="/llms.txt" target="_blank" rel="noreferrer" className="home-btn home-btn-secondary">
+              <a href="/llms.txt" target="_blank" rel="noreferrer" className="studio-btn-ghost">
                 <Terminal size={14} /> /llms.txt
               </a>
             </div>

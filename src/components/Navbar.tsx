@@ -1,25 +1,24 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import { Sparkles, TrendingUp, Users, UserCircle, LogIn, LogOut, BookOpen, Workflow, Sun, Moon, Link2 } from 'lucide-react';
 import type { AuthUser } from '../lib/auth-context';
 import type { MemberProfile } from '../lib/member-types';
-import { useState } from 'react';
 import type { Tab } from '../types';
-import { TabButton } from './TabButton';
-
 import { buildTabUrl } from '../lib/tabLinks';
+
 export { resolveInitialTab } from '../lib/tabLinks';
 export type { NavTab } from '../lib/tabLinks';
 
+const SPRING_LAYOUT = { type: 'spring' as const, stiffness: 320, damping: 34, mass: 0.8 };
+
 const ITEMS: { id: Tab | 'members' | 'flow'; label: string; icon: React.ReactNode; tooltip: string; href: string }[] = [
   { id: 'creators', label: 'Innovators', icon: <Sparkles size={14} />, tooltip: 'Browse 28 timeless creator playbooks', href: '/' },
-  { id: 'flow', label: 'Flow', icon: <Workflow size={14} />, tooltip: 'See how the public notes connect', href: '/flow' },
+  { id: 'flow', label: 'Flow', icon: <Workflow size={14} />, tooltip: 'See how frameworks connect', href: '/flow' },
   { id: 'dashboard', label: 'Dashboard', icon: <TrendingUp size={14} />, tooltip: 'Track consistency & XP', href: '/dashboard' },
   { id: 'members', label: 'Members', icon: <Users size={14} />, tooltip: 'Local builder profile, votes & nominations', href: '/members' },
   { id: 'me', label: 'Me', icon: <UserCircle size={14} />, tooltip: 'Customize details & layouts', href: '/me' },
-  { id: 'docs', label: 'Docs', icon: <BookOpen size={14} />, tooltip: 'API & developer reference', href: '/docs' },
+  { id: 'docs', label: 'Docs', icon: <BookOpen size={14} />, tooltip: 'API & AI Agent Pipe reference', href: '/docs' },
 ];
-
-
 
 interface NavbarProps {
   tab: Tab | 'members' | 'flow';
@@ -83,10 +82,10 @@ export function Navbar({
 
   return (
     <header className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
-      {/* Desktop floating pill */}
+      {/* Desktop architectural hairline bar */}
       <nav className="nav-bar" aria-label="Primary">
         <a href="/" className="brand" title="CreatorPlaybooks home">
-          <div className="brand-mark" style={{ overflow: 'hidden' }}>
+          <div className="brand-mark">
             <img src="/brand-mark.webp" alt="CreatorPlaybooks emblem" width={32} height={32} className="origin-brand-img" />
           </div>
           <span className="brand-text">
@@ -96,17 +95,34 @@ export function Navbar({
         </a>
 
         <div className="nav-links">
-          {ITEMS.map((item) => (
-            <TabButton
-              key={item.id}
-              href={item.href}
-              active={tab === item.id}
-              onClick={() => navigate(item.id)}
-              icon={item.icon}
-              label={item.label}
-              tooltip={item.tooltip}
-            />
-          ))}
+          {ITEMS.map((item) => {
+            const isActive = tab === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                className={`tab ${isActive ? 'active' : ''}`}
+                title={item.tooltip}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                  event.preventDefault();
+                  navigate(item.id);
+                }}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    className="nav-tab-pill"
+                    transition={SPRING_LAYOUT}
+                    aria-hidden="true"
+                  />
+                )}
+                {item.icon}
+                <span>{item.label}</span>
+              </a>
+            );
+          })}
         </div>
 
         <div className="nav-actions">
@@ -114,7 +130,7 @@ export function Navbar({
             type="button"
             className="nav-theme-toggle"
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to Editorial Ivory Light Mode' : 'Switch to Obsidian Dark Mode'}
+            aria-label={theme === 'dark' ? 'Switch to Editorial Alabaster Light Mode' : 'Switch to Obsidian Dark Mode'}
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
@@ -158,7 +174,7 @@ export function Navbar({
       {/* Mobile/tablet top bar */}
       <nav className="nav-mobile-bar" aria-label="Primary mobile">
         <a href="/" className="brand" title="CreatorPlaybooks home">
-          <div className="brand-mark" style={{ overflow: 'hidden' }}>
+          <div className="brand-mark">
             <img src="/brand-mark.webp" alt="CreatorPlaybooks emblem" width={32} height={32} className="origin-brand-img" />
           </div>
           <span className="brand-text">
@@ -172,7 +188,7 @@ export function Navbar({
             type="button"
             className="nav-theme-toggle"
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to Editorial Ivory Light Mode' : 'Switch to Obsidian Dark Mode'}
+            aria-label={theme === 'dark' ? 'Switch to Editorial Alabaster Light Mode' : 'Switch to Obsidian Dark Mode'}
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
@@ -232,7 +248,7 @@ export function Navbar({
         <div className="nav-sheet-footer">
           <button type="button" className="nav-sheet-footer-btn" onClick={toggleTheme}>
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            <span>{theme === 'dark' ? 'Editorial Ivory Light Mode' : 'Obsidian Dark Mode'}</span>
+            <span>{theme === 'dark' ? 'Editorial Alabaster Light Mode' : 'Obsidian Dark Mode'}</span>
           </button>
           {user ? (
             <button type="button" className="nav-sheet-footer-btn danger" onClick={logout}>

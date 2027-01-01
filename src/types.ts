@@ -9,6 +9,7 @@ export interface CreatorProfile {
   status: 'verified' | 'active' | 'draft';
   emoji: string;
   avatar: string;
+  realPhoto?: string;
   banner: string;
   followers: number;
   followersStr: string;

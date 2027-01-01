@@ -1,7 +1,7 @@
 {
   "schema": "creatorplaybooks.agent-kit/v2.0",
   "version": "2.0.0",
-  "exportedAt": "2026-12-31T22:24:35.608Z",
+  "exportedAt": "2027-01-01T07:31:05.173Z",
   "source": "https://creatorplaybooks.netlify.app/api/creator?id=kay&expand=all",
   "pipeUrl": "https://creatorplaybooks.netlify.app/packs/kay.txt",
   "skillUrl": "https://creatorplaybooks.netlify.app/packs/kay.md",

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   X,
   Copy,
@@ -11,6 +12,7 @@ import {
   ChevronUp,
   Download,
   Cpu,
+  Plus,
 } from 'lucide-react';
 import type { CreatorProfile } from '../types';
 import { site } from '../lib/site';
@@ -46,6 +48,9 @@ function downloadTextFile(filename: string, content: string, mime = 'text/plain;
 export function CreatorModal({
   creator,
   initialPlayId,
+  initialPortraitMode = 'avatar',
+  inCouncil = false,
+  onToggleCouncil,
   onOpenPlay,
   onClose,
   onCopyPlaybook,
@@ -54,6 +59,9 @@ export function CreatorModal({
 }: {
   creator: CreatorProfile;
   initialPlayId?: string | null;
+  initialPortraitMode?: 'avatar' | 'real';
+  inCouncil?: boolean;
+  onToggleCouncil?: (id: string) => void;
   onOpenPlay: (playId: string) => void;
   onClose: () => void;
   onCopyPlaybook: () => void;
@@ -73,6 +81,7 @@ export function CreatorModal({
   const [expandedPlayId, setExpandedPlayId] = useState<string | null>(initialPlayId || creator.plays[0]?.id || null);
   const [pipeTab, setPipeTab] = useState<'cli' | 'prompt' | 'skill' | 'autobot'>('cli');
   const [swipeTab, setSwipeTab] = useState<'hooks' | 'angles'>('hooks');
+  const [modalPortrait, setModalPortrait] = useState<'avatar' | 'real'>(initialPortraitMode);
   const [imgError, setImgError] = useState(false);
   const [forgeStatus, setForgeStatus] = useState<{ state: 'idle' | 'forging' | 'ok' | 'offline'; msg: string }>({
     state: 'idle',
@@ -138,7 +147,9 @@ export function CreatorModal({
     };
   }, [onClose]);
 
-  const avatarSrc = `/creators/thumbs/${creator.id}.svg`;
+  const avatarSrc = creator.avatar || `/creators/avatars/${creator.id}.webp`;
+  const realSrc = creator.realPhoto || `/creators/real/${creator.id}.webp`;
+  const activePortraitSrc = modalPortrait === 'real' ? realSrc : avatarSrc;
   const place = placeFor(creator, MENTOR_PLACES);
   const verifiedStamp = formatStamp(lastVerified(creator));
 
@@ -197,7 +208,7 @@ export function CreatorModal({
         '--accent': creator.theme.accent,
       } as React.CSSProperties}
     >
-      <div
+      <motion.div
         ref={dialogRef}
         className="creator-modal"
         role="dialog"
@@ -205,46 +216,77 @@ export function CreatorModal({
         aria-labelledby="creator-dialog-title"
         data-mentor={creator.id}
         onClick={(e) => e.stopPropagation()}
+        initial={{ opacity: 0, y: 14, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
         style={{ borderColor: `${creator.theme.primary}44` }}
       >
         <button ref={closeRef} className="modal-close" onClick={onClose} title="Close" aria-label="Close modal">
           <X size={20} />
         </button>
 
-        {/* Architectural Header */}
+        {/* Architectural Header with Dual-Portrait Switcher (Nano Banana Avatar ↔ Real Archival Photo) */}
         <div
           className="creator-modal-hero"
           style={{
-            background: `linear-gradient(135deg, ${creator.theme.primary}26 0%, rgba(11, 13, 20, 0.96) 72%)`,
+            background: `linear-gradient(135deg, ${creator.theme.primary}26 0%, rgba(10, 12, 18, 0.96) 72%)`,
             borderBottom: `1px solid ${creator.theme.primary}33`,
           }}
         >
-          {imgError ? (
-            <div
-              className="creator-modal-avatar"
-              style={{
-                display: 'grid',
-                placeItems: 'center',
-                background: '#10131f',
-                border: `1px solid ${creator.theme.primary}66`,
-                color: '#f8fafc',
-                fontSize: '2rem',
-                fontWeight: 700,
-              }}
-            >
-              {initials}
+          <div className="modal-portrait-stage">
+            {imgError ? (
+              <div
+                className="modal-portrait-main"
+                style={{
+                  display: 'grid',
+                  placeItems: 'center',
+                  background: '#10131f',
+                  border: `1px solid ${creator.theme.primary}66`,
+                  color: '#f8fafc',
+                  fontSize: '2rem',
+                  fontWeight: 700,
+                }}
+              >
+                {initials}
+              </div>
+            ) : (
+              <img
+                src={activePortraitSrc}
+                alt={`${creator.name} ${modalPortrait === 'real' ? 'archival documentary photograph' : 'Nano Banana studio avatar'}`}
+                className="modal-portrait-main"
+                width={108}
+                height={108}
+                decoding="async"
+                onError={() => setImgError(true)}
+              />
+            )}
+            <div className="modal-portrait-toggle" role="group" aria-label="Switch portrait view">
+              <button
+                type="button"
+                className={`modal-portrait-thumb-btn ${modalPortrait === 'avatar' ? 'is-active' : ''}`}
+                onClick={() => {
+                  setImgError(false);
+                  setModalPortrait('avatar');
+                }}
+                title="View Studio Avatar (Nano Banana)"
+                aria-label="View Studio Avatar"
+              >
+                <img src={avatarSrc} alt={`${creator.name} studio avatar thumbnail`} width={48} height={48} />
+              </button>
+              <button
+                type="button"
+                className={`modal-portrait-thumb-btn ${modalPortrait === 'real' ? 'is-active' : ''}`}
+                onClick={() => {
+                  setImgError(false);
+                  setModalPortrait('real');
+                }}
+                title="View Real Documentary Photo"
+                aria-label="View Real Documentary Photo"
+              >
+                <img src={realSrc} alt={`${creator.name} real photo thumbnail`} width={48} height={48} />
+              </button>
             </div>
-          ) : (
-            <img
-              src={avatarSrc}
-              alt={`${creator.name} monogram portrait`}
-              className="creator-modal-avatar"
-              width={90}
-              height={90}
-              decoding="async"
-              onError={() => setImgError(true)}
-            />
-          )}
+          </div>
 
           <div className="creator-modal-hero-info">
             <div className="creator-modal-name-row">
@@ -256,6 +298,18 @@ export function CreatorModal({
             <span className="creator-modal-handle" style={{ color: creator.theme.accent, fontWeight: 600 }}>
               {[creator.era, place].filter(Boolean).join(' · ')}
             </span>
+            {onToggleCouncil && (
+              <div style={{ marginTop: '10px' }}>
+                <button
+                  type="button"
+                  className={`studio-council-add ${inCouncil ? 'is-in' : ''}`}
+                  onClick={() => onToggleCouncil(creator.id)}
+                >
+                  {inCouncil ? <Check size={12} /> : <Plus size={12} />}
+                  {inCouncil ? 'In AI Agent Council' : 'Add to AI Agent Council'}
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
@@ -765,7 +819,7 @@ export function CreatorModal({
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 {
   "schema": "creatorplaybooks.agent-kit/v2.0",
   "version": "2.0.0",
-  "exportedAt": "2026-12-31T22:24:37.655Z",
+  "exportedAt": "2027-01-01T07:31:08.172Z",
   "source": "https://creatorplaybooks.netlify.app/api/creator?id=disney&expand=all",
   "pipeUrl": "https://creatorplaybooks.netlify.app/packs/disney.txt",
   "skillUrl": "https://creatorplaybooks.netlify.app/packs/disney.md",

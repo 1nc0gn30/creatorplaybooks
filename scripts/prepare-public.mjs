@@ -185,10 +185,17 @@ for (const f of fs.readdirSync(packsDir)) {
 }
 
 for (const creator of dataset.creators) {
+  // Preserve curated Nano Banana WebP avatars if present; generate SVG fallback cleanly
   const pSvg = portraitSvg(creator);
   fs.writeFileSync(path.join(thumbsDir, `${creator.id}.svg`), pSvg);
-  const pWebp = await sharp(Buffer.from(pSvg)).resize(144, 144).webp({ quality: 90 }).toBuffer();
-  fs.writeFileSync(path.join(thumbsDir, `${creator.id}.webp`), pWebp);
+  const avatarWebpPath = path.join(root, 'public', 'creators', 'avatars', `${creator.id}.webp`);
+  const thumbWebpPath = path.join(thumbsDir, `${creator.id}.webp`);
+  if (fs.existsSync(avatarWebpPath)) {
+    await sharp(avatarWebpPath).resize(224, 224, { fit: 'cover' }).webp({ quality: 86 }).toFile(thumbWebpPath);
+  } else {
+    const pWebp = await sharp(Buffer.from(pSvg)).resize(144, 144).webp({ quality: 90 }).toBuffer();
+    fs.writeFileSync(thumbWebpPath, pWebp);
+  }
 
   const skillMd = buildSkillMarkdown(creator, origin);
   const pipeTxt = buildPipePrompt(creator, origin);
@@ -200,7 +207,19 @@ for (const creator of dataset.creators) {
   fs.writeFileSync(path.join(packsDir, `${creator.id}.autobot.json`), `${JSON.stringify(autobotJson, null, 2)}\n`);
   fs.writeFileSync(path.join(packsDir, `${creator.id}.json`), `${JSON.stringify(kitJson, null, 2)}\n`);
 
-  const png = await sharp(Buffer.from(ogSvg(creator))).png({ compressionLevel: 9 }).toBuffer();
+  const baseOg = sharp(Buffer.from(ogSvg(creator)));
+  const png = fs.existsSync(avatarWebpPath)
+    ? await baseOg
+        .composite([
+          {
+            input: await sharp(avatarWebpPath).resize(144, 144, { fit: 'cover' }).png().toBuffer(),
+            left: 970,
+            top: 92,
+          },
+        ])
+        .png({ compressionLevel: 9 })
+        .toBuffer()
+    : await baseOg.png({ compressionLevel: 9 }).toBuffer();
   fs.writeFileSync(path.join(ogDir, `${creator.id}.png`), png);
 }
 
