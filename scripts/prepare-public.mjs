@@ -30,10 +30,6 @@ const origin = site.origin.replace(/\/$/, '');
 
 const VIEWS = [
   ['/', 'weekly', '1.0'],
-  ['/flow', 'monthly', '0.5'],
-  ['/dashboard', 'monthly', '0.4'],
-  ['/members', 'monthly', '0.4'],
-  ['/me', 'monthly', '0.3'],
   ['/docs', 'monthly', '0.7'],
   ['/llms.txt', 'weekly', '0.8'],
   ['/mentor-x-share-kit.html', 'monthly', '0.5'],

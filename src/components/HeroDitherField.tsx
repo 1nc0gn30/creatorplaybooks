@@ -92,7 +92,7 @@ export function HeroDitherField({ theme }: { theme: 'light' | 'dark' }) {
   return (
     <canvas
       ref={canvasRef}
-      className="studio-hero-dither"
+      className="hero-dither-canvas"
       aria-hidden="true"
       style={{ imageRendering: 'pixelated' }}
     />

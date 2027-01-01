@@ -2,28 +2,18 @@ import { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import NumberFlow, { NumberFlowGroup } from '@number-flow/react';
 import LiquidGlass from 'liquid-glass-react';
-import {
-  Camera,
-  Check,
-  Copy,
-  Search,
-  Sparkles,
-  Tag,
-  Terminal,
-  X,
-} from 'lucide-react';
+import { Camera, Check, Copy, Search, Sparkles, Terminal, X } from 'lucide-react';
 import type { CreatorProfile } from '../types';
 import { CATEGORIES, CREATORS } from '../lib/creators';
 import { MENTOR_PLACES } from '../lib/places';
 import { site } from '../lib/site';
 import { MentorDirectory } from './MentorDirectory';
-import { HologramDirectory } from './HologramDirectory';
 import { HeroDitherField } from './HeroDitherField';
 import { CouncilBuilder } from './CouncilBuilder';
 
-const QUICK_PIPE_IDS = ['einstein', 'jobs', 'walter-obrien', 'feynman', 'carmack', 'munger'];
 const HERO_FEATURED_IDS = ['einstein', 'jobs', 'walter-obrien', 'feynman'];
-const SPRING_LAYOUT = { type: 'spring' as const, stiffness: 320, damping: 34, mass: 0.8 };
+const QUICK_PIPE_IDS = ['einstein', 'jobs', 'walter-obrien', 'feynman', 'carmack', 'munger'];
+const SPRING = { type: 'spring' as const, stiffness: 320, damping: 34, mass: 0.8 };
 const EASE_QUINT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function HomePage({
@@ -32,24 +22,14 @@ export function HomePage({
   setSearchQuery,
   selectedCategory,
   setSelectedCategory,
-  selectedTag,
-  setSelectedTag,
-  selectedPlace,
-  setSelectedPlace,
-  selectedCadence,
-  setSelectedCadence,
   categories,
-  allTags,
-  openCreatorModal,
-  activeCreator,
+  openCreator,
   totalPlays,
-  modalCreatorId,
   creatorCount,
-  onOpenOriginStory,
-  theme = 'dark',
-  portraitMode = 'avatar',
+  theme,
+  portraitMode,
   setPortraitMode,
-  councilIds = [],
+  councilIds,
   onToggleCouncil,
   onReorderCouncil,
   onRemoveCouncil,
@@ -60,56 +40,29 @@ export function HomePage({
   setSearchQuery: (q: string) => void;
   selectedCategory: string | null;
   setSelectedCategory: (c: string | null) => void;
-  selectedTag: string | null;
-  setSelectedTag: (t: string | null) => void;
-  selectedPlace: string | null;
-  setSelectedPlace: (place: string | null) => void;
-  selectedCadence: string | null;
-  setSelectedCadence: (cadence: string | null) => void;
   categories: [string, number][];
-  allTags: string[];
-  openCreatorModal: (c: CreatorProfile) => void;
-  activeCreator: CreatorProfile;
+  openCreator: (c: CreatorProfile) => void;
   totalPlays: number;
-  modalCreatorId: string | null;
   creatorCount: number;
-  onOpenOriginStory?: () => void;
-  theme?: 'light' | 'dark';
-  portraitMode?: 'avatar' | 'real';
-  setPortraitMode?: (m: 'avatar' | 'real') => void;
-  councilIds?: string[];
-  onToggleCouncil?: (id: string) => void;
-  onReorderCouncil?: (nextIds: string[]) => void;
-  onRemoveCouncil?: (id: string) => void;
-  onResetCouncil?: () => void;
+  theme: 'light' | 'dark';
+  portraitMode: 'avatar' | 'real';
+  setPortraitMode: (m: 'avatar' | 'real') => void;
+  councilIds: string[];
+  onToggleCouncil: (id: string) => void;
+  onReorderCouncil: (nextIds: string[]) => void;
+  onRemoveCouncil: (id: string) => void;
+  onResetCouncil: () => void;
 }) {
-  const [savedOnly, setSavedOnly] = useState(false);
   const [pipePreviewId, setPipePreviewId] = useState<string>('einstein');
-  const [copiedCmd, setCopiedCmd] = useState(false);
-  const [savedIds, setSavedIds] = useState<string[]>(() => {
-    try {
-      return JSON.parse(localStorage.getItem('cp_saved_mentors') || '[]');
-    } catch {
-      return [];
-    }
-  });
+  const [copiedHeroCli, setCopiedHeroCli] = useState(false);
+  const [copiedPipeCmd, setCopiedPipeCmd] = useState(false);
 
-  const toggleSaved = (id: string) => {
-    setSavedIds((prev) => {
-      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      localStorage.setItem('cp_saved_mentors', JSON.stringify(next));
-      return next;
-    });
-  };
-
-  const displayedCreators = useMemo(
-    () => (savedOnly ? filteredCreators.filter((c) => savedIds.includes(c.id)) : filteredCreators),
-    [filteredCreators, savedOnly, savedIds],
-  );
+  const origin = site.origin.replace(/\/$/, '');
+  const heroCliCmd = `curl -sL ${origin}/packs/einstein.txt`;
 
   const displayedPlaysCount = useMemo(
-    () => displayedCreators.reduce((sum, c) => sum + c.plays.length, 0),
-    [displayedCreators],
+    () => filteredCreators.reduce((sum, c) => sum + c.plays.length, 0),
+    [filteredCreators],
   );
 
   const heroFeatured = useMemo(
@@ -124,101 +77,99 @@ export function HomePage({
     return map;
   }, [categories]);
 
-  const activeFilterCount =
-    (selectedCategory ? 1 : 0) +
-    (selectedTag ? 1 : 0) +
-    (selectedPlace ? 1 : 0) +
-    (selectedCadence ? 1 : 0) +
-    (searchQuery ? 1 : 0);
-
-  const cadences = useMemo(
-    () => Array.from(new Set(CREATORS.flatMap((creator) => creator.plays.map((play) => play.frequency)))).sort(),
-    [],
-  );
-
   const pipeTarget = useMemo(
     () => CREATORS.find((c) => c.id === pipePreviewId) || CREATORS[0],
     [pipePreviewId],
   );
 
-  const origin = site.origin.replace(/\/$/, '');
-  const pipeCommand = `curl -sL ${origin}/packs/${pipeTarget.id}.txt`;
-
-  const copyPipeCommand = () => {
-    navigator.clipboard.writeText(pipeCommand);
-    setCopiedCmd(true);
-    setTimeout(() => setCopiedCmd(false), 1800);
+  const copyText = (text: string, which: 'hero' | 'pipe') => {
+    navigator.clipboard.writeText(text);
+    if (which === 'hero') {
+      setCopiedHeroCli(true);
+      setTimeout(() => setCopiedHeroCli(false), 1800);
+    } else {
+      setCopiedPipeCmd(true);
+      setTimeout(() => setCopiedPipeCmd(false), 1800);
+    }
   };
 
   return (
-    <div className="home-page">
-      {/* ── Architectural Hero Stage with Uncommon-Web Ordered Bayer 4x4 Dither + Featured Nano Banana Quad ── */}
-      <section className="studio-hero">
+    <div>
+      {/* ── Hero Stage: Ordered Bayer 4x4 Dither + Balanced Copy + 2x2 Portrait Mosaic ── */}
+      <section className="hero-stage">
         <HeroDitherField theme={theme} />
-        <div className="studio-hero-inner">
+        <div className="hero-grid">
           <motion.div
+            className="hero-copy"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0, transitionEnd: { transform: 'none' } }}
-            transition={{ duration: 0.34, ease: EASE_QUINT }}
+            transition={{ duration: 0.32, ease: EASE_QUINT }}
           >
-            <p className="studio-eyebrow">
-              <span className="studio-eyebrow-rule" aria-hidden="true" />
-              v2.0.0 · {creatorCount} innovators · {totalPlays} plays · zero platform lock-in
+            <p className="eyebrow">
+              <span className="eyebrow-line" aria-hidden="true" />
+              Open Access · No Sign-In · {creatorCount} Innovators · {totalPlays} Plays
             </p>
-            <h1 className="studio-headline">
+            <h1 className="hero-title">
               Operational playbooks from history’s sharpest minds — <em>pipeable into any AI agent.</em>
             </h1>
-            <p className="studio-subhead">
-              Mental models, decision heuristics, critique checklists, and primary-source methods distilled from Albert
-              Einstein, Steve Jobs, Walter O’Brien, Richard Feynman, Nikola Tesla, Alan Turing, John Carmack, and 21
-              more. Toggle between bespoke studio avatars and real documentary portraits — or drag minds into a
-              sequential AI Agent Council.
+            <p className="hero-lead">
+              Primary-source articles, mental models, decision heuristics, and critique checklists distilled from Albert
+              Einstein, Steve Jobs, Walter O’Brien, Richard Feynman, Nikola Tesla, Alan Turing, and 22 more. Built for
+              humans and AI agents alike with zero login walls.
             </p>
-            <div className="studio-cta-row">
-              <motion.button
+
+            <div className="hero-actions">
+              <button
                 type="button"
-                className="studio-btn-primary"
-                whileTap={{ scale: 0.98 }}
+                className="btn-primary"
                 onClick={() => document.getElementById('directory')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Explore {creatorCount} Innovators
-              </motion.button>
+              </button>
 
-              {/* Single intentional Liquid Glass set-piece mounted outside overflow:hidden */}
-              <div className="studio-glass-slot">
+              <div className="glass-cta-slot">
                 <LiquidGlass
-                  displacementScale={48}
-                  blurAmount={0.09}
-                  saturation={130}
-                  aberrationIntensity={1.5}
-                  elasticity={0.22}
-                  cornerRadius={10}
-                  padding="11px 18px"
+                  displacementScale={44}
+                  blurAmount={0.08}
+                  saturation={128}
+                  aberrationIntensity={1.4}
+                  elasticity={0.2}
+                  cornerRadius={9}
+                  padding="10px 16px"
                   mode="standard"
                   overLight={theme === 'light'}
                   style={{ position: 'absolute', top: '50%', left: '50%' }}
-                  onClick={() => document.getElementById('api-section')?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => document.getElementById('pipe-workbench')?.scrollIntoView({ behavior: 'smooth' })}
                 >
-                  <span className="studio-glass-cta">
+                  <span className="glass-cta-label">
                     <Terminal size={14} /> Pipe to AI Agent
                   </span>
                 </LiquidGlass>
               </div>
 
-              {onOpenOriginStory && (
-                <button type="button" className="studio-btn-ghost" onClick={onOpenOriginStory}>
-                  Why v2.0
-                </button>
-              )}
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => document.getElementById('council')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Agent Council ({councilIds.length})
+              </button>
+            </div>
+
+            <div className="hero-cli-bar">
+              <code>{heroCliCmd}</code>
+              <button type="button" className="hero-cli-copy" onClick={() => copyText(heroCliCmd, 'hero')}>
+                {copiedHeroCli ? <Check size={12} /> : <Copy size={12} />}
+                <span>{copiedHeroCli ? 'Copied' : 'Copy'}</span>
+              </button>
             </div>
           </motion.div>
 
-          {/* Featured 2x2 Nano Banana / Real Portrait Mosaic */}
           <motion.div
-            className="studio-hero-mosaic"
-            initial={{ opacity: 0, y: 14, scale: 0.985 }}
+            className="hero-mosaic"
+            initial={{ opacity: 0, y: 12, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1, transitionEnd: { transform: 'none' } }}
-            transition={{ duration: 0.38, delay: 0.08, ease: EASE_QUINT }}
+            transition={{ duration: 0.36, delay: 0.06, ease: EASE_QUINT }}
           >
             {heroFeatured.map((c) => {
               const imgSrc =
@@ -229,9 +180,9 @@ export function HomePage({
                 <button
                   key={c.id}
                   type="button"
-                  className="studio-mosaic-cell"
-                  onClick={() => openCreatorModal(c)}
-                  aria-label={`Open ${c.name} operational playbook`}
+                  className="mosaic-tile"
+                  onClick={() => openCreator(c)}
+                  aria-label={`Read ${c.name} profile and playbook`}
                 >
                   <img
                     src={imgSrc}
@@ -240,9 +191,9 @@ export function HomePage({
                     height={512}
                     decoding="async"
                   />
-                  <span className="studio-mosaic-scrim">
-                    <span className="studio-mosaic-name">{c.name}</span>
-                    <span className="studio-mosaic-role">{c.domain || c.era}</span>
+                  <span className="mosaic-caption">
+                    <span className="mosaic-name">{c.name}</span>
+                    <span className="mosaic-domain">{c.domain || c.era}</span>
                   </span>
                 </button>
               );
@@ -251,304 +202,215 @@ export function HomePage({
         </div>
       </section>
 
-      {/* ── Architectural 1px Hairline Telemetry Matrix (NumberFlow) ── */}
+      {/* ── Hairline Telemetry Strip (NumberFlow) ── */}
       <NumberFlowGroup>
-        <section className="studio-telemetry-strip" aria-label="Catalog metrics">
-          <div className="studio-telemetry-cell">
-            <span className="studio-telemetry-val" aria-label={`${displayedCreators.length} innovators shown`}>
-              <NumberFlow
-                value={displayedCreators.length}
-                transformTiming={{ duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
-                spinTiming={{ duration: 600 }}
-                opacityTiming={{ duration: 300, easing: 'ease-out' }}
-              />
-            </span>
-            <span className="studio-telemetry-label">
-              {activeFilterCount > 0 || savedOnly ? `Matching of ${creatorCount} Minds` : 'Timeless Innovators'}
-            </span>
-          </div>
-          <div className="studio-telemetry-cell">
-            <span className="studio-telemetry-val" aria-label={`${displayedPlaysCount} structured plays`}>
-              <NumberFlow
-                value={displayedPlaysCount}
-                transformTiming={{ duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
-                spinTiming={{ duration: 600 }}
-                opacityTiming={{ duration: 300, easing: 'ease-out' }}
-              />
-            </span>
-            <span className="studio-telemetry-label">Structured Plays</span>
-          </div>
-          <div className="studio-telemetry-cell">
-            <span className="studio-telemetry-val" aria-label={`${MENTOR_PLACES.length} historical places`}>
-              <NumberFlow
-                value={MENTOR_PLACES.length}
-                transformTiming={{ duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
-                spinTiming={{ duration: 600 }}
-                opacityTiming={{ duration: 300, easing: 'ease-out' }}
-              />
-            </span>
-            <span className="studio-telemetry-label">Historical Places</span>
-          </div>
-          <div className="studio-telemetry-cell">
-            <span className="studio-telemetry-val" aria-label={`${councilIds.length} active council minds`}>
-              <NumberFlow
-                value={councilIds.length}
-                transformTiming={{ duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
-                spinTiming={{ duration: 600 }}
-                opacityTiming={{ duration: 300, easing: 'ease-out' }}
-              />
-            </span>
-            <span className="studio-telemetry-label">Agent Council Stack</span>
+        <section className="telemetry-band" aria-label="Catalog statistics">
+          <div className="telemetry-grid">
+            <div className="telemetry-cell">
+              <span className="telemetry-num" aria-label={`${filteredCreators.length} innovators`}>
+                <NumberFlow
+                  value={filteredCreators.length}
+                  transformTiming={{ duration: 550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+                  spinTiming={{ duration: 550 }}
+                  opacityTiming={{ duration: 280, easing: 'ease-out' }}
+                />
+              </span>
+              <span className="telemetry-label">
+                {selectedCategory || searchQuery ? `Matching of ${creatorCount}` : 'Timeless Innovators'}
+              </span>
+            </div>
+            <div className="telemetry-cell">
+              <span className="telemetry-num" aria-label={`${displayedPlaysCount} structured plays`}>
+                <NumberFlow
+                  value={displayedPlaysCount}
+                  transformTiming={{ duration: 550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+                  spinTiming={{ duration: 550 }}
+                  opacityTiming={{ duration: 280, easing: 'ease-out' }}
+                />
+              </span>
+              <span className="telemetry-label">Structured Plays</span>
+            </div>
+            <div className="telemetry-cell">
+              <span className="telemetry-num" aria-label={`${MENTOR_PLACES.length} historical places`}>
+                <NumberFlow
+                  value={MENTOR_PLACES.length}
+                  transformTiming={{ duration: 550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+                  spinTiming={{ duration: 550 }}
+                  opacityTiming={{ duration: 280, easing: 'ease-out' }}
+                />
+              </span>
+              <span className="telemetry-label">Historical Places</span>
+            </div>
+            <div className="telemetry-cell">
+              <span className="telemetry-num" aria-label={`${councilIds.length} active council stages`}>
+                <NumberFlow
+                  value={councilIds.length}
+                  transformTiming={{ duration: 550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+                  spinTiming={{ duration: 550 }}
+                  opacityTiming={{ duration: 280, easing: 'ease-out' }}
+                />
+              </span>
+              <span className="telemetry-label">Council Stages</span>
+            </div>
           </div>
         </section>
       </NumberFlowGroup>
 
-      {/* ── Drag-and-Drop Multi-Mind AI Agent Council Builder (dnd-kit) ── */}
-      {onReorderCouncil && onRemoveCouncil && onResetCouncil && (
-        <CouncilBuilder
-          councilIds={councilIds}
-          allCreators={CREATORS}
-          portraitMode={portraitMode}
-          onReorder={onReorderCouncil}
-          onRemove={onRemoveCouncil}
-          onReset={onResetCouncil}
-          onOpenCreator={openCreatorModal}
-        />
-      )}
-
-      {/* ── Innovator Portrait Directory ── */}
-      <section className="studio-directory" id="directory">
-        <div className="studio-dir-head">
+      {/* ── 28-Innovator Dual-Portrait Directory ── */}
+      <section className="directory-section" id="directory">
+        <div className="section-header-row">
           <div>
-            <p className="studio-eyebrow" style={{ marginBottom: 6 }}>
-              <span className="studio-eyebrow-rule" aria-hidden="true" />
-              Dual-Portrait Archive · Nano Banana Studio &amp; Primary Photographs
+            <p className="eyebrow" style={{ marginBottom: 6 }}>
+              <span className="eyebrow-line" aria-hidden="true" />
+              Editorial Articles · Playbooks · Pipeable Agent Packs
             </p>
-            <h2 className="home-section-title" style={{ textAlign: 'left', margin: 0 }}>
-              The Innovator Directory
-            </h2>
+            <h2 className="section-heading">All {creatorCount} Innovators</h2>
           </div>
 
-          {setPortraitMode && (
-            <div className="studio-portrait-switch" role="group" aria-label="Portrait display style">
-              <button
-                type="button"
-                className={`studio-portrait-btn ${portraitMode === 'avatar' ? 'is-active' : ''}`}
-                onClick={() => setPortraitMode('avatar')}
-                aria-pressed={portraitMode === 'avatar'}
-              >
-                {portraitMode === 'avatar' && (
-                  <motion.span layoutId="portrait-mode-pill" className="studio-portrait-pill" transition={SPRING_LAYOUT} />
-                )}
-                <Sparkles size={13} /> Studio Avatars
-              </button>
-              <button
-                type="button"
-                className={`studio-portrait-btn ${portraitMode === 'real' ? 'is-active' : ''}`}
-                onClick={() => setPortraitMode('real')}
-                aria-pressed={portraitMode === 'real'}
-              >
-                {portraitMode === 'real' && (
-                  <motion.span layoutId="portrait-mode-pill" className="studio-portrait-pill" transition={SPRING_LAYOUT} />
-                )}
-                <Camera size={13} /> Real Photos
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Shared-Element Discipline Tabs (Motion layoutId) */}
-        <div className="studio-discipline-bar" role="tablist" aria-label="Filter by discipline">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={!selectedCategory}
-            className={`studio-discipline-tab ${!selectedCategory ? 'is-active' : ''}`}
-            onClick={() => setSelectedCategory(null)}
-          >
-            {!selectedCategory && (
-              <motion.span layoutId="discipline-tab" className="studio-discipline-indicator" transition={SPRING_LAYOUT} />
-            )}
-            All Disciplines <span className="studio-discipline-count">{creatorCount}</span>
-          </button>
-          {CATEGORIES.map((cat) => {
-            const isActive = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`studio-discipline-tab ${isActive ? 'is-active' : ''}`}
-                onClick={() => setSelectedCategory(isActive ? null : cat.id)}
-              >
-                {isActive && (
-                  <motion.span layoutId="discipline-tab" className="studio-discipline-indicator" transition={SPRING_LAYOUT} />
-                )}
-                {cat.label}
-                <span className="studio-discipline-count">{categoryCounts.get(cat.id) ?? 0}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <HologramDirectory creators={filteredCreators} onOpen={openCreatorModal} activeId={modalCreatorId} />
-
-        <div className="home-filter-bar">
-          <div className="home-search">
-            <Search size={16} />
-            <input
-              type="text"
-              placeholder="Search Einstein, Jobs, Walter O'Brien, domain, or play"
-              aria-label="Search innovators"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            {searchQuery && (
-              <button type="button" className="home-search-clear" onClick={() => setSearchQuery('')} aria-label="Clear search">
-                <X size={14} />
-              </button>
-            )}
-          </div>
-          <div className="home-filter-group">
-            <div className="home-dropdown">
-              <button type="button" className={`home-filter-chip ${selectedTag ? 'active' : ''}`}>
-                <Tag size={14} />
-                Tag
-                {selectedTag && <span className="home-filter-badge">1</span>}
-              </button>
-              <div className="home-dropdown-menu">
-                <button type="button" className="home-dropdown-item" onClick={() => setSelectedTag(null)}>
-                  All tags <span className="home-dropdown-count">{allTags.length}</span>
-                </button>
-                {allTags.slice(0, 18).map((t) => (
-                  <button type="button" key={t} className="home-dropdown-item" onClick={() => setSelectedTag(t)}>
-                    #{t}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="home-dropdown">
-              <button type="button" className={`home-filter-chip ${selectedPlace ? 'active' : ''}`}>
-                Place
-                {selectedPlace && <span className="home-filter-badge">1</span>}
-              </button>
-              <div className="home-dropdown-menu">
-                <button type="button" className="home-dropdown-item" onClick={() => setSelectedPlace(null)}>
-                  Any place
-                </button>
-                {MENTOR_PLACES.map((place) => (
-                  <button type="button" key={place.label} className="home-dropdown-item" onClick={() => setSelectedPlace(place.label)}>
-                    {place.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="home-dropdown">
-              <button type="button" className={`home-filter-chip ${selectedCadence ? 'active' : ''}`}>
-                Cadence
-                {selectedCadence && <span className="home-filter-badge">1</span>}
-              </button>
-              <div className="home-dropdown-menu">
-                <button type="button" className="home-dropdown-item" onClick={() => setSelectedCadence(null)}>
-                  Any cadence
-                </button>
-                {cadences.map((cadence) => (
-                  <button type="button" key={cadence} className="home-dropdown-item" onClick={() => setSelectedCadence(cadence)}>
-                    {cadence}
-                  </button>
-                ))}
-              </div>
-            </div>
+          <div className="portrait-toggle" role="group" aria-label="Portrait view mode">
             <button
               type="button"
-              className={`home-filter-chip ${savedOnly ? 'active' : ''}`}
-              onClick={() => setSavedOnly((v) => !v)}
+              className={`portrait-toggle-btn ${portraitMode === 'avatar' ? 'is-active' : ''}`}
+              onClick={() => setPortraitMode('avatar')}
+              aria-pressed={portraitMode === 'avatar'}
             >
-              Saved ({savedIds.length})
+              {portraitMode === 'avatar' && (
+                <motion.span layoutId="portrait-toggle-pill" className="portrait-toggle-pill" transition={SPRING} />
+              )}
+              <Sparkles size={13} /> Studio Avatars
             </button>
-            {activeFilterCount > 0 && (
+            <button
+              type="button"
+              className={`portrait-toggle-btn ${portraitMode === 'real' ? 'is-active' : ''}`}
+              onClick={() => setPortraitMode('real')}
+              aria-pressed={portraitMode === 'real'}
+            >
+              {portraitMode === 'real' && (
+                <motion.span layoutId="portrait-toggle-pill" className="portrait-toggle-pill" transition={SPRING} />
+              )}
+              <Camera size={13} /> Real Photos
+            </button>
+          </div>
+        </div>
+
+        <div className="directory-controls">
+          <div className="search-row">
+            <div className="search-box">
+              <Search size={16} aria-hidden="true" />
+              <input
+                type="text"
+                placeholder="Search Einstein, Jobs, Walter O'Brien, domain, mental model, or play..."
+                aria-label="Search innovators"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              {searchQuery && (
+                <button type="button" className="search-clear" onClick={() => setSearchQuery('')} aria-label="Clear search">
+                  <X size={15} />
+                </button>
+              )}
+            </div>
+            {(searchQuery || selectedCategory) && (
               <button
                 type="button"
-                className="home-filter-chip reset"
+                className="btn-secondary"
                 onClick={() => {
                   setSearchQuery('');
                   setSelectedCategory(null);
-                  setSelectedTag(null);
-                  setSelectedPlace(null);
-                  setSelectedCadence(null);
                 }}
               >
-                Reset
+                Clear filters
               </button>
             )}
           </div>
-        </div>
 
-        {selectedCategory && (
-          <div
-            className="home-category-hero"
-            style={{ background: `linear-gradient(135deg, ${activeCreator.theme.primary}15, ${activeCreator.theme.accent}10)` }}
-          >
-            <div className="home-category-hero-text">
-              <strong>{CATEGORIES.find((c) => c.id === selectedCategory)?.label}</strong>
-              <span>{CATEGORIES.find((c) => c.id === selectedCategory)?.description}</span>
-            </div>
-            <button type="button" onClick={() => setSelectedCategory(null)} aria-label="Clear discipline">
-              <X size={14} />
-            </button>
-          </div>
-        )}
-
-        {displayedCreators.length === 0 ? (
-          <div className="home-empty">
-            <h3>No innovators match</h3>
-            <p>
-              {savedOnly
-                ? 'Open any playbook to save it to your reading queue, or toggle Saved off.'
-                : 'Clear the search or filters to restore all 28 playbooks.'}
-            </p>
+          <div className="discipline-tabs" role="tablist" aria-label="Filter by discipline">
             <button
               type="button"
-              className="studio-btn-ghost"
+              role="tab"
+              aria-selected={!selectedCategory}
+              className={`discipline-tab ${!selectedCategory ? 'is-active' : ''}`}
+              onClick={() => setSelectedCategory(null)}
+            >
+              {!selectedCategory && (
+                <motion.span layoutId="discipline-tab-pill" className="discipline-tab-pill" transition={SPRING} />
+              )}
+              <span>All Disciplines</span>
+              <span className="discipline-count">{creatorCount}</span>
+            </button>
+            {CATEGORIES.map((cat) => {
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={`discipline-tab ${active ? 'is-active' : ''}`}
+                  onClick={() => setSelectedCategory(active ? null : cat.id)}
+                >
+                  {active && (
+                    <motion.span layoutId="discipline-tab-pill" className="discipline-tab-pill" transition={SPRING} />
+                  )}
+                  <span>{cat.label}</span>
+                  <span className="discipline-count">{categoryCounts.get(cat.id) ?? 0}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {filteredCreators.length === 0 ? (
+          <div className="empty-state">
+            <h3>No innovators match</h3>
+            <p>Clear your search or switch discipline tabs to view all {creatorCount} innovators.</p>
+            <button
+              type="button"
+              className="btn-secondary"
               onClick={() => {
                 setSearchQuery('');
                 setSelectedCategory(null);
-                setSelectedTag(null);
-                setSelectedPlace(null);
-                setSelectedCadence(null);
-                setSavedOnly(false);
               }}
             >
-              Clear filters
+              Reset directory
             </button>
           </div>
         ) : (
           <MentorDirectory
-            creators={displayedCreators}
-            activeId={modalCreatorId}
+            creators={filteredCreators}
             portraitMode={portraitMode}
             councilIds={councilIds}
             onToggleCouncil={onToggleCouncil}
-            onOpen={(c) => {
-              if (!savedIds.includes(c.id)) toggleSaved(c.id);
-              openCreatorModal(c);
-            }}
+            onOpen={openCreator}
           />
         )}
       </section>
 
-      {/* ── AI Agent Pipe & Zoth AutoBot Command Stage ── */}
-      <section className="home-section home-api" id="api-section">
-        <div className="home-api-card">
-          <div className="home-api-left">
-            <h2 className="home-section-title">Pipe any mind into any AI agent.</h2>
-            <p className="home-section-subtitle">
-              Every innovator ships as an edge-cached <code>SKILL.md</code>, a raw pipeable prompt (<code>.txt</code>),
-              a structured JSON kit, and a native Zoth AutoBot blueprint. Works offline via{' '}
-              <code>creatorplaybooks pipe</code> or over HTTPS via <code>/llms.txt</code>.
+      {/* ── Spacious Drag-and-Drop AI Agent Council Pipeline (dnd-kit) ── */}
+      <CouncilBuilder
+        councilIds={councilIds}
+        allCreators={CREATORS}
+        portraitMode={portraitMode}
+        onReorder={onReorderCouncil}
+        onRemove={onRemoveCouncil}
+        onReset={onResetCouncil}
+        onOpenCreator={openCreator}
+      />
+
+      {/* ── Agent Pipe & Zoth AutoBot Quick Workbench ── */}
+      <section className="pipe-band" id="pipe-workbench" aria-label="Pipe into any AI agent">
+        <div className="pipe-grid">
+          <div className="pipe-left">
+            <p className="eyebrow" style={{ marginBottom: 0 }}>
+              <span className="eyebrow-line" aria-hidden="true" />
+              Zero Auth · Static CDN Packs &amp; Zoth AutoBot
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', margin: '14px 0 18px' }}>
+            <h2 className="section-heading">Pipe any mind into any AI agent.</h2>
+            <p style={{ margin: 0, color: 'var(--ink-2)', fontSize: '0.94rem', lineHeight: 1.6 }}>
+              Every innovator compiles to edge-cached plain text (<code>.txt</code>), portable <code>SKILL.md</code>,
+              structured JSON, and a native Zoth AutoBot forge blueprint. No API keys, no accounts, no platform traps.
+            </p>
+            <div className="pipe-selector">
               {QUICK_PIPE_IDS.map((id) => {
                 const c = CREATORS.find((x) => x.id === id);
                 if (!c) return null;
@@ -556,7 +418,7 @@ export function HomePage({
                   <button
                     key={id}
                     type="button"
-                    className={`home-filter-chip ${pipePreviewId === id ? 'active' : ''}`}
+                    className={`pipe-pill ${pipePreviewId === id ? 'is-active' : ''}`}
                     onClick={() => setPipePreviewId(id)}
                   >
                     {c.name}
@@ -564,32 +426,38 @@ export function HomePage({
                 );
               })}
             </div>
-            <div className="home-api-actions">
-              <button type="button" className="studio-btn-primary" onClick={copyPipeCommand}>
-                {copiedCmd ? <Check size={14} /> : <Copy size={14} />}
-                {copiedCmd ? 'Copied Pipe Command' : `Copy ${pipeTarget.name} Pipe`}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '4px' }}>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => copyText(`curl -sL ${origin}/packs/${pipeTarget.id}.txt`, 'pipe')}
+              >
+                {copiedPipeCmd ? <Check size={14} /> : <Copy size={14} />}
+                <span>{copiedPipeCmd ? 'Copied Pipe Command' : `Copy ${pipeTarget.name} Pipe`}</span>
               </button>
-              <a href={`/packs/${pipeTarget.id}.md`} target="_blank" rel="noreferrer" className="studio-btn-ghost">
+              <a href={`/packs/${pipeTarget.id}.md`} target="_blank" rel="noreferrer" className="btn-secondary">
                 Open SKILL.md
               </a>
-              <a href="/llms.txt" target="_blank" rel="noreferrer" className="studio-btn-ghost">
+              <a href="/llms.txt" target="_blank" rel="noreferrer" className="btn-secondary">
                 <Terminal size={14} /> /llms.txt
               </a>
             </div>
           </div>
-          <div className="home-api-code">
+
+          <div className="pipe-right">
             <pre>
-              <code>{`# Pipe ${pipeTarget.name}'s framework into any AI agent
+              <code>{`# Pipe ${pipeTarget.name}'s framework directly into Claude, Codex, Hermes, or Grok
 curl -sL ${origin}/packs/${pipeTarget.id}.txt
 
-# Local ZothOS CLI pipe -> Claude / Hermes / Grok
+# Local ZothOS CLI pipe
 creatorplaybooks pipe ${pipeTarget.id}
+creatorplaybooks pipe ${pipeTarget.id} --format skill > SKILL.md
 
-# Forge specialist advisor bot in Zoth AutoBot (:8192)
+# Forge specialist advisor bot into Zoth AutoBot (:8192 -> Bot OS :8190)
 creatorplaybooks forge ${pipeTarget.id}
 
-# Edge JSON API & AutoBot Blueprint
-GET /api/pipe?creator=${pipeTarget.id}&format=autobot`}</code>
+# JSON & AutoBot API
+GET ${origin}/api/pipe?creator=${pipeTarget.id}&format=autobot`}</code>
             </pre>
           </div>
         </div>

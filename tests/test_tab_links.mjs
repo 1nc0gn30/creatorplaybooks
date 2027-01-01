@@ -12,16 +12,22 @@ const NAVBAR = fs.readFileSync(path.join(ROOT, 'src/components/Navbar.tsx'), 'ut
 const APP = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
 const TABLINKS = fs.readFileSync(path.join(ROOT, 'src/lib/tabLinks.ts'), 'utf8');
 
-test('navbar exposes a shareable tab-link copy control on desktop and mobile', () => {
-  assert.ok(NAVBAR.includes("aria-label=\"Copy shareable link to this tab\""));
+test('navbar exposes a shareable tab-link copy control and zero sign-in/sign-up walls', () => {
+  assert.ok(NAVBAR.includes('aria-label="Copy shareable link to this tab"'));
   assert.match(NAVBAR, /copyTabLink/);
-  // present in both the desktop pill bar and the mobile top bar
-  assert.ok((NAVBAR.match(/Copy shareable link to this tab/g) || []).length >= 2);
+  const lower = NAVBAR.toLowerCase();
+  assert.ok(!lower.includes('sign in'), 'Navbar must not include Sign in controls');
+  assert.ok(!lower.includes('sign up'), 'Navbar must not include Sign up controls');
+  assert.ok(!lower.includes('builder hub'), 'Navbar must not include Builder Hub member wall');
+  assert.ok(!lower.includes('useauth'), 'Navbar must not depend on auth context');
 });
 
-test('tabLinks module allowlists every nav tab and nothing else', () => {
-  for (const t of ['creators', 'flow', 'dashboard', 'members', 'me', 'docs']) {
+test('tabLinks module allowlists open-access nav tabs only', () => {
+  for (const t of ['creators', 'docs']) {
     assert.ok(TABLINKS.includes(`'${t}'`), `missing tab ${t}`);
+  }
+  for (const removed of ['flow', 'dashboard', 'members', 'me']) {
+    assert.ok(!TABLINKS.includes(`'${removed}'`), `legacy tab ${removed} should be removed`);
   }
   assert.ok(TABLINKS.includes('function resolveInitialTab'));
   assert.ok(TABLINKS.includes('function buildTabUrl'));
@@ -29,7 +35,7 @@ test('tabLinks module allowlists every nav tab and nothing else', () => {
 
 test('app boots the tab from ?tab= (one-shot, allowlisted)', () => {
   assert.ok(APP.includes("resolveInitialTab(window.location.search) ?? 'creators'"));
-  assert.ok(APP.includes("import { resolveInitialTab } from './lib/tabLinks'"));
+  assert.ok(APP.includes("import { isNavTab, resolveInitialTab, type NavTab } from './lib/tabLinks'"));
 });
 
 test('no new raw location.search parsing outside the allowlisted helper', () => {

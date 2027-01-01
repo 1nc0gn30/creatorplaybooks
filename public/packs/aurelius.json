@@ -1,7 +1,7 @@
 {
   "schema": "creatorplaybooks.agent-kit/v2.0",
   "version": "2.0.0",
-  "exportedAt": "2027-01-01T07:31:06.516Z",
+  "exportedAt": "2027-01-01T08:15:11.294Z",
   "source": "https://creatorplaybooks.netlify.app/api/creator?id=aurelius&expand=all",
   "pipeUrl": "https://creatorplaybooks.netlify.app/packs/aurelius.txt",
   "skillUrl": "https://creatorplaybooks.netlify.app/packs/aurelius.md",

@@ -39,10 +39,6 @@ const shellPath = path.join(dist, 'index.html');
 const shell = fs.readFileSync(shellPath, 'utf8');
 
 const VIEWS = [
-  { path: '/flow', label: 'Playbook flow' },
-  { path: '/dashboard', label: 'Dashboard' },
-  { path: '/members', label: 'Members workspace' },
-  { path: '/me', label: 'Your notes' },
   { path: '/docs', label: 'API & Agent Pipe Protocol' },
 ];
 

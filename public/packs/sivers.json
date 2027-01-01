@@ -1,7 +1,7 @@
 {
   "schema": "creatorplaybooks.agent-kit/v2.0",
   "version": "2.0.0",
-  "exportedAt": "2027-01-01T07:31:07.372Z",
+  "exportedAt": "2027-01-01T08:15:12.289Z",
   "source": "https://creatorplaybooks.netlify.app/api/creator?id=sivers&expand=all",
   "pipeUrl": "https://creatorplaybooks.netlify.app/packs/sivers.txt",
   "skillUrl": "https://creatorplaybooks.netlify.app/packs/sivers.md",

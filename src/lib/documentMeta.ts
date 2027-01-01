@@ -13,11 +13,7 @@ import {
 } from '../../shared/copy.mjs';
 
 const VIEW_LABELS: Record<Exclude<NavTab, 'creators'>, string> = {
-  flow: 'Playbook flow',
-  dashboard: 'Dashboard',
-  members: 'Members workspace',
-  me: 'Your notes',
-  docs: 'API notes',
+  docs: 'API & Agent Pipe Protocol',
 };
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -52,7 +48,7 @@ export function applyDocumentMeta(tab: NavTab, creator: CreatorProfile | null, p
     url = `${origin}/plays/${play.id}`;
     type = 'article';
   } else if (tab === 'creators' && creator) {
-    title = mentorTitle(creator.name, creator.handle);
+    title = mentorTitle(creator.name, creator.domain || creator.handle);
     description = mentorDescription(creator.name, creator.currentFocus || creator.bio);
     url = `${origin}/mentors/${creator.id}`;
     type = 'article';

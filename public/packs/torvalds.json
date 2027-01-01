@@ -1,7 +1,7 @@
 {
   "schema": "creatorplaybooks.agent-kit/v2.0",
   "version": "2.0.0",
-  "exportedAt": "2027-01-01T07:31:04.121Z",
+  "exportedAt": "2027-01-01T08:15:09.018Z",
   "source": "https://creatorplaybooks.netlify.app/api/creator?id=torvalds&expand=all",
   "pipeUrl": "https://creatorplaybooks.netlify.app/packs/torvalds.txt",
   "skillUrl": "https://creatorplaybooks.netlify.app/packs/torvalds.md",

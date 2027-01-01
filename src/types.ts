@@ -116,4 +116,4 @@ export interface ScheduledPost {
   format: 'post' | 'thread' | 'reply';
 }
 
-export type Tab = 'creators' | 'dashboard' | 'me' | 'docs';
+export type Tab = 'creators' | 'docs';

@@ -1,7 +1,7 @@
 {
   "schema": "creatorplaybooks.agent-kit/v2.0",
   "version": "2.0.0",
-  "exportedAt": "2027-01-01T07:31:00.788Z",
+  "exportedAt": "2027-01-01T08:15:05.743Z",
   "source": "https://creatorplaybooks.netlify.app/api/creator?id=einstein&expand=all",
   "pipeUrl": "https://creatorplaybooks.netlify.app/packs/einstein.txt",
   "skillUrl": "https://creatorplaybooks.netlify.app/packs/einstein.md",

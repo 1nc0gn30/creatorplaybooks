@@ -5,7 +5,7 @@ import type { CreatorProfile } from '../types';
 import { MENTOR_PLACES } from '../lib/places';
 import { placeFor } from '../lib/study';
 
-function PortraitFrame({
+function PortraitMedia({
   creator,
   portraitMode,
 }: {
@@ -17,21 +17,20 @@ function PortraitFrame({
     portraitMode === 'real'
       ? creator.realPhoto || `/creators/real/${creator.id}.webp`
       : creator.avatar || `/creators/avatars/${creator.id}.webp`;
-
   const fallbackSrc = `/creators/thumbs/${creator.id}.svg`;
 
   return (
-    <div className="studio-card-media">
-      <div className="studio-card-accent-bar" style={{ background: creator.theme.primary }} />
+    <div className="card-portrait-box">
+      <div className="card-accent-rule" style={{ background: creator.theme.primary }} />
       <img
         key={`${creator.id}-${portraitMode}`}
         src={failed ? fallbackSrc : src}
-        alt={`${creator.name} ${portraitMode === 'real' ? 'archival documentary photograph' : 'editorial studio avatar'}`}
+        alt={`${creator.name} ${portraitMode === 'real' ? 'archival photograph' : 'editorial studio avatar'}`}
         width={512}
         height={512}
         loading="lazy"
         decoding="async"
-        className="studio-card-img"
+        className="card-portrait-img"
         onError={() => setFailed(true)}
       />
     </div>
@@ -40,71 +39,66 @@ function PortraitFrame({
 
 export function MentorDirectory({
   creators,
-  activeId,
   portraitMode = 'avatar',
   councilIds = [],
   onToggleCouncil,
   onOpen,
 }: {
   creators: CreatorProfile[];
-  activeId: string | null;
   portraitMode?: 'avatar' | 'real';
   councilIds?: string[];
   onToggleCouncil?: (id: string) => void;
   onOpen: (creator: CreatorProfile) => void;
 }) {
   return (
-    <ul className="studio-gallery-grid">
+    <ul className="gallery-grid">
       {creators.map((creator, idx) => {
         const place = placeFor(creator, MENTOR_PLACES);
+        const shortPlace = place ? place.split('&')[0].trim() : '';
         const inCouncil = councilIds.includes(creator.id);
         return (
           <motion.li
             key={creator.id}
-            className={`studio-card-cell${activeId === creator.id ? ' is-active' : ''}`}
+            className="innovator-card"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0, transitionEnd: { transform: 'none' } }}
             transition={{
-              duration: 0.26,
-              delay: Math.min(idx, 5) * 0.045,
+              duration: 0.24,
+              delay: Math.min(idx, 5) * 0.04,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
             <a
               href={`/mentors/${creator.id}`}
-              className="studio-card-link"
-              aria-current={activeId === creator.id ? 'page' : undefined}
+              className="innovator-card-link"
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
                 event.preventDefault();
                 onOpen(creator);
               }}
             >
-              <PortraitFrame creator={creator} portraitMode={portraitMode} />
-              <div className="studio-card-body">
-                <div className="studio-card-top">
-                  <h3 className="studio-card-name">{creator.name}</h3>
-                </div>
-                <span className="studio-card-era">{creator.era || place || creator.category}</span>
-                <span className="studio-card-domain">{creator.domain || creator.followersStr}</span>
-                {creator.currentFocus && <p className="studio-card-signal">{creator.currentFocus}</p>}
+              <PortraitMedia creator={creator} portraitMode={portraitMode} />
+              <div className="card-content">
+                <h3 className="card-name">{creator.name}</h3>
+                <span className="card-era">{creator.era || shortPlace}</span>
+                <span className="card-domain">{creator.domain || creator.category}</span>
+                {creator.currentFocus && <p className="card-signal">{creator.currentFocus}</p>}
               </div>
             </a>
 
-            <div className="studio-card-footer">
-              <span className="studio-card-meta">
-                {creator.plays.length} plays{place ? ` · ${place.split('&')[0].trim()}` : ''}
+            <div className="card-footer">
+              <span className="card-meta">
+                {creator.plays.length} plays{shortPlace ? ` · ${shortPlace}` : ''}
               </span>
               {onToggleCouncil && (
                 <button
                   type="button"
-                  className={`studio-council-add ${inCouncil ? 'is-in' : ''}`}
+                  className={`council-toggle-btn ${inCouncil ? 'is-in' : ''}`}
                   onClick={() => onToggleCouncil(creator.id)}
                   aria-pressed={inCouncil}
-                  title={inCouncil ? `Remove ${creator.name} from Council` : `Add ${creator.name} to AI Agent Council`}
                 >
                   {inCouncil ? <Check size={12} /> : <Plus size={12} />}
-                  {inCouncil ? 'In Council' : 'Council'}
+                  <span>{inCouncil ? 'In Council' : 'Council'}</span>
                 </button>
               )}
             </div>
